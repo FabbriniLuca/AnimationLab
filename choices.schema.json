@@ -1,0 +1,785 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ohana Agent Lab choices v3",
+  "type": "object",
+  "required": [
+    "schema",
+    "version",
+    "settings",
+    "layers",
+    "favorites",
+    "notes",
+    "choices"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ohana-agent-lab"
+    },
+    "version": {
+      "const": 3
+    },
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rendererA": {
+          "enum": [
+            "2d",
+            "3d"
+          ]
+        },
+        "rendererB": {
+          "enum": [
+            "2d",
+            "3d"
+          ]
+        },
+        "characterA": {
+          "enum": [
+            "ohana",
+            "luma-demo"
+          ]
+        },
+        "characterVersionA": {
+          "enum": [
+            "2.0.0",
+            "1.0.0"
+          ]
+        },
+        "resolutionA": {
+          "enum": [
+            "current",
+            "fine",
+            "very-fine"
+          ]
+        },
+        "characterB": {
+          "enum": [
+            "ohana",
+            "luma-demo"
+          ]
+        },
+        "characterVersionB": {
+          "enum": [
+            "2.0.0",
+            "1.0.0"
+          ]
+        },
+        "resolutionB": {
+          "enum": [
+            "current",
+            "fine",
+            "very-fine"
+          ]
+        },
+        "qualityCompare": {
+          "type": "boolean"
+        },
+        "speed": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 2
+        },
+        "intensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1.5
+        },
+        "size": {
+          "enum": [
+            48,
+            96,
+            160,
+            240
+          ]
+        },
+        "motion": {
+          "enum": [
+            "pixel",
+            "smooth"
+          ]
+        },
+        "dark": {
+          "type": "boolean"
+        },
+        "ab": {
+          "type": "boolean"
+        },
+        "reduced": {
+          "type": "boolean"
+        },
+        "limbs": {
+          "type": "boolean"
+        },
+        "expression": {
+          "enum": [
+            "auto",
+            "neutral",
+            "happy",
+            "curious",
+            "attentive",
+            "puzzled",
+            "calm"
+          ]
+        },
+        "repeat": {
+          "type": "boolean"
+        },
+        "variantA": {
+          "enum": [
+            "a",
+            "b"
+          ]
+        },
+        "variantB": {
+          "enum": [
+            "a",
+            "b"
+          ]
+        },
+        "handOrder": {
+          "enum": [
+            "left",
+            "right"
+          ]
+        },
+        "grid": {
+          "type": "boolean"
+        },
+        "anchors": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "characterA": {
+                "const": "ohana"
+              }
+            },
+            "required": [
+              "characterA"
+            ]
+          },
+          "then": {
+            "properties": {
+              "characterVersionA": {
+                "const": "2.0.0"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "characterA": {
+                "const": "luma-demo"
+              }
+            },
+            "required": [
+              "characterA"
+            ]
+          },
+          "then": {
+            "properties": {
+              "characterVersionA": {
+                "const": "1.0.0"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "characterB": {
+                "const": "ohana"
+              }
+            },
+            "required": [
+              "characterB"
+            ]
+          },
+          "then": {
+            "properties": {
+              "characterVersionB": {
+                "const": "2.0.0"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "characterB": {
+                "const": "luma-demo"
+              }
+            },
+            "required": [
+              "characterB"
+            ]
+          },
+          "then": {
+            "properties": {
+              "characterVersionB": {
+                "const": "1.0.0"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "layers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "shadow": {
+          "type": "boolean"
+        },
+        "leftFoot": {
+          "type": "boolean"
+        },
+        "rightFoot": {
+          "type": "boolean"
+        },
+        "leftHand": {
+          "type": "boolean"
+        },
+        "rightHand": {
+          "type": "boolean"
+        },
+        "teal": {
+          "type": "boolean"
+        },
+        "coral": {
+          "type": "boolean"
+        },
+        "lavender": {
+          "type": "boolean"
+        },
+        "blue": {
+          "type": "boolean"
+        },
+        "circuitTop": {
+          "type": "boolean"
+        },
+        "circuitLeft": {
+          "type": "boolean"
+        },
+        "circuitRight": {
+          "type": "boolean"
+        },
+        "circuitBottom": {
+          "type": "boolean"
+        },
+        "screen": {
+          "type": "boolean"
+        },
+        "leftEye": {
+          "type": "boolean"
+        },
+        "rightEye": {
+          "type": "boolean"
+        },
+        "mouth": {
+          "type": "boolean"
+        },
+        "effects": {
+          "type": "boolean"
+        },
+        "phone": {
+          "type": "boolean"
+        },
+        "chair": {
+          "type": "boolean"
+        },
+        "sofa": {
+          "type": "boolean"
+        },
+        "desk": {
+          "type": "boolean"
+        },
+        "computer": {
+          "type": "boolean"
+        },
+        "body": {
+          "type": "boolean"
+        }
+      }
+    },
+    "favorites": {
+      "type": "array",
+      "maxItems": 48,
+      "items": {
+        "enum": [
+          "idle",
+          "blink",
+          "look-left",
+          "look-right",
+          "weight",
+          "greet",
+          "listen",
+          "nod",
+          "curious",
+          "think",
+          "speak",
+          "interrupt",
+          "point-left",
+          "point-right",
+          "point-up",
+          "point-down",
+          "present",
+          "thumb",
+          "ok",
+          "count-1",
+          "count-2",
+          "count-3",
+          "continue",
+          "walk",
+          "run",
+          "brake",
+          "hop",
+          "jump",
+          "double-hop",
+          "bow",
+          "clap",
+          "satisfied",
+          "excited",
+          "puzzled",
+          "error",
+          "long-wait",
+          "recover",
+          "appear",
+          "walk-in",
+          "peek",
+          "wave-out",
+          "phone-pick",
+          "phone-answer",
+          "phone-away",
+          "phone-type",
+          "type-chair",
+          "type-sofa",
+          "type-desk"
+        ]
+      }
+    },
+    "notes": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "idle",
+          "blink",
+          "look-left",
+          "look-right",
+          "weight",
+          "greet",
+          "listen",
+          "nod",
+          "curious",
+          "think",
+          "speak",
+          "interrupt",
+          "point-left",
+          "point-right",
+          "point-up",
+          "point-down",
+          "present",
+          "thumb",
+          "ok",
+          "count-1",
+          "count-2",
+          "count-3",
+          "continue",
+          "walk",
+          "run",
+          "brake",
+          "hop",
+          "jump",
+          "double-hop",
+          "bow",
+          "clap",
+          "satisfied",
+          "excited",
+          "puzzled",
+          "error",
+          "long-wait",
+          "recover",
+          "appear",
+          "walk-in",
+          "peek",
+          "wave-out",
+          "phone-pick",
+          "phone-answer",
+          "phone-away",
+          "phone-type",
+          "type-chair",
+          "type-sofa",
+          "type-desk"
+        ]
+      },
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 5000
+      }
+    },
+    "choices": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "idle",
+          "blink",
+          "look-left",
+          "look-right",
+          "weight",
+          "greet",
+          "listen",
+          "nod",
+          "curious",
+          "think",
+          "speak",
+          "interrupt",
+          "point-left",
+          "point-right",
+          "point-up",
+          "point-down",
+          "present",
+          "thumb",
+          "ok",
+          "count-1",
+          "count-2",
+          "count-3",
+          "continue",
+          "walk",
+          "run",
+          "brake",
+          "hop",
+          "jump",
+          "double-hop",
+          "bow",
+          "clap",
+          "satisfied",
+          "excited",
+          "puzzled",
+          "error",
+          "long-wait",
+          "recover",
+          "appear",
+          "walk-in",
+          "peek",
+          "wave-out",
+          "phone-pick",
+          "phone-answer",
+          "phone-away",
+          "phone-type",
+          "type-chair",
+          "type-sofa",
+          "type-desk"
+        ]
+      },
+      "additionalProperties": {
+        "enum": [
+          "a",
+          "b",
+          "none"
+        ]
+      }
+    },
+    "looks": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "idle",
+          "blink",
+          "look-left",
+          "look-right",
+          "weight",
+          "greet",
+          "listen",
+          "nod",
+          "curious",
+          "think",
+          "speak",
+          "interrupt",
+          "point-left",
+          "point-right",
+          "point-up",
+          "point-down",
+          "present",
+          "thumb",
+          "ok",
+          "count-1",
+          "count-2",
+          "count-3",
+          "continue",
+          "walk",
+          "run",
+          "brake",
+          "hop",
+          "jump",
+          "double-hop",
+          "bow",
+          "clap",
+          "satisfied",
+          "excited",
+          "puzzled",
+          "error",
+          "long-wait",
+          "recover",
+          "appear",
+          "walk-in",
+          "peek",
+          "wave-out",
+          "phone-pick",
+          "phone-answer",
+          "phone-away",
+          "phone-type",
+          "type-chair",
+          "type-sofa",
+          "type-desk"
+        ]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "resolution",
+          "interpretation"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "ohana",
+              "luma-demo"
+            ]
+          },
+          "version": {
+            "type": "string"
+          },
+          "resolution": {
+            "enum": [
+              "current",
+              "fine",
+              "very-fine"
+            ]
+          },
+          "interpretation": {
+            "enum": [
+              "a",
+              "b"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "id": {
+                  "const": "ohana"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            },
+            "then": {
+              "properties": {
+                "version": {
+                  "const": "2.0.0"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "id": {
+                  "const": "luma-demo"
+                }
+              },
+              "required": [
+                "id"
+              ]
+            },
+            "then": {
+              "properties": {
+                "version": {
+                  "const": "1.0.0"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "view3d": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "const": "ohana-neutral"
+        },
+        "modelVersion": {
+          "const": "0.5.0"
+        },
+        "light": {
+          "type": "number",
+          "minimum": 0.4,
+          "maximum": 1.8
+        },
+        "exposure": {
+          "type": "number",
+          "minimum": 0.6,
+          "maximum": 1.6
+        },
+        "grid": {
+          "type": "boolean"
+        },
+        "pivots": {
+          "type": "boolean"
+        },
+        "parts": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "core": {
+              "type": "boolean"
+            },
+            "coral": {
+              "type": "boolean"
+            },
+            "teal": {
+              "type": "boolean"
+            },
+            "lavender": {
+              "type": "boolean"
+            },
+            "blue": {
+              "type": "boolean"
+            },
+            "screen": {
+              "type": "boolean"
+            },
+            "eyes": {
+              "type": "boolean"
+            },
+            "mouth": {
+              "type": "boolean"
+            },
+            "brows": {
+              "type": "boolean"
+            },
+            "circuits": {
+              "type": "boolean"
+            },
+            "connections": {
+              "type": "boolean"
+            },
+            "hands": {
+              "type": "boolean"
+            },
+            "feet": {
+              "type": "boolean"
+            }
+          }
+        },
+        "cameras": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "A": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "preset": {
+                  "enum": [
+                    "front",
+                    "quarter",
+                    "profile",
+                    "back",
+                    "orbit"
+                  ]
+                },
+                "yaw": {
+                  "type": "number",
+                  "minimum": -3.141592653589793,
+                  "maximum": 3.141592653589793
+                },
+                "pitch": {
+                  "type": "number",
+                  "minimum": -1.4,
+                  "maximum": 1.4
+                },
+                "zoom": {
+                  "type": "number",
+                  "minimum": 0.55,
+                  "maximum": 2.5
+                }
+              }
+            },
+            "B": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "preset": {
+                  "enum": [
+                    "front",
+                    "quarter",
+                    "profile",
+                    "back",
+                    "orbit"
+                  ]
+                },
+                "yaw": {
+                  "type": "number",
+                  "minimum": -3.141592653589793,
+                  "maximum": 3.141592653589793
+                },
+                "pitch": {
+                  "type": "number",
+                  "minimum": -1.4,
+                  "maximum": 1.4
+                },
+                "zoom": {
+                  "type": "number",
+                  "minimum": 0.55,
+                  "maximum": 2.5
+                }
+              }
+            },
+            "N": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "preset": {
+                  "enum": [
+                    "front",
+                    "quarter",
+                    "profile",
+                    "back",
+                    "orbit"
+                  ]
+                },
+                "yaw": {
+                  "type": "number",
+                  "minimum": -3.141592653589793,
+                  "maximum": 3.141592653589793
+                },
+                "pitch": {
+                  "type": "number",
+                  "minimum": -1.4,
+                  "maximum": 1.4
+                },
+                "zoom": {
+                  "type": "number",
+                  "minimum": 0.55,
+                  "maximum": 2.5
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

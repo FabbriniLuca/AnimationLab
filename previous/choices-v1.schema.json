@@ -1,0 +1,318 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ohana Agent Lab choices v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "version",
+    "settings",
+    "layers",
+    "favorites",
+    "notes",
+    "choices"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ohana-agent-lab"
+    },
+    "version": {
+      "const": 1
+    },
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "speed": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 2
+        },
+        "intensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1.5
+        },
+        "size": {
+          "enum": [
+            48,
+            96,
+            160,
+            240
+          ]
+        },
+        "motion": {
+          "enum": [
+            "pixel",
+            "smooth"
+          ]
+        },
+        "dark": {
+          "type": "boolean"
+        },
+        "ab": {
+          "type": "boolean"
+        },
+        "reduced": {
+          "type": "boolean"
+        },
+        "limbs": {
+          "type": "boolean"
+        },
+        "expression": {
+          "enum": [
+            "auto",
+            "neutral",
+            "happy",
+            "curious",
+            "attentive",
+            "puzzled",
+            "calm"
+          ]
+        },
+        "repeat": {
+          "type": "boolean"
+        },
+        "variantA": {
+          "enum": [
+            "a",
+            "b"
+          ]
+        },
+        "variantB": {
+          "enum": [
+            "a",
+            "b"
+          ]
+        },
+        "handOrder": {
+          "enum": [
+            "left",
+            "right"
+          ]
+        },
+        "grid": {
+          "type": "boolean"
+        },
+        "anchors": {
+          "type": "boolean"
+        }
+      }
+    },
+    "layers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "shadow": {
+          "type": "boolean"
+        },
+        "leftFoot": {
+          "type": "boolean"
+        },
+        "rightFoot": {
+          "type": "boolean"
+        },
+        "leftHand": {
+          "type": "boolean"
+        },
+        "rightHand": {
+          "type": "boolean"
+        },
+        "teal": {
+          "type": "boolean"
+        },
+        "coral": {
+          "type": "boolean"
+        },
+        "lavender": {
+          "type": "boolean"
+        },
+        "blue": {
+          "type": "boolean"
+        },
+        "circuitTop": {
+          "type": "boolean"
+        },
+        "circuitLeft": {
+          "type": "boolean"
+        },
+        "circuitRight": {
+          "type": "boolean"
+        },
+        "circuitBottom": {
+          "type": "boolean"
+        },
+        "screen": {
+          "type": "boolean"
+        },
+        "leftEye": {
+          "type": "boolean"
+        },
+        "rightEye": {
+          "type": "boolean"
+        },
+        "mouth": {
+          "type": "boolean"
+        },
+        "effects": {
+          "type": "boolean"
+        }
+      }
+    },
+    "favorites": {
+      "type": "array",
+      "maxItems": 41,
+      "items": {
+        "enum": [
+          "idle",
+          "blink",
+          "look-left",
+          "look-right",
+          "weight",
+          "greet",
+          "listen",
+          "nod",
+          "curious",
+          "think",
+          "speak",
+          "interrupt",
+          "point-left",
+          "point-right",
+          "point-up",
+          "point-down",
+          "present",
+          "thumb",
+          "ok",
+          "count-1",
+          "count-2",
+          "count-3",
+          "continue",
+          "walk",
+          "run",
+          "brake",
+          "hop",
+          "jump",
+          "double-hop",
+          "bow",
+          "clap",
+          "satisfied",
+          "excited",
+          "puzzled",
+          "error",
+          "long-wait",
+          "recover",
+          "appear",
+          "walk-in",
+          "peek",
+          "wave-out"
+        ]
+      }
+    },
+    "notes": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "idle",
+          "blink",
+          "look-left",
+          "look-right",
+          "weight",
+          "greet",
+          "listen",
+          "nod",
+          "curious",
+          "think",
+          "speak",
+          "interrupt",
+          "point-left",
+          "point-right",
+          "point-up",
+          "point-down",
+          "present",
+          "thumb",
+          "ok",
+          "count-1",
+          "count-2",
+          "count-3",
+          "continue",
+          "walk",
+          "run",
+          "brake",
+          "hop",
+          "jump",
+          "double-hop",
+          "bow",
+          "clap",
+          "satisfied",
+          "excited",
+          "puzzled",
+          "error",
+          "long-wait",
+          "recover",
+          "appear",
+          "walk-in",
+          "peek",
+          "wave-out"
+        ]
+      },
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 5000
+      }
+    },
+    "choices": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "idle",
+          "blink",
+          "look-left",
+          "look-right",
+          "weight",
+          "greet",
+          "listen",
+          "nod",
+          "curious",
+          "think",
+          "speak",
+          "interrupt",
+          "point-left",
+          "point-right",
+          "point-up",
+          "point-down",
+          "present",
+          "thumb",
+          "ok",
+          "count-1",
+          "count-2",
+          "count-3",
+          "continue",
+          "walk",
+          "run",
+          "brake",
+          "hop",
+          "jump",
+          "double-hop",
+          "bow",
+          "clap",
+          "satisfied",
+          "excited",
+          "puzzled",
+          "error",
+          "long-wait",
+          "recover",
+          "appear",
+          "walk-in",
+          "peek",
+          "wave-out"
+        ]
+      },
+      "additionalProperties": {
+        "enum": [
+          "a",
+          "b",
+          "none"
+        ]
+      }
+    }
+  }
+}

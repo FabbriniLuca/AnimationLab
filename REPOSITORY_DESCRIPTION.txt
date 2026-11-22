@@ -1,0 +1,1 @@
+Laboratorio locale per progettare e confrontare animazioni di personaggi 2D e 3D: timeline condivisa, confronto A/B, preset, audio locale e gesti con smartphone e portatile. HTML/JavaScript, senza servizi AI.

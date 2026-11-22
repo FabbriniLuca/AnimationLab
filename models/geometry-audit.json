@@ -1,0 +1,347 @@
+{
+  "source": "Blender evaluated meshes, modifiers applied; coincident cap vertices welded at 1e-6 for topology audit",
+  "objects": [
+    {
+      "name": "GEO_Shell_Continuous",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 0,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 13.799282578382828,
+      "finite": true
+    },
+    {
+      "name": "GEO_Screen_Bezel",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 0,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.03685707209759465,
+      "finite": true
+    },
+    {
+      "name": "GEO_Screen_Recess",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 0,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.15880540796323872,
+      "finite": true
+    },
+    {
+      "name": "GEO_Screen_Glass",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 0,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.09414772807456051,
+      "finite": true
+    },
+    {
+      "name": "GEO_Eye_L",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 0,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.001573043864398771,
+      "finite": true
+    },
+    {
+      "name": "GEO_Eye_R",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 0,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.0015730438664752176,
+      "finite": true
+    },
+    {
+      "name": "GEO_Mouth_Smile",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 32,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.0006237184543980174,
+      "finite": true
+    },
+    {
+      "name": "GEO_Brow_L",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 32,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.00019455338988888998,
+      "finite": true
+    },
+    {
+      "name": "GEO_Brow_R",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 32,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.00019455357355752803,
+      "finite": true
+    },
+    {
+      "name": "GEO_Circuit_Coral_Stem",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 32,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.0005297647035907355,
+      "finite": true
+    },
+    {
+      "name": "GEO_Circuit_Coral_Tail",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 32,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.00012525968252568003,
+      "finite": true
+    },
+    {
+      "name": "GEO_Circuit_Coral_Left",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 32,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.0006150232690084376,
+      "finite": true
+    },
+    {
+      "name": "GEO_Circuit_Coral_Right",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 32,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.0007756476160008962,
+      "finite": true
+    },
+    {
+      "name": "GEO_Circuit_Turquoise",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 32,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.0005739933196548841,
+      "finite": true
+    },
+    {
+      "name": "GEO_Circuit_Turquoise_Link",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 32,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 2.5562742765473846e-05,
+      "finite": true
+    },
+    {
+      "name": "GEO_Circuit_Lavender",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 32,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.00017484133639548426,
+      "finite": true
+    },
+    {
+      "name": "GEO_Circuit_Lavender_Edge",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 32,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.0002620285640919175,
+      "finite": true
+    },
+    {
+      "name": "GEO_Circuit_Lavender_Lower",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 32,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.000832536388312086,
+      "finite": true
+    },
+    {
+      "name": "GEO_Circuit_Blue",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 32,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.000171797888021931,
+      "finite": true
+    },
+    {
+      "name": "GEO_Circuit_Blue_Tail",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 32,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.0004963314208354503,
+      "finite": true
+    },
+    {
+      "name": "GEO_Node_Coral",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 0,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.0005812071684441929,
+      "finite": true
+    },
+    {
+      "name": "GEO_Node_Turquoise",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 0,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.000536634230075299,
+      "finite": true
+    },
+    {
+      "name": "GEO_Node_Lavender",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 0,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.0007411337409943888,
+      "finite": true
+    },
+    {
+      "name": "GEO_Node_Blue",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 0,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.0005930197746990401,
+      "finite": true
+    },
+    {
+      "name": "GEO_Hand_L",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 0,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.08365101353923643,
+      "finite": true
+    },
+    {
+      "name": "GEO_Wrist_L",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 0,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.026472340465250734,
+      "finite": true
+    },
+    {
+      "name": "GEO_Foot_L",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 0,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.166294163594508,
+      "finite": true
+    },
+    {
+      "name": "GEO_Ankle_L",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 0,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.021517051495695792,
+      "finite": true
+    },
+    {
+      "name": "GEO_Hand_R",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 0,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.0836498848589208,
+      "finite": true
+    },
+    {
+      "name": "GEO_Wrist_R",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 0,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.02647234046525073,
+      "finite": true
+    },
+    {
+      "name": "GEO_Foot_R",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 0,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.16629416349433698,
+      "finite": true
+    },
+    {
+      "name": "GEO_Ankle_R",
+      "connectedComponents": 1,
+      "rawBoundaryEdges": 0,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "degenerateFaces": 0,
+      "signedVolume": 0.021517051495695796,
+      "finite": true
+    }
+  ],
+  "worldBoundsXYZ": [
+    [
+      -1.9987196922302246,
+      1.9987198114395142
+    ],
+    [
+      -1.1460000276565552,
+      1.100000023841858
+    ],
+    [
+      0.045340657234191895,
+      3.8197824954986572
+    ]
+  ],
+  "dimensionsXYZ": [
+    3.9974395036697388,
+    2.246000051498413,
+    3.7744418382644653
+  ],
+  "openObjects": [],
+  "invertedVolumes": [],
+  "nonFinite": []
+}

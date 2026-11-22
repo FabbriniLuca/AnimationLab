@@ -1,0 +1,1530 @@
+{
+  "version": 2,
+  "categories": {
+    "presence": "Presenza",
+    "conversation": "Conversazione",
+    "gestures": "Gesti",
+    "movement": "Movimento",
+    "results": "Risultati e difficoltà",
+    "entrance": "Entrata e uscita",
+    "phone": "Telefono",
+    "workspace": "Al computer"
+  },
+  "clips": [
+    {
+      "id": "idle",
+      "name": "Attesa tranquilla",
+      "category": "presence",
+      "duration": 4,
+      "loop": true,
+      "state": "attesa",
+      "face": "neutral",
+      "gesture": "rest",
+      "motion": "idle",
+      "effect": "none",
+      "priority": 20,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Chat",
+        "Voce",
+        "Arbitro (intensità contenuta)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Prima rifinitura",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "blink",
+      "name": "Battito occhi",
+      "category": "presence",
+      "duration": 2.4,
+      "loop": true,
+      "state": "attesa",
+      "face": "neutral",
+      "gesture": "rest",
+      "motion": "still",
+      "effect": "none",
+      "priority": 20,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Chat",
+        "Voce",
+        "Arbitro (intensità contenuta)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Prima rifinitura",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "look-left",
+      "name": "Sguardo a sinistra",
+      "category": "presence",
+      "duration": 2,
+      "loop": false,
+      "state": "attesa",
+      "face": "curious",
+      "gesture": "rest",
+      "motion": "lookLeft",
+      "effect": "none",
+      "priority": 20,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Chat",
+        "Voce",
+        "Arbitro (intensità contenuta)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "look-right",
+      "name": "Sguardo a destra",
+      "category": "presence",
+      "duration": 2,
+      "loop": false,
+      "state": "attesa",
+      "face": "curious",
+      "gesture": "rest",
+      "motion": "lookRight",
+      "effect": "none",
+      "priority": 20,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Chat",
+        "Voce",
+        "Arbitro (intensità contenuta)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "weight",
+      "name": "Cambio di appoggio",
+      "category": "presence",
+      "duration": 3,
+      "loop": true,
+      "state": "attesa",
+      "face": "neutral",
+      "gesture": "rest",
+      "motion": "weight",
+      "effect": "none",
+      "priority": 20,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Chat",
+        "Voce",
+        "Arbitro (intensità contenuta)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "greet",
+      "name": "Saluto",
+      "category": "conversation",
+      "duration": 2.4,
+      "loop": false,
+      "state": "disponibile",
+      "face": "happy",
+      "gesture": "wave",
+      "motion": "idle",
+      "effect": "rays",
+      "priority": 50,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Chat",
+        "Voce",
+        "Arbitro (intensità contenuta)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Prima rifinitura",
+      "variants": [
+        "Saluto breve con una mano",
+        "Saluto ampio con entrambe le mani"
+      ]
+    },
+    {
+      "id": "listen",
+      "name": "Ascolto attento",
+      "category": "conversation",
+      "duration": 4,
+      "loop": true,
+      "state": "ascolto",
+      "face": "attentive",
+      "gesture": "rest",
+      "motion": "still",
+      "effect": "none",
+      "priority": 20,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Chat",
+        "Voce",
+        "Arbitro (intensità contenuta)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Prima rifinitura",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "nod",
+      "name": "Cenno di comprensione",
+      "category": "conversation",
+      "duration": 1.3,
+      "loop": false,
+      "state": "ascolto",
+      "face": "calm",
+      "gesture": "rest",
+      "motion": "nod",
+      "effect": "none",
+      "priority": 20,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Chat",
+        "Voce",
+        "Arbitro (intensità contenuta)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "curious",
+      "name": "Curiosità",
+      "category": "conversation",
+      "duration": 2.6,
+      "loop": true,
+      "state": "ascolto",
+      "face": "curious",
+      "gesture": "open",
+      "motion": "weight",
+      "effect": "question",
+      "priority": 50,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Chat",
+        "Voce",
+        "Arbitro (intensità contenuta)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "think",
+      "name": "Elaborazione",
+      "category": "conversation",
+      "duration": 3,
+      "loop": true,
+      "state": "elaborazione",
+      "face": "curious",
+      "gesture": "rest",
+      "motion": "think",
+      "effect": "think",
+      "priority": 20,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Chat",
+        "Voce",
+        "Arbitro (intensità contenuta)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Prima rifinitura",
+      "variants": [
+        "Sguardo alternato e punti di attesa",
+        "Mano al mento e appoggio laterale"
+      ]
+    },
+    {
+      "id": "speak",
+      "name": "Parlato",
+      "category": "conversation",
+      "duration": 4,
+      "loop": true,
+      "state": "parlato",
+      "face": "neutral",
+      "gesture": "present",
+      "motion": "still",
+      "effect": "none",
+      "priority": 50,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Chat",
+        "Voce",
+        "Arbitro (intensità contenuta)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Prima rifinitura",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "interrupt",
+      "name": "Interrompi e ascolta",
+      "category": "conversation",
+      "duration": 1.2,
+      "loop": false,
+      "state": "ascolto",
+      "face": "attentive",
+      "gesture": "rest",
+      "motion": "settle",
+      "effect": "none",
+      "priority": 100,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Chat",
+        "Voce",
+        "Arbitro (intensità contenuta)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Prima rifinitura",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "point-left",
+      "name": "Indica a sinistra",
+      "category": "gestures",
+      "duration": 2,
+      "loop": false,
+      "state": "disponibile",
+      "face": "neutral",
+      "gesture": "pointLeft",
+      "motion": "still",
+      "effect": "none",
+      "priority": 50,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Chat",
+        "Voce",
+        "Arbitro (intensità contenuta)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Prima rifinitura",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "point-right",
+      "name": "Indica a destra",
+      "category": "gestures",
+      "duration": 2,
+      "loop": false,
+      "state": "disponibile",
+      "face": "neutral",
+      "gesture": "pointRight",
+      "motion": "still",
+      "effect": "none",
+      "priority": 50,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Chat",
+        "Voce",
+        "Arbitro (intensità contenuta)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Prima rifinitura",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "point-up",
+      "name": "Indica in alto",
+      "category": "gestures",
+      "duration": 2,
+      "loop": false,
+      "state": "disponibile",
+      "face": "neutral",
+      "gesture": "pointUp",
+      "motion": "still",
+      "effect": "none",
+      "priority": 50,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Chat",
+        "Voce",
+        "Arbitro (intensità contenuta)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Prima rifinitura",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "point-down",
+      "name": "Indica in basso",
+      "category": "gestures",
+      "duration": 2,
+      "loop": false,
+      "state": "disponibile",
+      "face": "neutral",
+      "gesture": "pointDown",
+      "motion": "still",
+      "effect": "none",
+      "priority": 50,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Chat",
+        "Voce",
+        "Arbitro (intensità contenuta)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Prima rifinitura",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "present",
+      "name": "Presenta con mano aperta",
+      "category": "gestures",
+      "duration": 2.5,
+      "loop": false,
+      "state": "disponibile",
+      "face": "neutral",
+      "gesture": "present",
+      "motion": "still",
+      "effect": "none",
+      "priority": 50,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Chat",
+        "Voce",
+        "Arbitro (intensità contenuta)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "thumb",
+      "name": "Pollice alzato",
+      "category": "gestures",
+      "duration": 2,
+      "loop": false,
+      "state": "conferma",
+      "face": "happy",
+      "gesture": "thumb",
+      "motion": "still",
+      "effect": "none",
+      "priority": 50,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Chat",
+        "Voce",
+        "Arbitro (intensità contenuta)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "ok",
+      "name": "Gesto OK",
+      "category": "gestures",
+      "duration": 2,
+      "loop": false,
+      "state": "conferma",
+      "face": "neutral",
+      "gesture": "ok",
+      "motion": "still",
+      "effect": "none",
+      "priority": 50,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Chat",
+        "Voce",
+        "Arbitro (intensità contenuta)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "count-1",
+      "name": "Conta 1",
+      "category": "gestures",
+      "duration": 2,
+      "loop": false,
+      "state": "disponibile",
+      "face": "neutral",
+      "gesture": "count1",
+      "motion": "still",
+      "effect": "none",
+      "priority": 50,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Chat",
+        "Voce",
+        "Arbitro (intensità contenuta)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "count-2",
+      "name": "Conta 2",
+      "category": "gestures",
+      "duration": 2,
+      "loop": false,
+      "state": "disponibile",
+      "face": "neutral",
+      "gesture": "count2",
+      "motion": "still",
+      "effect": "none",
+      "priority": 50,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Chat",
+        "Voce",
+        "Arbitro (intensità contenuta)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "count-3",
+      "name": "Conta 3",
+      "category": "gestures",
+      "duration": 2,
+      "loop": false,
+      "state": "disponibile",
+      "face": "neutral",
+      "gesture": "count3",
+      "motion": "still",
+      "effect": "none",
+      "priority": 50,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Chat",
+        "Voce",
+        "Arbitro (intensità contenuta)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "continue",
+      "name": "Invita a proseguire",
+      "category": "gestures",
+      "duration": 2.6,
+      "loop": false,
+      "state": "ascolto",
+      "face": "neutral",
+      "gesture": "invite",
+      "motion": "still",
+      "effect": "none",
+      "priority": 50,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Chat",
+        "Voce",
+        "Arbitro (intensità contenuta)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "walk",
+      "name": "Camminata breve",
+      "category": "movement",
+      "duration": 3,
+      "loop": false,
+      "state": "spostamento",
+      "face": "neutral",
+      "gesture": "rest",
+      "motion": "walk",
+      "effect": "none",
+      "priority": 60,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Giochi",
+        "Celebrazioni"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "run",
+      "name": "Corsetta",
+      "category": "movement",
+      "duration": 2.8,
+      "loop": false,
+      "state": "spostamento",
+      "face": "happy",
+      "gesture": "rest",
+      "motion": "run",
+      "effect": "none",
+      "priority": 60,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Giochi",
+        "Celebrazioni"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Prima rifinitura",
+      "variants": [
+        "Passi rapidi e traiettoria orizzontale",
+        "Corsa saltellata e arco più corto"
+      ]
+    },
+    {
+      "id": "brake",
+      "name": "Frenata",
+      "category": "movement",
+      "duration": 1.6,
+      "loop": false,
+      "state": "spostamento",
+      "face": "neutral",
+      "gesture": "open",
+      "motion": "brake",
+      "effect": "none",
+      "priority": 60,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Giochi",
+        "Celebrazioni"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "hop",
+      "name": "Saltello",
+      "category": "movement",
+      "duration": 1.8,
+      "loop": false,
+      "state": "celebrazione",
+      "face": "happy",
+      "gesture": "rest",
+      "motion": "hop",
+      "effect": "none",
+      "priority": 60,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Giochi",
+        "Celebrazioni"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "jump",
+      "name": "Salto di gioia",
+      "category": "movement",
+      "duration": 2.4,
+      "loop": false,
+      "state": "celebrazione",
+      "face": "happy",
+      "gesture": "open",
+      "motion": "jump",
+      "effect": "spark",
+      "priority": 60,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Giochi",
+        "Celebrazioni"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Prima rifinitura",
+      "variants": [
+        "Preparazione bassa e salto verticale",
+        "Preparazione lunga e salto laterale con braccia aperte"
+      ]
+    },
+    {
+      "id": "double-hop",
+      "name": "Doppio saltello",
+      "category": "movement",
+      "duration": 2.6,
+      "loop": false,
+      "state": "celebrazione",
+      "face": "happy",
+      "gesture": "open",
+      "motion": "doubleHop",
+      "effect": "none",
+      "priority": 60,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Giochi",
+        "Celebrazioni"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "bow",
+      "name": "Piccolo inchino",
+      "category": "movement",
+      "duration": 2,
+      "loop": false,
+      "state": "conferma",
+      "face": "calm",
+      "gesture": "rest",
+      "motion": "bow",
+      "effect": "none",
+      "priority": 60,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Giochi",
+        "Celebrazioni"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "clap",
+      "name": "Applauso",
+      "category": "results",
+      "duration": 2.2,
+      "loop": false,
+      "state": "celebrazione",
+      "face": "happy",
+      "gesture": "clap",
+      "motion": "still",
+      "effect": "rays",
+      "priority": 50,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Chat",
+        "Home",
+        "Arbitro (solo gesti sobri)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "satisfied",
+      "name": "Soddisfazione tranquilla",
+      "category": "results",
+      "duration": 3,
+      "loop": false,
+      "state": "conferma",
+      "face": "calm",
+      "gesture": "rest",
+      "motion": "nod",
+      "effect": "none",
+      "priority": 20,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Chat",
+        "Home",
+        "Arbitro (solo gesti sobri)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "excited",
+      "name": "Entusiasmo",
+      "category": "results",
+      "duration": 2.4,
+      "loop": false,
+      "state": "celebrazione",
+      "face": "happy",
+      "gesture": "open",
+      "motion": "hop",
+      "effect": "spark",
+      "priority": 50,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Chat",
+        "Home",
+        "Arbitro (solo gesti sobri)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "puzzled",
+      "name": "Perplessità",
+      "category": "results",
+      "duration": 3,
+      "loop": true,
+      "state": "verifica",
+      "face": "puzzled",
+      "gesture": "open",
+      "motion": "weight",
+      "effect": "question",
+      "priority": 50,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Chat",
+        "Home",
+        "Arbitro (solo gesti sobri)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "error",
+      "name": "Errore recuperabile",
+      "category": "results",
+      "duration": 2.5,
+      "loop": false,
+      "state": "errore recuperabile",
+      "face": "attentive",
+      "gesture": "present",
+      "motion": "still",
+      "effect": "question",
+      "priority": 50,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Chat",
+        "Home",
+        "Arbitro (solo gesti sobri)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "long-wait",
+      "name": "Attesa prolungata",
+      "category": "results",
+      "duration": 5,
+      "loop": true,
+      "state": "attesa prolungata",
+      "face": "calm",
+      "gesture": "rest",
+      "motion": "still",
+      "effect": "wait",
+      "priority": 20,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Chat",
+        "Home",
+        "Arbitro (solo gesti sobri)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "recover",
+      "name": "Ripresa dopo errore",
+      "category": "results",
+      "duration": 2,
+      "loop": false,
+      "state": "disponibile",
+      "face": "happy",
+      "gesture": "thumb",
+      "motion": "nod",
+      "effect": "recover",
+      "priority": 50,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Chat",
+        "Home",
+        "Arbitro (solo gesti sobri)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "appear",
+      "name": "Comparsa discreta",
+      "category": "entrance",
+      "duration": 1.5,
+      "loop": false,
+      "state": "disponibile",
+      "face": "neutral",
+      "gesture": "rest",
+      "motion": "appear",
+      "effect": "none",
+      "priority": 70,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Chat",
+        "Voce",
+        "Arbitro (intensità contenuta)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "walk-in",
+      "name": "Ingresso camminando",
+      "category": "entrance",
+      "duration": 3,
+      "loop": false,
+      "state": "disponibile",
+      "face": "neutral",
+      "gesture": "rest",
+      "motion": "walkIn",
+      "effect": "none",
+      "priority": 70,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Chat",
+        "Voce",
+        "Arbitro (intensità contenuta)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "peek",
+      "name": "Affacciarsi dal bordo",
+      "category": "entrance",
+      "duration": 2.8,
+      "loop": false,
+      "state": "disponibile",
+      "face": "curious",
+      "gesture": "rest",
+      "motion": "peek",
+      "effect": "none",
+      "priority": 70,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Chat",
+        "Voce",
+        "Arbitro (intensità contenuta)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "wave-out",
+      "name": "Saluto e uscita",
+      "category": "entrance",
+      "duration": 3,
+      "loop": false,
+      "state": "uscita",
+      "face": "happy",
+      "gesture": "wave",
+      "motion": "exit",
+      "effect": "none",
+      "priority": 70,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Chat",
+        "Voce",
+        "Arbitro (intensità contenuta)"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Gesto essenziale",
+        "Stesso gesto, ampiezza maggiore"
+      ]
+    },
+    {
+      "id": "phone-pick",
+      "name": "Prende il telefono",
+      "category": "phone",
+      "duration": 3.2,
+      "loop": false,
+      "state": "telefono pronto",
+      "face": "attentive",
+      "gesture": "phonePick",
+      "motion": "still",
+      "effect": "none",
+      "priority": 50,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Voce",
+        "Simulazione telefonata"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Prende e porta il telefono vicino al volto",
+        "Presa più lenta e arco del braccio più ampio"
+      ]
+    },
+    {
+      "id": "phone-answer",
+      "name": "Risponde al telefono",
+      "category": "phone",
+      "duration": 4,
+      "loop": true,
+      "state": "parlato",
+      "face": "neutral",
+      "gesture": "phoneTalk",
+      "motion": "still",
+      "effect": "none",
+      "priority": 50,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Voce",
+        "Simulazione telefonata"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Ascolta e risponde · simulazione",
+        "Risposta con un lieve cenno · simulazione"
+      ]
+    },
+    {
+      "id": "phone-away",
+      "name": "Rimette via il telefono",
+      "category": "phone",
+      "duration": 2.6,
+      "loop": false,
+      "state": "disponibile",
+      "face": "neutral",
+      "gesture": "phoneAway",
+      "motion": "still",
+      "effect": "none",
+      "priority": 50,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Voce",
+        "Simulazione telefonata"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Abbassa e ripone il telefono",
+        "Ripone il telefono con un piccolo cenno"
+      ]
+    },
+    {
+      "id": "phone-type",
+      "name": "Scrive sullo smartphone",
+      "category": "phone",
+      "duration": 4,
+      "loop": true,
+      "state": "scrittura messaggio",
+      "face": "attentive",
+      "gesture": "phoneType",
+      "motion": "still",
+      "effect": "none",
+      "priority": 50,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Voce",
+        "Simulazione telefonata"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Scrive un messaggio · schermo verso Ohana",
+        "Digita con una breve pausa di lettura"
+      ]
+    },
+    {
+      "id": "type-chair",
+      "name": "Scrive al computer sulla sedia",
+      "category": "workspace",
+      "duration": 4,
+      "loop": true,
+      "state": "scrittura al computer",
+      "face": "attentive",
+      "gesture": "typeChair",
+      "motion": "still",
+      "effect": "none",
+      "priority": 50,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Attività simulate",
+        "Studio"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Portatile sulle ginocchia · schermo verso Ohana",
+        "Portatile sulle ginocchia · digita e controlla"
+      ]
+    },
+    {
+      "id": "type-sofa",
+      "name": "Scrive al computer sul divano",
+      "category": "workspace",
+      "duration": 4.6,
+      "loop": true,
+      "state": "scrittura al computer",
+      "face": "neutral",
+      "gesture": "typeSofa",
+      "motion": "still",
+      "effect": "none",
+      "priority": 50,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Attività simulate",
+        "Studio"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Sul divano · schermo verso Ohana",
+        "Sul divano · piccole pause di lettura"
+      ]
+    },
+    {
+      "id": "type-desk",
+      "name": "Scrive alla scrivania",
+      "category": "workspace",
+      "duration": 4,
+      "loop": true,
+      "state": "scrittura al computer",
+      "face": "attentive",
+      "gesture": "typeDesk",
+      "motion": "still",
+      "effect": "none",
+      "priority": 50,
+      "interruptions": [
+        0,
+        0.25,
+        0.75,
+        1
+      ],
+      "interruptPolicy": "Nuovo comando: cancellazione immediata, raccordo di 140 ms; gesto concluso: posa dello stato.",
+      "contexts": [
+        "Home",
+        "Attività simulate",
+        "Studio"
+      ],
+      "reduced": "Posa espressiva statica; nessuno spostamento, squash o lampeggio. Bocca audio attiva solo durante riproduzione.",
+      "maturity": "Preliminare",
+      "variants": [
+        "Alla scrivania · monitor verso Ohana",
+        "Scrive, si ferma e rilegge"
+      ]
+    }
+  ]
+}

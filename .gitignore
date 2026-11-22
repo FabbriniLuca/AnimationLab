@@ -1,0 +1,15 @@
+# Local work and generated packages
+work/
+outputs/
+node_modules/
+__pycache__/
+*.pyc
+*.zip
+*.blend1
+*.blend2
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example

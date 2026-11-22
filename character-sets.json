@@ -1,0 +1,420 @@
+{
+  "schema": "ohana-character-sets",
+  "version": 1,
+  "sets": [
+    {
+      "id": "ohana",
+      "name": "Ohana",
+      "version": "2.0.0",
+      "palette": {
+        "ink": "#351039",
+        "rim": "#652b76",
+        "coral": "#fa738c",
+        "teal": "#22c9c7",
+        "lavender": "#c882eb",
+        "blue": "#4e70e8",
+        "screen": "#42134e",
+        "mint": "#a2f4bb",
+        "mintShadow": "#55c38f",
+        "shadow": "#c39bab"
+      },
+      "layers": [
+        [
+          "shadow",
+          "Ombra"
+        ],
+        [
+          "leftFoot",
+          "Piede sinistro"
+        ],
+        [
+          "rightFoot",
+          "Piede destro"
+        ],
+        [
+          "leftHand",
+          "Mano sinistra"
+        ],
+        [
+          "rightHand",
+          "Mano destra"
+        ],
+        [
+          "teal",
+          "Scocca turchese"
+        ],
+        [
+          "coral",
+          "Scocca corallo"
+        ],
+        [
+          "lavender",
+          "Scocca lavanda"
+        ],
+        [
+          "blue",
+          "Scocca blu"
+        ],
+        [
+          "circuitTop",
+          "Circuito corallo"
+        ],
+        [
+          "circuitLeft",
+          "Circuito turchese"
+        ],
+        [
+          "circuitRight",
+          "Circuito lavanda"
+        ],
+        [
+          "circuitBottom",
+          "Circuito blu"
+        ],
+        [
+          "screen",
+          "Schermo"
+        ],
+        [
+          "leftEye",
+          "Occhio sinistro"
+        ],
+        [
+          "rightEye",
+          "Occhio destro"
+        ],
+        [
+          "mouth",
+          "Bocca"
+        ],
+        [
+          "effects",
+          "Effetti"
+        ],
+        [
+          "phone",
+          "Smartphone (oggetto)"
+        ],
+        [
+          "chair",
+          "Sedia"
+        ],
+        [
+          "sofa",
+          "Divano"
+        ],
+        [
+          "desk",
+          "Scrivania"
+        ],
+        [
+          "computer",
+          "Computer e tastiera"
+        ]
+      ],
+      "anchors": {
+        "current": {
+          "body": [
+            64,
+            52
+          ],
+          "leftHand": [
+            18,
+            68
+          ],
+          "rightHand": [
+            108,
+            68
+          ],
+          "leftFoot": [
+            48,
+            97
+          ],
+          "rightFoot": [
+            79,
+            97
+          ]
+        },
+        "fine": {
+          "body": [
+            64,
+            60
+          ],
+          "leftHand": [
+            18,
+            76
+          ],
+          "rightHand": [
+            110,
+            76
+          ],
+          "leftFoot": [
+            48,
+            105
+          ],
+          "rightFoot": [
+            79,
+            105
+          ]
+        },
+        "very-fine": {
+          "body": [
+            128,
+            120
+          ],
+          "leftHand": [
+            36,
+            152
+          ],
+          "rightHand": [
+            220,
+            152
+          ],
+          "leftFoot": [
+            96,
+            210
+          ],
+          "rightFoot": [
+            158,
+            210
+          ]
+        }
+      },
+      "proportions": {
+        "frame": [
+          128,
+          128
+        ],
+        "bodyBounds": [
+          18,
+          15,
+          110,
+          107
+        ],
+        "ground": 112,
+        "faceCenter": [
+          64,
+          60
+        ]
+      },
+      "gestures": [
+        "rest",
+        "wave",
+        "pointLeft",
+        "pointRight",
+        "pointUp",
+        "pointDown",
+        "open",
+        "thumb",
+        "ok",
+        "count1",
+        "count2",
+        "count3",
+        "grip",
+        "tap"
+      ],
+      "props": {
+        "chair": {
+          "anchor": "ground",
+          "layer": "chair"
+        },
+        "sofa": {
+          "anchor": "ground",
+          "layer": "sofa"
+        },
+        "desk": {
+          "anchor": "ground",
+          "layer": "desk"
+        },
+        "computer": {
+          "anchor": "front",
+          "layer": "computer"
+        },
+        "phone": {
+          "anchor": "rightHand",
+          "states": [
+            "pick",
+            "hold",
+            "away"
+          ],
+          "layer": "phone"
+        }
+      },
+      "poses": [
+        "neutral",
+        "happy",
+        "curious",
+        "attentive",
+        "puzzled",
+        "calm"
+      ],
+      "capabilities": {
+        "seating": true,
+        "computer": true,
+        "phone": true,
+        "hands": true,
+        "feet": true,
+        "circuits": true,
+        "screen": true,
+        "eyes": true,
+        "mouth": true,
+        "effects": true
+      },
+      "fallbacks": {
+        "unsupportedProp": "omit",
+        "unsupportedGesture": "rest",
+        "unsupportedFace": "neutral",
+        "missingCircuits": "omit",
+        "missingLimbs": "omit"
+      },
+      "variants": {
+        "current": {
+          "label": "Attuale · conservata",
+          "width": 128,
+          "height": 112,
+          "sourceVersion": "1.0.0"
+        },
+        "fine": {
+          "label": "Fine",
+          "width": 128,
+          "height": 128
+        },
+        "very-fine": {
+          "label": "Molto fine",
+          "width": 256,
+          "height": 256
+        }
+      }
+    },
+    {
+      "id": "luma-demo",
+      "name": "Luma · dimostrazione",
+      "version": "1.0.0",
+      "palette": {
+        "ink": "#351039",
+        "rim": "#652b76",
+        "coral": "#fa738c",
+        "teal": "#22c9c7",
+        "lavender": "#c882eb",
+        "blue": "#4e70e8",
+        "screen": "#66422e",
+        "mint": "#fff4d4",
+        "mintShadow": "#55c38f",
+        "shadow": "#c39bab",
+        "body": "#d8b76b",
+        "bodyLight": "#f4dc97"
+      },
+      "layers": [
+        [
+          "shadow",
+          "Ombra"
+        ],
+        [
+          "body",
+          "Corpo"
+        ],
+        [
+          "leftEye",
+          "Occhio sinistro"
+        ],
+        [
+          "rightEye",
+          "Occhio destro"
+        ],
+        [
+          "mouth",
+          "Bocca"
+        ],
+        [
+          "effects",
+          "Effetti"
+        ]
+      ],
+      "anchors": {
+        "current": {
+          "body": [
+            32,
+            30
+          ]
+        },
+        "fine": {
+          "body": [
+            64,
+            60
+          ]
+        },
+        "very-fine": {
+          "body": [
+            128,
+            120
+          ]
+        }
+      },
+      "proportions": {
+        "frame": [
+          128,
+          128
+        ],
+        "bodyBounds": [
+          18,
+          15,
+          110,
+          107
+        ],
+        "ground": 112,
+        "faceCenter": [
+          64,
+          60
+        ]
+      },
+      "gestures": [
+        "rest"
+      ],
+      "props": {},
+      "poses": [
+        "neutral",
+        "happy",
+        "curious",
+        "attentive",
+        "puzzled",
+        "calm"
+      ],
+      "capabilities": {
+        "seating": false,
+        "computer": false,
+        "phone": false,
+        "hands": false,
+        "feet": false,
+        "circuits": false,
+        "screen": false,
+        "eyes": true,
+        "mouth": true,
+        "effects": true
+      },
+      "fallbacks": {
+        "unsupportedProp": "omit",
+        "unsupportedGesture": "rest",
+        "unsupportedFace": "neutral",
+        "missingCircuits": "omit",
+        "missingLimbs": "omit"
+      },
+      "variants": {
+        "current": {
+          "label": "Base demo",
+          "width": 64,
+          "height": 64
+        },
+        "fine": {
+          "label": "Fine",
+          "width": 128,
+          "height": 128
+        },
+        "very-fine": {
+          "label": "Molto fine",
+          "width": 256,
+          "height": 256
+        }
+      }
+    }
+  ]
+}

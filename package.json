@@ -1,0 +1,11 @@
+{
+  "name": "ohana-neutral-lab",
+  "version": "3.4.3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "verify": "node verify.cjs",
+    "verify3d": "node verify-animations3d.mjs",
+    "manifest3d": "node build-3d-manifest.mjs"
+  }
+}

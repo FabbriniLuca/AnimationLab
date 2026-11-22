@@ -1,0 +1,73 @@
+{
+  "schema": "ohana-agent-lab",
+  "version": 2,
+  "settings": {
+    "characterA": "ohana",
+    "characterVersionA": "2.0.0",
+    "resolutionA": "fine",
+    "characterB": "luma-demo",
+    "characterVersionB": "1.0.0",
+    "resolutionB": "very-fine",
+    "qualityCompare": true,
+    "speed": 1,
+    "intensity": 1,
+    "size": 160,
+    "motion": "pixel",
+    "dark": false,
+    "ab": true,
+    "reduced": false,
+    "limbs": true,
+    "expression": "auto",
+    "repeat": true,
+    "variantA": "a",
+    "variantB": "a",
+    "handOrder": "right",
+    "grid": false,
+    "anchors": false
+  },
+  "layers": {
+    "shadow": true,
+    "leftFoot": true,
+    "rightFoot": true,
+    "leftHand": true,
+    "rightHand": true,
+    "teal": true,
+    "coral": true,
+    "lavender": true,
+    "blue": true,
+    "circuitTop": true,
+    "circuitLeft": true,
+    "circuitRight": true,
+    "circuitBottom": true,
+    "screen": true,
+    "leftEye": true,
+    "rightEye": true,
+    "mouth": true,
+    "effects": true,
+    "phone": true,
+    "chair": true,
+    "sofa": true,
+    "desk": true,
+    "computer": true,
+    "body": true
+  },
+  "favorites": [
+    "greet",
+    "phone-type",
+    "type-desk"
+  ],
+  "notes": {
+    "greet": "Esempio: stessa regia con due personaggi. Le capacità non supportate vengono omesse."
+  },
+  "choices": {
+    "greet": "a"
+  },
+  "looks": {
+    "greet": {
+      "id": "ohana",
+      "version": "2.0.0",
+      "resolution": "fine",
+      "interpretation": "a"
+    }
+  }
+}

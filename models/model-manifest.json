@@ -1,0 +1,326 @@
+{
+  "id": "ohana-neutral",
+  "version": "0.5.0",
+  "source": "approved-3d-board.png",
+  "pose": "neutral",
+  "supportedClips": [
+    "idle",
+    "blink",
+    "greet",
+    "look-left",
+    "look-right",
+    "listen",
+    "nod",
+    "think",
+    "speak",
+    "interrupt",
+    "point-left",
+    "point-right",
+    "point-up",
+    "point-down",
+    "present",
+    "walk",
+    "run",
+    "jump",
+    "bow",
+    "clap",
+    "satisfied",
+    "puzzled",
+    "phone-pick",
+    "phone-answer",
+    "phone-away",
+    "phone-type",
+    "type-chair",
+    "type-sofa",
+    "type-desk"
+  ],
+  "animationImplementation": "procedural in animations3d.js; no embedded GLB animations",
+  "triangles": 73142,
+  "evaluatedVertices": 36849,
+  "meshParts": [
+    {
+      "name": "GEO_Shell_Continuous",
+      "type": "MESH",
+      "triangles": 28670,
+      "vertices": 14337
+    },
+    {
+      "name": "GEO_Screen_Bezel",
+      "type": "MESH",
+      "triangles": 2176,
+      "vertices": 1088
+    },
+    {
+      "name": "GEO_Screen_Recess",
+      "type": "MESH",
+      "triangles": 1084,
+      "vertices": 544
+    },
+    {
+      "name": "GEO_Screen_Glass",
+      "type": "MESH",
+      "triangles": 1084,
+      "vertices": 544
+    },
+    {
+      "name": "GEO_Eye_L",
+      "type": "MESH",
+      "triangles": 1084,
+      "vertices": 544
+    },
+    {
+      "name": "GEO_Eye_R",
+      "type": "MESH",
+      "triangles": 1084,
+      "vertices": 544
+    },
+    {
+      "name": "GEO_Mouth_Smile",
+      "type": "CURVE",
+      "triangles": 652,
+      "vertices": 344
+    },
+    {
+      "name": "GEO_Brow_L",
+      "type": "CURVE",
+      "triangles": 492,
+      "vertices": 264
+    },
+    {
+      "name": "GEO_Brow_R",
+      "type": "CURVE",
+      "triangles": 492,
+      "vertices": 264
+    },
+    {
+      "name": "GEO_Circuit_Coral_Stem",
+      "type": "CURVE",
+      "triangles": 780,
+      "vertices": 408
+    },
+    {
+      "name": "GEO_Circuit_Coral_Tail",
+      "type": "CURVE",
+      "triangles": 268,
+      "vertices": 152
+    },
+    {
+      "name": "GEO_Circuit_Coral_Left",
+      "type": "CURVE",
+      "triangles": 780,
+      "vertices": 408
+    },
+    {
+      "name": "GEO_Circuit_Coral_Right",
+      "type": "CURVE",
+      "triangles": 780,
+      "vertices": 408
+    },
+    {
+      "name": "GEO_Circuit_Turquoise",
+      "type": "CURVE",
+      "triangles": 780,
+      "vertices": 408
+    },
+    {
+      "name": "GEO_Circuit_Turquoise_Link",
+      "type": "CURVE",
+      "triangles": 268,
+      "vertices": 152
+    },
+    {
+      "name": "GEO_Circuit_Lavender",
+      "type": "CURVE",
+      "triangles": 268,
+      "vertices": 152
+    },
+    {
+      "name": "GEO_Circuit_Lavender_Edge",
+      "type": "CURVE",
+      "triangles": 524,
+      "vertices": 280
+    },
+    {
+      "name": "GEO_Circuit_Lavender_Lower",
+      "type": "CURVE",
+      "triangles": 780,
+      "vertices": 408
+    },
+    {
+      "name": "GEO_Circuit_Blue",
+      "type": "CURVE",
+      "triangles": 268,
+      "vertices": 152
+    },
+    {
+      "name": "GEO_Circuit_Blue_Tail",
+      "type": "CURVE",
+      "triangles": 524,
+      "vertices": 280
+    },
+    {
+      "name": "GEO_Node_Coral",
+      "type": "CURVE",
+      "triangles": 1024,
+      "vertices": 512
+    },
+    {
+      "name": "GEO_Node_Turquoise",
+      "type": "CURVE",
+      "triangles": 1024,
+      "vertices": 512
+    },
+    {
+      "name": "GEO_Node_Lavender",
+      "type": "CURVE",
+      "triangles": 1024,
+      "vertices": 512
+    },
+    {
+      "name": "GEO_Node_Blue",
+      "type": "CURVE",
+      "triangles": 1024,
+      "vertices": 512
+    },
+    {
+      "name": "GEO_Hand_L",
+      "type": "MESH",
+      "triangles": 8560,
+      "vertices": 4282
+    },
+    {
+      "name": "GEO_Wrist_L",
+      "type": "MESH",
+      "triangles": 1216,
+      "vertices": 610
+    },
+    {
+      "name": "GEO_Foot_L",
+      "type": "MESH",
+      "triangles": 2112,
+      "vertices": 1058
+    },
+    {
+      "name": "GEO_Ankle_L",
+      "type": "MESH",
+      "triangles": 1216,
+      "vertices": 610
+    },
+    {
+      "name": "GEO_Hand_R",
+      "type": "MESH",
+      "triangles": 8560,
+      "vertices": 4282
+    },
+    {
+      "name": "GEO_Wrist_R",
+      "type": "MESH",
+      "triangles": 1216,
+      "vertices": 610
+    },
+    {
+      "name": "GEO_Foot_R",
+      "type": "MESH",
+      "triangles": 2112,
+      "vertices": 1058
+    },
+    {
+      "name": "GEO_Ankle_R",
+      "type": "MESH",
+      "triangles": 1216,
+      "vertices": 610
+    }
+  ],
+  "coordinates": "glTF Y-up, front +Z",
+  "bodyDiameter": 3.4,
+  "bodyThicknessApprox": 2.2,
+  "overallHeightApprox": 3.775,
+  "semantics": {
+    "body": "CTRL_Body",
+    "leftHand": "CTRL_Hand_L",
+    "rightHand": "CTRL_Hand_R",
+    "leftFoot": "CTRL_Foot_L",
+    "rightFoot": "CTRL_Foot_R",
+    "eyes": "Face_Eyes",
+    "mouth": "Face_Mouth",
+    "brows": "Face_Brows",
+    "circuits": "Circuits_Mint",
+    "phone": "ANCHOR_Prop_Hand_R",
+    "computer": "ANCHOR_Computer",
+    "clothingFront": "ANCHOR_Clothing_Front",
+    "clothingBack": "ANCHOR_Clothing_Back"
+  },
+  "visibilityGroups": [
+    {
+      "id": "core",
+      "node": "Body_Core"
+    },
+    {
+      "id": "coral",
+      "node": "GEO_Shell_Continuous",
+      "material": "MAT_Shell_Coral"
+    },
+    {
+      "id": "teal",
+      "node": "GEO_Shell_Continuous",
+      "material": "MAT_Shell_Turquoise"
+    },
+    {
+      "id": "lavender",
+      "node": "GEO_Shell_Continuous",
+      "material": "MAT_Shell_Lavender"
+    },
+    {
+      "id": "blue",
+      "node": "GEO_Shell_Continuous",
+      "material": "MAT_Shell_Blue"
+    },
+    {
+      "id": "screen",
+      "node": "Face_Screen"
+    },
+    {
+      "id": "eyes",
+      "node": "Face_Eyes"
+    },
+    {
+      "id": "mouth",
+      "node": "Face_Mouth"
+    },
+    {
+      "id": "brows",
+      "node": "Face_Brows"
+    },
+    {
+      "id": "circuits",
+      "node": "Circuits_Mint"
+    },
+    {
+      "id": "connections",
+      "node": "Limb_Connections"
+    },
+    {
+      "id": "hands",
+      "node": "GEO_Hand_"
+    },
+    {
+      "id": "feet",
+      "node": "GEO_Foot_"
+    }
+  ],
+  "notes": [
+    "Final user revision: photo-like rounded body; one continuous front/back shell, four material regions; screen recessed nearly flush; physically engraved circuits.",
+    "Reference proportions and circuit layout approximated by authored geometry; no perfect-match claim.",
+    "Hands and feet use independent pivots, no skeletal animation or garment system."
+  ],
+  "glbBytes": 1753184,
+  "propsSource": "props3d.js",
+  "armStyle": {
+    "id": "balanced-fixed-length",
+    "version": "2.1.0",
+    "source": "arms3d.js",
+    "upperLength": 0.49,
+    "lowerLength": 0.49,
+    "maxReach": 0.94
+  }
+}

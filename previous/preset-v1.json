@@ -1,0 +1,55 @@
+{
+  "schema": "ohana-agent-lab",
+  "version": 1,
+  "settings": {
+    "speed": 1,
+    "intensity": 1,
+    "size": 160,
+    "motion": "pixel",
+    "dark": false,
+    "ab": true,
+    "reduced": false,
+    "limbs": true,
+    "expression": "auto",
+    "repeat": true,
+    "variantA": "a",
+    "variantB": "b",
+    "handOrder": "right",
+    "grid": false,
+    "anchors": false
+  },
+  "layers": {
+    "shadow": true,
+    "leftFoot": true,
+    "rightFoot": true,
+    "leftHand": true,
+    "rightHand": true,
+    "teal": true,
+    "coral": true,
+    "lavender": true,
+    "blue": true,
+    "circuitTop": true,
+    "circuitLeft": true,
+    "circuitRight": true,
+    "circuitBottom": true,
+    "screen": true,
+    "leftEye": true,
+    "rightEye": true,
+    "mouth": true,
+    "effects": true
+  },
+  "favorites": [
+    "greet",
+    "listen",
+    "think",
+    "run",
+    "jump"
+  ],
+  "notes": {
+    "greet": "Esempio: confrontare il saluto breve A con il saluto a due mani B."
+  },
+  "choices": {
+    "greet": "a",
+    "jump": "b"
+  }
+}
