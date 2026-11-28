@@ -1,0 +1,61 @@
+{
+  "environment": "win32 x64; installed Chrome headless; actual Three.js WebGL rendering (software or hardware)",
+  "tests": [
+    {
+      "name": "11 selectable clips render distinct WebGL frames during actual seeking",
+      "result": "PASS"
+    },
+    {
+      "name": "One-shot playback stops exactly at its endpoint",
+      "result": "PASS"
+    },
+    {
+      "name": "Loop checkbox can repeat a one-shot clip",
+      "result": "PASS"
+    },
+    {
+      "name": "Timeline pauses and seeks to exact fraction",
+      "result": "PASS"
+    },
+    {
+      "name": "Reduced-motion rendering remains still across seeks",
+      "result": "PASS"
+    },
+    {
+      "name": "Four camera presets and reset work",
+      "result": "PASS"
+    },
+    {
+      "name": "Desktop demo shows soft prompt and selects snooze gesture",
+      "result": "PASS"
+    },
+    {
+      "name": "Transparent PNG download is a valid RGBA image",
+      "result": "PASS"
+    },
+    {
+      "name": "Every clip exports a transparent 12 fps sprite sheet with a restorable view",
+      "result": "PASS"
+    },
+    {
+      "name": "Manifest download matches all shipped atlases",
+      "result": "PASS"
+    },
+    {
+      "name": "Mobile layout fits without horizontal overflow",
+      "result": "PASS"
+    },
+    {
+      "name": "Existing Ohana page loads its catalogue and the new entry link",
+      "result": "PASS"
+    },
+    {
+      "name": "No page errors, no external network requests",
+      "result": "PASS"
+    }
+  ],
+  "passed": 13,
+  "failed": 0,
+  "errors": [],
+  "externalRequests": []
+}

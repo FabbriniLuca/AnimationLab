@@ -1,0 +1,87 @@
+{
+  "environment": "Node + actual shipped GLB and Three.js geometry; not a GPU/browser test",
+  "tests": [
+    {
+      "name": "Only implemented clips are advertised",
+      "result": "PASS"
+    },
+    {
+      "name": "All samples finite, both variants and full intensity range",
+      "result": "PASS"
+    },
+    {
+      "name": "Blink contracts around each eye center and reopens without moving the face",
+      "result": "PASS"
+    },
+    {
+      "name": "Greeting moves the hand and wrist together and returns to neutral",
+      "result": "PASS"
+    },
+    {
+      "name": "Scrubbing is deterministic and paused poses do not accumulate changes",
+      "result": "PASS"
+    },
+    {
+      "name": "Reduced motion stays static and unsupported clips reset all channels",
+      "result": "PASS"
+    },
+    {
+      "name": "Instances share geometry without sharing animated transforms",
+      "result": "PASS"
+    },
+    {
+      "name": "Phone pickup holds and putting away clears phone and all targeted hands",
+      "result": "PASS"
+    },
+    {
+      "name": "Phone screen normal points toward Ohana in pickup, call and messaging",
+      "result": "PASS"
+    },
+    {
+      "name": "Laptop screen faces Ohana and chair, sofa, desk are distinct",
+      "result": "PASS"
+    },
+    {
+      "name": "Switching props, neutral and unsupported clips leaves no stale scenery",
+      "result": "PASS"
+    },
+    {
+      "name": "All reduced gestures are time independent and masks hide props and arm connections",
+      "result": "PASS"
+    },
+    {
+      "name": "Jump lifts the feet with the body, walking alternates feet, speech has a real changing mouth",
+      "result": "PASS"
+    },
+    {
+      "name": "Disposal releases runtime prop geometry without disposing shared mascot geometry",
+      "result": "PASS"
+    },
+    {
+      "name": "A model with no semantic hands or face does not invent arms, devices or a mouth",
+      "result": "PASS"
+    },
+    {
+      "name": "Plush arms keep fixed bone lengths and unit mesh scale across all gestures",
+      "result": "PASS"
+    },
+    {
+      "name": "Phone and laptop hand targets remain within the new short arm reach",
+      "result": "PASS"
+    },
+    {
+      "name": "Phone pickup and put-away use one fixed shoulder, a rigid grip and monotone paths",
+      "result": "PASS"
+    },
+    {
+      "name": "Computer typing has visible alternating wrist and elbow travel in all three seats",
+      "result": "PASS"
+    },
+    {
+      "name": "Phone elbows follow a continuous bend without flipping during pickup and put-away",
+      "result": "PASS"
+    }
+  ],
+  "passed": 20,
+  "failed": 0
+}

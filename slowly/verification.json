@@ -1,0 +1,71 @@
+{
+  "environment": "Node + actual Three.js geometry; browser tests reported separately",
+  "tests": [
+    {
+      "name": "All eleven requested clip IDs and timings",
+      "result": "PASS"
+    },
+    {
+      "name": "All poses and actual mesh vertices remain finite over 101 samples per clip",
+      "result": "PASS"
+    },
+    {
+      "name": "Absolute seeking is independent of previous animation",
+      "result": "PASS"
+    },
+    {
+      "name": "All loop endpoints are continuous",
+      "result": "PASS"
+    },
+    {
+      "name": "Single clips clamp at their end; explicit repeat wraps",
+      "result": "PASS"
+    },
+    {
+      "name": "Reduced motion is independent of sampled time",
+      "result": "PASS"
+    },
+    {
+      "name": "Idle actually breathes and blinks while seated",
+      "result": "PASS"
+    },
+    {
+      "name": "Walk alternates legs and moves root",
+      "result": "PASS"
+    },
+    {
+      "name": "Appear and disappear have opposite, bounded endpoints",
+      "result": "PASS"
+    },
+    {
+      "name": "Wave raises the right wrist",
+      "result": "PASS"
+    },
+    {
+      "name": "Eye rest brings both hands to eye level",
+      "result": "PASS"
+    },
+    {
+      "name": "Cup follows the wrist, reaches the mouth and stays absent from other clips",
+      "result": "PASS"
+    },
+    {
+      "name": "Sleep keeps eyes shut; celebrate has a hop; impatient taps a foot",
+      "result": "PASS"
+    },
+    {
+      "name": "Zero intensity removes displacement; invalid inputs are rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "Published reference files are valid PNGs",
+      "result": "PASS"
+    },
+    {
+      "name": "All original repository blobs preserved except the additive entry link",
+      "result": "PASS"
+    }
+  ],
+  "passed": 16,
+  "failed": 0
+}

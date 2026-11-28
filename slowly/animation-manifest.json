@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "character": "slowly-sloth",
+  "model": "sloth-model.js",
+  "sourceReference": "references/sloth-approved.png",
+  "coordinates": "Three.js, +Y up, +Z front; camera front; transparent RGBA",
+  "spriteSheet": {
+    "directory": "sprites/",
+    "fps": 12,
+    "frameWidth": 256,
+    "frameHeight": 256,
+    "columns": 8,
+    "order": "row-major",
+    "camera": "front",
+    "intensity": 1,
+    "reduced": false,
+    "loopEndpoint": "excluded",
+    "oneShotEndpoint": "included"
+  },
+  "clips": [
+    {
+      "id": "idle",
+      "name": "Un respiro alla volta",
+      "duration": 6,
+      "loop": true,
+      "context": "Seduto sul desktop",
+      "description": "Respira piano, inclina appena la testa e sbatte gli occhi.",
+      "frames": 72,
+      "rows": 9,
+      "file": "idle-12fps.png"
+    },
+    {
+      "id": "walk",
+      "name": "Due piccoli passi",
+      "duration": 4,
+      "loop": true,
+      "context": "Lungo la barra delle applicazioni",
+      "description": "Cammina con passi alternati, peso sul piede e braccia morbide.",
+      "frames": 48,
+      "rows": 6,
+      "file": "walk-12fps.png"
+    },
+    {
+      "id": "appear",
+      "name": "Eccomi qui",
+      "duration": 2,
+      "loop": false,
+      "context": "Dal bordo dello schermo",
+      "description": "Le mani afferrano il bordo, poi testa e corpo risalgono.",
+      "frames": 24,
+      "rows": 3,
+      "file": "appear-12fps.png"
+    },
+    {
+      "id": "wave",
+      "name": "Un saluto gentile",
+      "duration": 2,
+      "loop": false,
+      "context": "Richiama l’attenzione",
+      "description": "Alza una mano, saluta e la riporta lentamente al fianco.",
+      "frames": 24,
+      "rows": 3,
+      "file": "wave-12fps.png"
+    },
+    {
+      "id": "eye_rest",
+      "name": "Riposa gli occhi",
+      "duration": 3,
+      "loop": false,
+      "context": "Pausa occhi · 20 secondi",
+      "description": "Porta le mani agli occhi, li chiude e riapre con calma.",
+      "frames": 36,
+      "rows": 5,
+      "file": "eye_rest-12fps.png"
+    },
+    {
+      "id": "stretch",
+      "name": "Spalle leggere",
+      "duration": 4,
+      "loop": false,
+      "context": "Pausa postura · 1 minuto",
+      "description": "Solleva entrambe le braccia, si allunga e si inclina da un lato all’altro.",
+      "frames": 48,
+      "rows": 6,
+      "file": "stretch-12fps.png"
+    },
+    {
+      "id": "drink",
+      "name": "Un sorso di calma",
+      "duration": 4,
+      "loop": false,
+      "context": "Durante la pausa",
+      "description": "Solleva una tazza, la porta alla bocca, beve e la abbassa.",
+      "frames": 48,
+      "rows": 6,
+      "file": "drink-12fps.png"
+    },
+    {
+      "id": "sleep",
+      "name": "Un piccolo riposo",
+      "duration": 6,
+      "loop": true,
+      "context": "PC inattivo",
+      "description": "Occhi chiusi, testa appoggiata e respiro lento. Nessun movimento di cammino.",
+      "frames": 72,
+      "rows": 9,
+      "file": "sleep-12fps.png"
+    },
+    {
+      "id": "celebrate",
+      "name": "Ben fatto",
+      "duration": 2,
+      "loop": false,
+      "context": "Pausa completata",
+      "description": "Un piccolo saltello morbido e le braccia aperte, senza effetti lampeggianti.",
+      "frames": 24,
+      "rows": 3,
+      "file": "celebrate-12fps.png"
+    },
+    {
+      "id": "disappear",
+      "name": "Torno fra poco",
+      "duration": 2,
+      "loop": false,
+      "context": "Sotto il bordo dello schermo",
+      "description": "Si gira appena, si appoggia con le mani e scende dietro il bordo.",
+      "frames": 24,
+      "rows": 3,
+      "file": "disappear-12fps.png"
+    },
+    {
+      "id": "impatient",
+      "name": "Quando vuoi, sono qui",
+      "duration": 3,
+      "loop": false,
+      "context": "Pausa rimandata",
+      "description": "Inclina la testa, appoggia le mani sui fianchi e picchietta un piede con discrezione.",
+      "frames": 36,
+      "rows": 5,
+      "file": "impatient-12fps.png"
+    }
+  ]
+}

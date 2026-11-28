@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'">
+  <title>Slowly · AnimationLab</title><link rel="icon" href="data:,"><link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header><a class="wordmark" href="../">AnimationLab <span>/ slowly.</span></a><a href="README.md">Guida allo studio ↗</a></header>
+<main>
+  <section class="intro"><div><p class="eyebrow">UN NUOVO COMPAGNO · 11 ANIMAZIONI 3D</p><h1>Prenditi il tuo tempo.</h1><p>Un piccolo bradipo, un promemoria gentile. Prova ogni gesto, al tuo ritmo.</p></div><span class="badge">Slowly · studio 01</span></section>
+  <div class="workspace">
+    <aside><div class="library-heading">I MOVIMENTI <span>11</span></div><nav id="clips" aria-label="Animazioni del bradipo"></nav><a class="back" href="../">← Torna a Ohana</a></aside>
+    <section class="studio" aria-label="Anteprima interattiva">
+      <div class="clip-heading"><div><p class="eyebrow" id="clipId">IDLE / LOOP</p><h2 id="clipTitle">Un respiro alla volta</h2><p id="clipDescription"></p></div><span class="duration" id="duration"></span></div>
+      <div class="stage" id="stage">
+        <div class="stage-top"><span id="context">Seduto sul desktop</span><span class="live">● 3D locale</span></div>
+        <div id="viewport" aria-label="Bradipo 3D, trascina per ruotare"></div>
+        <div class="bubble" id="bubble" hidden><strong id="bubbleTitle">Riposa gli occhi!</strong><p id="bubbleText">Guarda qualcosa a 6 metri di distanza per 20 secondi.</p><div><button id="demoSnooze">Tra 5 min</button><button id="demoStart" class="dark">Inizia pausa</button></div><small>Simulazione · nessun promemoria di sistema</small></div>
+        <div class="taskbar" aria-hidden="true"><span>⌘</span><span>⌕</span><span>▱</span><span>◎</span><span>‹/›</span></div>
+        <p id="renderStatus" class="render-status" role="status">Caricamento del bradipo…</p>
+      </div>
+      <div class="transport"><button id="play" class="dark">Pausa</button><button id="restart" title="Ricomincia la clip">↺ Ricomincia</button><input id="timeline" type="range" min="0" max="1000" value="0" aria-label="Posizione dell’animazione"><output id="time">0.00 / 6.00 s</output><label><input id="repeat" type="checkbox" checked> Ripeti</label></div>
+      <div class="tools"><label>Velocità <select id="speed"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></label><label>Intensità <input id="intensity" type="range" min="0" max="1.5" step="0.05" value="1"></label><label><input id="reduced" type="checkbox"> Movimento ridotto</label><label><input id="desktop" type="checkbox"> Contesto desktop</label></div>
+      <div class="view-tools"><span>Vista</span><button data-view="front" aria-pressed="true">Frontale</button><button data-view="quarter" aria-pressed="false">Tre quarti</button><button data-view="profile" aria-pressed="false">Profilo</button><button data-view="back" aria-pressed="false">Retro</button><button id="resetCamera">Ripristina</button></div>
+      <div class="export-tools"><button id="exportFrame">Scarica PNG trasparente</button><button id="exportAtlas">Esporta sprite sheet · 12 fps</button><button id="exportManifest">Scarica manifest JSON</button></div>
+      <p id="notice" class="notice" role="status">Trascina per ruotare, usa la rotella per lo zoom. Nessuna connessione richiesta.</p>
+    </section>
+    <aside class="reference"><p class="eyebrow">IL TUO RIFERIMENTO</p><a href="references/sloth-approved.png" target="_blank"><img src="references/sloth-approved.png" alt="Bradipo di riferimento approvato: marrone, viso crema, occhi lucidi e piccole unghie chiare"></a><h3>La stessa direzione, in volume.</h3><p>Nuova ricostruzione geometrica dalla tua immagine frontale. Il profilo, il retro e le parti nascoste sono interpretazioni da valutare.</p><p>Le animazioni e i modelli Ohana sono conservati. Qui si lavora soltanto sul set Slowly.</p><details><summary>Riferimento dell’interazione</summary><img src="references/desktop-reference.png" alt="Prototipo dell’overlay desktop con fumetto e promemoria soft"><p>Il bradipo schematico di questa tavola descrive il comportamento; l’aspetto segue l’immagine sopra.</p></details></aside>
+  </div>
+  <footer>slowly. <span>Take your time.</span><p>Movimenti procedurali deterministici · nessun audio · nessun modello esterno · dati locali</p></footer>
+</main><script type="module" src="studio.js"></script>
+</body></html>

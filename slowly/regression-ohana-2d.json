@@ -1,0 +1,159 @@
+{
+  "environment": "Node v20.18.1; VM DOM/canvas harness (not a browser)",
+  "tests": [
+    {
+      "name": "48 stable unique clip IDs with complete metadata",
+      "result": "PASS"
+    },
+    {
+      "name": "Every clip renders finite pixel geometry, both variants, 21 samples",
+      "result": "PASS"
+    },
+    {
+      "name": "A/B greetings, thinking, running and jumps are genuinely different",
+      "result": "PASS"
+    },
+    {
+      "name": "100 rapid selections/restarts keep a single RAF and final state wins",
+      "result": "PASS"
+    },
+    {
+      "name": "Independent face change preserves current clip and elapsed time",
+      "result": "PASS"
+    },
+    {
+      "name": "Non-repeating clip ends and returns transient channels to rest",
+      "result": "PASS"
+    },
+    {
+      "name": "Repeat checkbox can stop a default looping clip",
+      "result": "PASS"
+    },
+    {
+      "name": "Reduced motion freezes displacement, squash, blinking and effects",
+      "result": "PASS"
+    },
+    {
+      "name": "Background cancels RAF and freezes clip time; resume avoids catch-up",
+      "result": "PASS"
+    },
+    {
+      "name": "Elapsed time independent of refresh rate (30 versus 60 fps)",
+      "result": "PASS"
+    },
+    {
+      "name": "Versioned JSON round trip preserves favorites, notes, variants and settings",
+      "result": "PASS"
+    },
+    {
+      "name": "Invalid JSON data rejected: schema, types, bounds, unknown IDs, unsafe fields",
+      "result": "PASS"
+    },
+    {
+      "name": "All scene sequences complete and can be stopped at any step",
+      "result": "PASS"
+    },
+    {
+      "name": "New clip cancels an active scene immediately",
+      "result": "PASS"
+    },
+    {
+      "name": "Audio object URLs revoked on replace/remove; pause stops mouth",
+      "result": "PASS"
+    },
+    {
+      "name": "Old v1 presets migrate without losing choices and select the actual artwork",
+      "result": "PASS"
+    },
+    {
+      "name": "A/B character and artwork resolution are independent and preserve animation time",
+      "result": "PASS"
+    },
+    {
+      "name": "Canvas CSS, logical grid and physical pixels are separate at DPR 1 / 1.5 / 2",
+      "result": "PASS"
+    },
+    {
+      "name": "All sets/resolutions render common clips and phone key poses with finite coordinates",
+      "result": "PASS"
+    },
+    {
+      "name": "No hands, feet, circuits or phone are invented for Luma demo",
+      "result": "PASS"
+    },
+    {
+      "name": "Saved clip choices include character version and artwork, and can be reapplied",
+      "result": "PASS"
+    },
+    {
+      "name": "Unknown character/version/artwork in presets is rejected before applying",
+      "result": "PASS"
+    },
+    {
+      "name": "Phone pickup holds at the face, answering speaks, putting away clears the prop",
+      "result": "PASS"
+    },
+    {
+      "name": "Reduced phone gesture is a static supported pose without hidden oscillation",
+      "result": "PASS"
+    },
+    {
+      "name": "Smartphone messaging coordinates two hands with the prop and keeps the mouth closed",
+      "result": "PASS"
+    },
+    {
+      "name": "Chair, sofa and desk typing have separate scenery and coordinated hands",
+      "result": "PASS"
+    },
+    {
+      "name": "Reduced typing has static hands, and changing state clears the computer and furniture",
+      "result": "PASS"
+    },
+    {
+      "name": "Original renderer is preserved byte for byte",
+      "result": "PASS"
+    },
+    {
+      "name": "Jump excursion stays inside the frame at maximum intensity",
+      "result": "PASS"
+    },
+    {
+      "name": "Reset requires explicit confirmation and restores local defaults",
+      "result": "PASS"
+    },
+    {
+      "name": "v2 presets keep 2D choices and obtain compatible neutral 3D defaults",
+      "result": "PASS"
+    },
+    {
+      "name": "v3 preserves independent renderers, camera, lighting and part mask",
+      "result": "PASS"
+    },
+    {
+      "name": "Invalid 3D model, camera, lighting and part fields are rejected",
+      "result": "PASS"
+    },
+    {
+      "name": "2D catalog and character renderers match authoritative original hashes with portable line endings",
+      "result": "PASS"
+    },
+    {
+      "name": "3D adapter creates no second animation scheduler or remote dependency",
+      "result": "PASS"
+    },
+    {
+      "name": "Previous 0.4 model presets migrate to 0.5 without changing views or cameras",
+      "result": "PASS"
+    },
+    {
+      "name": "Studio camera controls target a visible 3D panel instead of the hidden inspector",
+      "result": "PASS"
+    }
+  ],
+  "summary": {
+    "passed": 37,
+    "failed": 0,
+    "maxPendingRaf": 1,
+    "drawCalls": 4063491
+  }
+}
