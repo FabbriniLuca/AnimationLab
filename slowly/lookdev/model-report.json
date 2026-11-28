@@ -1,0 +1,9 @@
+{
+  "blender": "5.0.0",
+  "status": "static appearance study; no rig or new animations",
+  "meshes": 28,
+  "vertices": 84071,
+  "triangles": 167484,
+  "renderer": "Cycles CPU, 48 samples, denoised",
+  "reference": "../references/sloth-approved.png"
+}

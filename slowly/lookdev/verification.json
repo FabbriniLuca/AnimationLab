@@ -1,0 +1,40 @@
+{
+  "environment": "Windows; Blender 5.0 Cycles CPU renders; Chrome headless WebGL review",
+  "tests": [
+    {
+      "name": "New front render loads with a transparent 1000x1000 source",
+      "result": "PASS"
+    },
+    {
+      "name": "Three-quarter render loads through its control",
+      "result": "PASS"
+    },
+    {
+      "name": "Actual new GLB loads, has geometry, and contains no pretend animation clips",
+      "result": "PASS"
+    },
+    {
+      "name": "Real model rotation responds to pointer dragging",
+      "result": "PASS"
+    },
+    {
+      "name": "Mobile review has no horizontal overflow and defaults remain viewable",
+      "result": "PASS"
+    },
+    {
+      "name": "Old studio includes the new review link",
+      "result": "PASS"
+    },
+    {
+      "name": "Every previous model, animation and sprite is unchanged",
+      "result": "PASS"
+    },
+    {
+      "name": "No browser errors",
+      "result": "PASS"
+    }
+  ],
+  "passed": 8,
+  "failed": 0,
+  "errors": []
+}
