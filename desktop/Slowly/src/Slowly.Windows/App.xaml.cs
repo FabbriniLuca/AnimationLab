@@ -1,0 +1,247 @@
+using System.Diagnostics;
+using System.IO;
+using System.Windows;
+using System.Windows.Interop;
+using System.Windows.Threading;
+using Microsoft.Win32;
+using Slowly.Core;
+using Slowly.Infrastructure;
+using Forms = System.Windows.Forms;
+
+namespace Slowly.Windows;
+
+public partial class App : System.Windows.Application
+{
+    private readonly BreakEngine engine = new();
+    private static string SettingsPath()
+    {
+        var args = Environment.GetCommandLineArgs(); var i = Array.IndexOf(args, "--data-dir");
+        var root = i >= 0 && i + 1 < args.Length ? args[i + 1] : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Slowly");
+        return Path.Combine(root, "settings.json");
+    }
+    private readonly SettingsStore store = new(SettingsPath());
+    private AppSettings settings = new();
+    private Localization text = new("it");
+    private OverlayWindow overlay = null!;
+    private SettingsWindow? preferences;
+    private Forms.NotifyIcon tray = null!;
+    private readonly DispatcherTimer timer = new() { Interval = TimeSpan.FromMilliseconds(500) };
+    private readonly Stopwatch elapsed = new();
+    private TimeSpan previous;
+    private bool locked, disconnected, suspended, reminderWasVisible, quitting;
+    private TimeSpan shownAt;
+    private TimeSpan pauseUntil;
+    private Mutex? instance;
+    private EventWaitHandle? showSettings;
+
+    protected override void OnStartup(StartupEventArgs e)
+    {
+        base.OnStartup(e);
+        var originalForeground = NativeDesktop.GetForegroundWindow();
+        var smokeSuffix = e.Args.Contains("--smoke-test") ? ".Smoke." + Environment.ProcessId : "";
+        instance = new Mutex(true, "Local\\Slowly.Desktop.SingleInstance" + smokeSuffix, out var first);
+        if (!first)
+        {
+            if (!e.Args.Contains("--background") && !e.Args.Contains("--smoke-test"))
+            {
+                try { using var signal = EventWaitHandle.OpenExisting("Local\\Slowly.ShowSettings"); signal.Set(); }
+                catch (WaitHandleCannotBeOpenedException) { }
+            }
+            instance.Dispose(); instance = null; Shutdown(e.Args.Contains("--smoke-test") ? 2 : 0); return;
+        }
+        showSettings = new(false, EventResetMode.AutoReset, "Local\\Slowly.ShowSettings" + smokeSuffix);
+        var firstLaunch = !File.Exists(SettingsPath());
+        settings = store.Load(); text = new(settings.Language); engine.Reconfigure(settings.Schedule);
+        IMascotSource images;
+        try { images = new PngSequenceMascotSource(Path.Combine(AppContext.BaseDirectory, "Assets", "Animations")); }
+        catch (Exception ex) when (ex is IOException or System.Text.Json.JsonException) { images = new StaticMascotSource(Path.Combine(AppContext.BaseDirectory, "Assets")); }
+        overlay = new(images);
+        overlay.StartRequested += () => { Tick(); if (engine.StartBreak()) PlayActive(); Refresh(); };
+        overlay.SnoozeRequested += () => { Tick(); engine.Snooze(TimeSpan.FromMinutes(settings.SnoozeMinutes)); overlay.Play(MascotPose.Impatient); Refresh(); };
+        overlay.CancelRequested += () => { Tick(); engine.CancelBreak(); engine.Snooze(TimeSpan.FromMinutes(settings.SnoozeMinutes)); overlay.Play(MascotPose.Impatient); Refresh(); };
+        overlay.SettingsRequested += OpenSettings;
+        overlay.PositionChanged += SavePosition;
+        tray = new Forms.NotifyIcon { Icon = System.Drawing.SystemIcons.Information, Text = "Slowly", Visible = true };
+        tray.DoubleClick += (_, _) => Dispatcher.Invoke(OpenSettings);
+        UpdateTray();
+        SystemEvents.SessionSwitch += OnSessionSwitch;
+        SystemEvents.PowerModeChanged += OnPowerChanged;
+        SystemEvents.DisplaySettingsChanged += OnDisplayChanged;
+        locked = NativeDesktop.InputDesktopUnavailable();
+        engine.Advance(TimeSpan.Zero, State);
+        SessionEnding += (_, _) => Quit();
+        elapsed.Start(); timer.Tick += (_, _) => Tick(); timer.Start();
+        overlay.Render(engine, settings, text);
+        overlay.Show(); NativeDesktop.Place(overlay, settings.PixelX, settings.PixelY);
+        Refresh();
+        if (!e.Args.Contains("--smoke-test") && !e.Args.Contains("--background") && (firstLaunch || e.Args.Contains("--settings"))) OpenSettings();
+        if (store.Warning is not null)
+            Dispatcher.BeginInvoke(() => System.Windows.MessageBox.Show(text.Pick("Impossibile leggere le impostazioni. Uso i valori iniziali; il file originale è conservato.\n", "Settings could not be read. Using defaults; the original file is preserved.\n") + store.Warning, "Slowly"));
+        if (e.Args.Contains("--smoke-test"))
+        {
+            // Opt-in lifecycle check: actual WPF window, native placement and tray, then clean exit.
+            var smoke = new DispatcherTimer { Interval = TimeSpan.FromSeconds(3) };
+            smoke.Tick += (_, _) =>
+            {
+                smoke.Stop();
+                var index = Array.IndexOf(e.Args, "--smoke-report");
+                var report = index >= 0 && index + 1 < e.Args.Length ? e.Args[index + 1] : null;
+                try { DesktopSmokeCheck.Run(overlay, originalForeground, report); Quit(); }
+                catch (Exception ex)
+                {
+                    if (report is not null) File.AppendAllText(report, Environment.NewLine + ex);
+                    Quit(1);
+                }
+            }; smoke.Start();
+        }
+    }
+    private SessionState State => suspended ? SessionState.Suspended : locked || disconnected ? SessionState.Locked
+        : elapsed.Elapsed < pauseUntil ? SessionState.Paused : SessionState.Available;
+    private void Tick()
+    {
+        if (quitting) return;
+        if (showSettings?.WaitOne(0) == true) OpenSettings();
+        var now = elapsed.Elapsed;
+        var delta = now - previous; previous = now;
+        // Unknown dispatcher stalls are not work or break evidence. Known away sessions can be long.
+        if (State == SessionState.Available && delta > TimeSpan.FromSeconds(5))
+        {
+            engine.CancelBreak(); delta = TimeSpan.Zero;
+        }
+        var idle = NativeDesktop.IdleTime();
+        var activeBefore = engine.Active;
+        engine.Advance(delta, State, idle is null || idle >= TimeSpan.FromSeconds(settings.IdleSeconds));
+        if (activeBefore is not null && engine.Active is null && State == SessionState.Available && activeBefore.Elapsed + delta >= activeBefore.Required)
+            overlay.Play(MascotPose.Celebrate);
+        if (engine.Visible is not null && reminderWasVisible && now - shownAt >= TimeSpan.FromSeconds(45))
+            engine.Snooze(TimeSpan.FromMinutes(settings.SnoozeMinutes));
+        Refresh();
+    }
+    private void Refresh()
+    {
+        var visible = State is SessionState.Available or SessionState.Paused && (engine.Active is not null || engine.Visible is not null || settings.Presence == PresenceMode.Always);
+        var reminderVisible = visible && engine.Visible is not null;
+        if (reminderVisible && !reminderWasVisible)
+        {
+            shownAt = elapsed.Elapsed;
+            overlay.Remind();
+            if (settings.Audio) System.Media.SystemSounds.Asterisk.Play();
+        }
+        reminderWasVisible = reminderVisible;
+        overlay.Render(engine, settings, text, State == SessionState.Paused, State is SessionState.Locked or SessionState.Suspended);
+        preferences?.UpdateStatus(StatusText());
+    }
+    private void OnSessionSwitch(object sender, SessionSwitchEventArgs e) => Dispatcher.Invoke(() =>
+    {
+        Tick();
+        if (e.Reason == SessionSwitchReason.SessionLock) locked = true;
+        if (e.Reason == SessionSwitchReason.SessionUnlock) locked = false;
+        if (e.Reason is SessionSwitchReason.RemoteDisconnect or SessionSwitchReason.ConsoleDisconnect) disconnected = true;
+        if (e.Reason is SessionSwitchReason.RemoteConnect or SessionSwitchReason.ConsoleConnect)
+        {
+            disconnected = false; locked = NativeDesktop.InputDesktopUnavailable();
+        }
+        engine.Advance(TimeSpan.Zero, State); Refresh();
+    });
+    private void OnPowerChanged(object sender, PowerModeChangedEventArgs e) => Dispatcher.Invoke(() =>
+    {
+        // Tick before transition attributes the suspended interval to the previous state.
+        Tick();
+        if (e.Mode == PowerModes.Suspend) suspended = true;
+        if (e.Mode == PowerModes.Resume) suspended = false;
+        engine.Advance(TimeSpan.Zero, State); Refresh();
+    });
+    private void OnDisplayChanged(object? sender, EventArgs e) => Dispatcher.BeginInvoke(() => NativeDesktop.Clamp(overlay));
+    private void UpdateTray()
+    {
+        var old = tray.ContextMenuStrip;
+        var menu = new Forms.ContextMenuStrip();
+        menu.Items.Add(text.Pick("Impostazioni…", "Settings…"), null, (_, _) => Dispatcher.Invoke(OpenSettings));
+        menu.Items.Add(text.Pick("Rimanda promemoria", "Snooze reminders"), null, (_, _) => Dispatcher.Invoke(() => { Tick(); engine.Snooze(TimeSpan.FromMinutes(settings.SnoozeMinutes)); Refresh(); }));
+        menu.Items.Add(text.Pick("Pausa occhi adesso", "Take an eye break now"), null, (_, _) => Dispatcher.Invoke(() => StartManual(BreakKind.Eyes)));
+        menu.Items.Add(text.Pick("Sospendi / riprendi promemoria", "Pause / resume reminders"), null, (_, _) => Dispatcher.Invoke(TogglePause));
+        menu.Items.Add(text.Pick("Riporta sullo schermo principale", "Move to primary display"), null, (_, _) => Dispatcher.Invoke(() => { NativeDesktop.Place(overlay); SavePosition(); }));
+        menu.Items.Add(text.Pick("Esci", "Exit"), null, (_, _) => Dispatcher.Invoke(Quit));
+        tray.ContextMenuStrip = menu; old?.Dispose();
+    }
+    private void OpenSettings()
+    {
+        if (preferences is not null) { preferences.Activate(); return; }
+        preferences = new(settings, text, proposed =>
+        {
+            // Position can change while settings are open. Keep the freshest placement.
+            proposed = proposed with { PixelX = settings.PixelX, PixelY = settings.PixelY };
+            if (!TrySave(proposed)) return false;
+            engine.Reconfigure(proposed.Schedule);
+            settings = proposed; text = new(settings.Language); UpdateTray(); Refresh(); return true;
+        }, pose => overlay.Preview(pose), StartManual, TogglePause, Quit);
+        preferences.Closed += (_, _) => preferences = null;
+        preferences.Show();
+        preferences.UpdateStatus(StatusText());
+    }
+    private void PlayActive()
+    {
+        if (engine.Active is { } a) overlay.Play(a.Kind switch { BreakKind.Eyes => MascotPose.EyeRest, BreakKind.Long => MascotPose.Drink, _ => MascotPose.Stretch });
+    }
+    private void StartManual(BreakKind kind)
+    {
+        Tick(); pauseUntil = TimeSpan.Zero; engine.Advance(TimeSpan.Zero, State);
+        if (engine.StartBreak(kind)) PlayActive(); Refresh();
+    }
+    private void TogglePause()
+    {
+        Tick(); pauseUntil = State == SessionState.Paused ? TimeSpan.Zero : elapsed.Elapsed + TimeSpan.FromMinutes(30);
+        engine.Advance(TimeSpan.Zero, State); UpdateTray(); Refresh();
+    }
+    private string StatusText()
+    {
+        if (State == SessionState.Paused) return text.Pick("Promemoria sospesi · ripresa tra ", "Reminders paused · resuming in ") + (pauseUntil - elapsed.Elapsed).ToString(@"mm\:ss");
+        if (engine.Active is { } a) return text.Title(a.Kind) + " · " + (a.Required - a.Elapsed).ToString(@"mm\:ss");
+        if (engine.Pending is { } pending) return text.Pick("Pausa dovuta: ", "Break due: ") + text.Title(pending.Kind);
+        var enabled = settings.Schedule.Rules().Where(r => r.Enabled).ToArray();
+        if (enabled.Length == 0) return text.Pick("Promemoria disattivati", "Reminders disabled");
+        var next = enabled.OrderBy(r => r.Interval - engine.Worked(r.Kind)).First();
+        return text.Pick("Prossima pausa: ", "Next break: ") + text.Title(next.Kind) + " · " + (next.Interval - engine.Worked(next.Kind)).ToString(@"hh\:mm\:ss");
+    }
+    private bool TrySave(AppSettings proposed)
+    {
+        var startupChanged = proposed.StartWithWindows != settings.StartWithWindows;
+        try
+        {
+            if (startupChanged) StartupService.Apply(proposed.StartWithWindows);
+            store.Save(proposed); return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException)
+        {
+            if (startupChanged)
+            {
+                try { StartupService.Apply(settings.StartWithWindows); }
+                catch (Exception rollback) when (rollback is IOException or UnauthorizedAccessException or System.Security.SecurityException) { }
+            }
+            System.Windows.MessageBox.Show(text.Pick("Impossibile salvare le impostazioni.\n", "Could not save settings.\n") + ex.Message, "Slowly"); return false;
+        }
+    }
+    private void SavePosition()
+    {
+        if (!NativeDesktop.GetWindowRect(new WindowInteropHelper(overlay).Handle, out var rect)) return;
+        var proposed = settings with { PixelX = rect.Left, PixelY = rect.Top };
+        if (TrySave(proposed)) settings = proposed;
+    }
+    private void Quit() => Quit(0);
+    private void Quit(int exitCode)
+    {
+        if (quitting) return;
+        quitting = true; timer.Stop();
+        preferences?.Close(); overlay.Close(); Shutdown(exitCode);
+    }
+    protected override void OnExit(ExitEventArgs e)
+    {
+        timer.Stop();
+        SystemEvents.SessionSwitch -= OnSessionSwitch;
+        SystemEvents.PowerModeChanged -= OnPowerChanged;
+        SystemEvents.DisplaySettingsChanged -= OnDisplayChanged;
+        if (tray is not null) { tray.Visible = false; tray.ContextMenuStrip?.Dispose(); tray.Dispose(); }
+        showSettings?.Dispose(); instance?.ReleaseMutex(); instance?.Dispose();
+        base.OnExit(e);
+    }
+}

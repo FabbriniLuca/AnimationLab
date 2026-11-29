@@ -1,0 +1,28 @@
+{
+  "environment": "Windows x64, Chrome headless, actual Blender GLB and PNG output",
+  "tests": [
+    {
+      "name": "All 11 PNG sequences have exactly 464 frames and correct dimensions",
+      "result": "PASS"
+    },
+    {
+      "name": "PNG preview switches between distinct actual frames for every clip",
+      "result": "PASS"
+    },
+    {
+      "name": "GLB loads 11 actual native rig clips; every clip animates the mesh",
+      "result": "PASS"
+    },
+    {
+      "name": "Every existing model, source animation and sprite is unchanged",
+      "result": "PASS"
+    },
+    {
+      "name": "No browser errors while playing native and prerendered clips",
+      "result": "PASS"
+    }
+  ],
+  "passed": 5,
+  "failed": 0,
+  "errors": []
+}

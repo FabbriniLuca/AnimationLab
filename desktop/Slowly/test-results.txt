@@ -1,0 +1,51 @@
+PASS Default preferences reproduce requested break rules
+PASS Disabled reminders preserve debt without prompting
+PASS Changing schedule preserves work and active duration
+PASS Active break still earns its own credit after reconfiguration
+PASS Manual break works before a reminder is due
+PASS Manual break cannot overlap or start while locked
+PASS Pausing reminders earns no automatic rest credit
+PASS Invalid animation and schedule preferences rejected
+PASS PNG frame clock loops and clamps deterministically
+PASS Animation sequence paths cannot escape asset root
+PASS Mascot appears once and settles into idle
+PASS Appearance then wave tolerate delayed rendering ticks
+PASS Snooze gesture finishes before disappearance
+PASS Celebration remains visible after break ends
+PASS Reduced motion avoids entrance and displacement
+PASS Preview can show a still pose with reduced motion
+PASS Lock immediately hides and clears a preview
+PASS Animation clock rejects reversal
+PASS Older JSON gains current default preferences
+PASS Exact eyes threshold
+PASS Posture coalesces overdue eyes
+PASS Hour coalesces three reminders
+PASS Two hours select fifteen minute break
+PASS Snooze preserves debt and exact expiry
+PASS Repeated snooze uses new deadline
+PASS Higher debt is coalesced on snooze expiry
+PASS Idle never earns break credit
+PASS Start requires visible reminder
+PASS Explicit eye break exact completion
+PASS Movement covers smaller breaks and interrupts continuous work
+PASS Regular movement prevents false continuous two hour debt
+PASS Posture completion does not reset continuous clock
+PASS Long break resets all clocks
+PASS Cancel never grants partial credit
+PASS No overlapping break
+PASS Short lock freezes clocks without credit
+PASS Long lock grants recovery on return
+PASS Short suspend cancels active break
+PASS Suspend interval earns no work
+PASS Separate short absences are not added
+PASS Lock plus suspend form one absence
+PASS Negative time rejected
+PASS Invalid snooze rejected
+PASS Invalid rules rejected
+PASS Tick partition invariance
+PASS Settings missing defaults
+PASS Settings roundtrip and atomic backup
+PASS Malformed settings preserved
+PASS Future settings version preserved
+PASS Invalid preferences rejected
+50/50 passed

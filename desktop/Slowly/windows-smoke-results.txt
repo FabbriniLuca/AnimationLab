@@ -1,0 +1,17 @@
+PASS WPF HWND created
+PASS Overlay is visible
+PASS WS_EX_NOACTIVATE
+PASS WS_EX_TOOLWINDOW
+PASS Overlay is not the foreground window
+PASS Per-monitor DPI available
+PASS Offscreen position recovered
+PASS All reminder and active-break views rendered in IT/EN
+PASS Manifest contains all 11 animations of current model
+PASS All 464 PNG frames decode successfully
+PASS Actual animation frames differ
+PASS Animation frames preserve transparent corners
+PASS Settings controls apply a custom interval
+PASS Invalid settings are rejected in the real window
+PASS Animation preview control invokes selected pose
+PASS Manual break control invokes real break action
+PASS Animation and break settings survive JSON reload

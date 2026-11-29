@@ -1,0 +1,32 @@
+using Slowly.Core;
+
+namespace Slowly.Windows;
+
+internal sealed class Localization(string language)
+{
+    private bool Italian => language == "it";
+    public string Pick(string it, string en) => Italian ? it : en;
+    public string Title(BreakKind kind) => kind switch
+    {
+        BreakKind.Eyes => Pick("Riposo degli occhi", "Rest your eyes"),
+        BreakKind.Posture => Pick("Cambia postura", "Change posture"),
+        BreakKind.Movement => Pick("È ora di muoversi", "Time to move"),
+        _ => Pick("Una pausa più lunga", "Take a longer break")
+    };
+    public string Advice(BreakKind kind) => kind switch
+    {
+        BreakKind.Eyes => Pick("Guarda un oggetto lontano dallo schermo.", "Look at something away from the screen."),
+        BreakKind.Posture => Pick("Rilassa le spalle e cambia posizione.", "Relax your shoulders and change position."),
+        BreakKind.Movement => Pick("Alzati e cammina un poco.", "Stand up and walk a little."),
+        _ => Pick("Allontanati dallo schermo e prenditi tempo.", "Step away from the screen and take your time.")
+    };
+    public string AnimationName(MascotPose pose) => pose switch
+    {
+        MascotPose.Idle => Pick("Respiro e occhi", "Breathing and blinking"), MascotPose.Walk => Pick("Camminata", "Walk"),
+        MascotPose.Appear => Pick("Comparsa", "Appear"), MascotPose.Wave => Pick("Saluto", "Wave"),
+        MascotPose.EyeRest => Pick("Riposo degli occhi", "Eye rest"), MascotPose.Stretch => Pick("Stretching", "Stretch"),
+        MascotPose.Drink => Pick("Un sorso", "A sip"), MascotPose.Sleep => Pick("Sonno", "Sleep"),
+        MascotPose.Celebrate => Pick("Pausa completata", "Break completed"), MascotPose.Disappear => Pick("Scomparsa", "Disappear"),
+        _ => Pick("Pausa rimandata", "Snoozed break")
+    };
+}

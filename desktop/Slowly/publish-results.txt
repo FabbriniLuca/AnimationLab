@@ -1,0 +1,4 @@
+  Slowly.Core -> C:\Users\ardui\Documents\Codex\2026-11-28\referenced-chatgpt-conversation-this-is-an\work\final-artifacts\bin\Slowly.Core\release\Slowly.Core.dll
+  Slowly.Infrastructure -> C:\Users\ardui\Documents\Codex\2026-11-28\referenced-chatgpt-conversation-this-is-an\work\final-artifacts\bin\Slowly.Infrastructure\release\Slowly.Infrastructure.dll
+  Slowly.Windows -> C:\Users\ardui\Documents\Codex\2026-11-28\referenced-chatgpt-conversation-this-is-an\work\final-artifacts\bin\Slowly.Windows\release_win-x64\Slowly.dll
+  Slowly.Windows -> C:\Users\ardui\Documents\Codex\2026-11-28\referenced-chatgpt-conversation-this-is-an\outputs\Slowly\portable\
