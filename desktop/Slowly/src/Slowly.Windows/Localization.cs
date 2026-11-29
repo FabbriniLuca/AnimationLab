@@ -6,6 +6,20 @@ internal sealed class Localization(string language)
 {
     private bool Italian => language == "it";
     public string Pick(string it, string en) => Italian ? it : en;
+    public string PomodoroTitle(PomodoroEngine engine) => engine.IsPaused ? Pick("Pomodoro in pausa", "Pomodoro paused") : engine.Phase switch
+    {
+        PomodoroPhase.Focus => Pick("Concentrazione", "Focus"),
+        PomodoroPhase.ShortBreak => Pick("Pausa breve", "Short break"),
+        PomodoroPhase.LongBreak => Pick("Pausa lunga", "Long break"),
+        PomodoroPhase.BreakReady => engine.NextBreakIsLong ? Pick("È il momento di una pausa lunga", "Time for a long break") : Pick("È il momento di una pausa", "Time for a break"),
+        PomodoroPhase.FocusReady => Pick("Pausa completata", "Break completed"),
+        _ => Pick("Pronto per studiare", "Ready to study")
+    };
+    public static string Countdown(TimeSpan remaining)
+    {
+        var value = TimeSpan.FromSeconds(Math.Ceiling(Math.Max(0, remaining.TotalSeconds)));
+        return value.ToString(value.TotalHours >= 1 ? @"hh\:mm\:ss" : @"mm\:ss");
+    }
     public string Title(BreakKind kind) => kind switch
     {
         BreakKind.Eyes => Pick("Riposo degli occhi", "Rest your eyes"),

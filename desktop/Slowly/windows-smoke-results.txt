@@ -14,6 +14,14 @@ PASS Minimized settings restore when reopened
 PASS Companionship can be disabled in the actual settings window
 PASS Settings controls apply a custom interval
 PASS Invalid settings are rejected in the real window
-PASS Animation preview control invokes selected pose
-PASS Manual break control invokes real break action
-PASS Companion, animation and break settings survive JSON reload
+PASS Everyday tabs replace animation testing
+PASS Work session still offers a real manual eye break
+PASS Study mode is selected and saved from the real window
+PASS Pomodoro duration is configurable in the real window
+PASS Invalid Pomodoro duration is rejected
+PASS Study start control starts a focus session
+PASS Study pause control freezes the running timer
+PASS Pomodoro break-ready overlay renders in IT/EN
+PASS Study break countdown and next-focus invitation render
+PASS Study reset control clears the cycle
+PASS Mode, Pomodoro, companion and break settings survive JSON reload

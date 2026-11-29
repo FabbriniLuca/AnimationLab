@@ -161,9 +161,8 @@ internal sealed class OverlayWindow : Window
         wanted = !unavailable && (active is not null || reminder is not null || settings.Presence == PresenceMode.Always);
         resting = engine.Suppressed || paused ? MascotPose.Sleep : MascotPose.Idle;
         if (settings.ReducedMotion && active is not null) resting = active.Kind switch { BreakKind.Eyes => MascotPose.EyeRest, BreakKind.Posture => MascotPose.Stretch, _ => MascotPose.Drink };
-        var size = settings.MascotSize;
-        if (mascot.Width != size) { mascot.Width = mascot.Height = size; Width = Math.Max(330, size + 20); Height = size + 190; if (IsLoaded) Dispatcher.BeginInvoke(() => NativeDesktop.Clamp(this)); }
-        missing.Text = text.Pick("slowly.\nImmagini non disponibili", "slowly.\nImages unavailable");
+        ApplyPreferences(settings, text);
+        mascot.ToolTip = "Slowly";
         start.Content = text.Pick("Inizia pausa", "Start break"); snooze.Content = text.Pick($"Tra {settings.SnoozeMinutes} min", $"In {settings.SnoozeMinutes} min"); cancel.Content = text.Pick("Interrompi", "Cancel break");
         start.Visibility = snooze.Visibility = reminder is not null ? Visibility.Visible : Visibility.Collapsed; cancel.Visibility = active is not null ? Visibility.Visible : Visibility.Collapsed;
         bubble.Visibility = active is not null || reminder is not null ? Visibility.Visible : Visibility.Collapsed;
@@ -171,6 +170,34 @@ internal sealed class OverlayWindow : Window
         description.Text = kind.HasValue ? text.Advice(kind.Value) : "";
         status.Text = active is not null ? text.Pick("Pausa in corso · ", "Break in progress · ") + (active.Required - active.Elapsed).ToString(@"mm\:ss")
             : reminder is not null ? text.Pick("Durata · ", "Duration · ") + reminder.Duration.ToString(@"mm\:ss") : "";
+        Animate();
+    }
+    private void ApplyPreferences(AppSettings settings, Localization text)
+    {
+        var size = settings.MascotSize;
+        if (mascot.Width != size) { mascot.Width = mascot.Height = size; Width = Math.Max(330, size + 20); Height = size + 190; if (IsLoaded) Dispatcher.BeginInvoke(() => NativeDesktop.Clamp(this)); }
+        missing.Text = text.Pick("slowly.\nImmagini non disponibili", "slowly.\nImages unavailable");
+    }
+    public void RenderStudy(PomodoroEngine study, AppSettings settings, Localization text, bool idle, bool unavailable)
+    {
+        preferences = settings; blocked = unavailable;
+        ApplyPreferences(settings, text);
+        working = !unavailable && !idle && study.Phase == PomodoroPhase.Focus && !study.IsPaused;
+        resting = idle || study.IsPaused ? MascotPose.Sleep : MascotPose.Idle;
+        wanted = !unavailable && (settings.Presence == PresenceMode.Always || study.Waiting || study.IsPaused || study.IsBreak);
+        var showCard = study.Waiting || study.IsPaused || study.IsBreak;
+        bubble.Visibility = showCard ? Visibility.Visible : Visibility.Collapsed;
+        start.Visibility = study.Waiting || study.IsPaused ? Visibility.Visible : Visibility.Collapsed;
+        snooze.Visibility = Visibility.Collapsed;
+        cancel.Visibility = study.IsBreak && !study.IsPaused ? Visibility.Visible : Visibility.Collapsed;
+        start.Content = study.IsPaused ? text.Pick("Riprendi", "Resume") : study.Phase == PomodoroPhase.BreakReady ? text.Pick("Inizia pausa", "Start break") : text.Pick("Inizia concentrazione", "Start focus");
+        cancel.Content = text.Pick("Metti in pausa", "Pause");
+        heading.Text = text.PomodoroTitle(study);
+        description.Text = study.IsPaused ? text.Pick("Il tempo è fermo. Riprendi quando sei pronto.", "Time is stopped. Resume when you are ready.")
+            : study.Phase == PomodoroPhase.FocusReady ? text.Pick("Puoi iniziare una nuova sessione di studio.", "You can start a new study session.")
+            : text.Pick("Allontanati dallo schermo e prenditi un momento per te.", "Step away from the screen and take a moment for yourself.");
+        status.Text = Localization.Countdown(study.Remaining);
+        mascot.ToolTip = text.PomodoroTitle(study) + " · " + status.Text;
         Animate();
     }
 }

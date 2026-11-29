@@ -6,6 +6,8 @@ public sealed record AppSettings
     public int Version { get; init; } = 1;
     public string Language { get; init; } = "it";
     public PresenceMode Presence { get; init; } = PresenceMode.Always;
+    public ActivityMode Mode { get; init; } = ActivityMode.Work;
+    public PomodoroSettings Pomodoro { get; init; } = new();
     public bool Audio { get; init; }
     public bool Animations { get; init; } = true;
     public bool CompanionEnabled { get; init; } = true;
@@ -23,6 +25,7 @@ public sealed record AppSettings
     public int? PixelX { get; init; }
     public int? PixelY { get; init; }
     public bool IsValid() => Version == 1 && Language is "it" or "en" && Enum.IsDefined(Presence) && Enum.IsDefined(CompanionStyle)
+        && Enum.IsDefined(Mode) && Pomodoro is not null && Pomodoro.IsValid()
         && SnoozeMinutes is >= 1 and <= 60 && IdleSeconds is >= 30 and <= 3600
         && MascotSize is >= 120 and <= 320 && double.IsFinite(AnimationSpeed) && AnimationSpeed is >= .5 and <= 1.5
         && Schedule is not null && Schedule.IsValid()

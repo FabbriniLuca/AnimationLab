@@ -1,6 +1,6 @@
-> Checkout GitHub: i sorgenti condividono le sequenze in `slowly/animated-v3/` (nuove) e `slowly/animated-v2/` (precedenti conservate) del repository. La cartella `portable/` si crea con il comando publish indicato sotto e non è inclusa nel repository. Il pacchetto Windows già compilato è consegnato nella chat.
+> Checkout GitHub: le sequenze condivise sono in `slowly/animated-v3/` e `slowly/animated-v2/`. La cartella del programma portatile si crea con il comando publish indicato sotto; il pacchetto Windows compilato è consegnato nella chat.
 
-# Slowly 0.3 — app Windows animata
+# Slowly 0.4 — app Windows animata
 
 Bradipo sul desktop, promemoria soft e pause configurabili. Completamente offline, senza account. Il programma Windows non richiede browser, Unreal o Blender aperti.
 
@@ -8,26 +8,36 @@ Bradipo sul desktop, promemoria soft e pause configurabili. Completamente offlin
 
 Nel pacchetto **Slowly-Windows-x64.zip**, scegliere Estrai tutto e aprire **Slowly.exe** nella cartella estratta. Conservare tutti gli altri file, compresa la cartella Assets. Il runtime è incluso: non occorre installare .NET. Se una versione di prova è già in esecuzione, uscire prima dal suo menu vicino all’orologio scegliendo Esci.
 
-Nella cartella di sviluppo la versione pubblicata si trova in `portable-0.3/Slowly.exe`; nell’archivio dei soli sorgenti si crea con il comando publish indicato sotto.
+Nella cartella di sviluppo la versione pubblicata si trova in `portable-0.4/Slowly.exe`; nell’archivio dei soli sorgenti si crea con il comando publish indicato sotto.
 
 Alla prima apertura compare la finestra delle impostazioni. Il bradipo resta sul desktop; trascinarlo per spostarlo. Fare doppio clic sul bradipo, cliccare l’ingranaggio o fare doppio clic sull’icona vicino all’orologio per tornare alle impostazioni. Avviare di nuovo l’eseguibile richiama la finestra dell’istanza già aperta.
 
-## Cosa si può configurare
+## Uso quotidiano: Lavoro e Studio
 
-**Generale:** lingua IT/EN, presenza sempre visibile o solo ai promemoria, animazioni, movimento ridotto, segnale sonoro facoltativo, dimensione, velocità, rinvio e soglia di inattività. L’avvio con Windows è facoltativo e inizialmente disattivato. Applica salva le preferenze; cambiare lingua chiude la finestra, che si può riaprire nella nuova lingua. Chiudi lascia il bradipo e il tray attivi.
+**Sessione** è la schermata iniziale. La scelta della modalità viene salvata subito. Applica salva le altre preferenze; Chiudi lascia Slowly attivo vicino all’orologio.
 
-**Pause:** attivare/disattivare ogni promemoria e impostare intervallo e durata. Gli intervalli sono in minuti. Per gli occhi la durata è in secondi, per le altre pause è in minuti (anche decimali). Le durate devono crescere da occhi a pausa lunga, fra 5 secondi e 60 minuti; intervalli fra 1 e 1440 minuti. Le preferenze iniziali sono:
+**Lavoro** mantiene i promemoria soft per occhi, postura, movimento e pausa lunga. Puoi iniziare una pausa occhi subito oppure sospendere/riprendere i promemoria. Le regole si cambiano in Ritmo. Il tempo trascorso in Studio non aumenta il lavoro conteggiato; tornando a Lavoro, le eventuali pause già dovute restano dovute. Cambiare modalità interrompe una pausa di Lavoro in corso, senza accreditarla.
 
-| Tipo | Intervallo | Durata |
+| Tipo | Intervallo iniziale | Durata iniziale |
 |---|---:|---:|
 | Occhi | 20 minuti | 20 secondi |
 | Postura | 30 minuti | 1 minuto |
 | Movimento | 60 minuti | 5 minuti |
 | Lunga | 120 minuti continuativi | 15 minuti |
 
-**Prova e usa:** vedere subito ciascuna delle diciotto animazioni, iniziare una vera pausa senza aspettare un promemoria, sospendere/riprendere il conteggio per 30 minuti o uscire dall’app. Le anteprime non danno credito di pausa e non cambiano i contatori. Valori iniziali ripristina i campi principali; premere Applica per salvarli.
+**Studio** usa il metodo Pomodoro: inizialmente **25 minuti di concentrazione**, **5 di pausa breve**, **15 di pausa lunga ogni quattro sessioni completate**. Premi Inizia concentrazione. Alla fine il bradipo propone la pausa: premi Inizia pausa quando sei pronto. Dopo la pausa avvii la concentrazione successiva. Nessuna fase successiva parte o viene accreditata durante l’attesa.
 
-Il menu del tray permette anche di iniziare una pausa occhi, rimandare gli inviti, sospendere/riprendere, riportare il bradipo sul monitor principale e uscire. Il doppio clic dell’eseguibile non crea copie del bradipo.
+Metti in pausa ferma il tempo; Riprendi continua da dove eri rimasto; Azzera il ciclo cancella sessioni completate e timer, riportandoti pronto a iniziare. Il tempo rimanente e le sessioni completate compaiono nella schermata principale; il conto alla rovescia è anche nel suggerimento dell’icona vicino all’orologio. L’overlay mostra gli inviti e le pause, senza un fumetto fisso durante la concentrazione. In Solo ai promemoria il bradipo ricompare ai cambi di fase.
+
+Leggere senza usare mouse/tastiera conta come concentrazione: l’inattività non ferma il Pomodoro. Blocco, sospensione, disconnessione e ritardi inattesi del programma oltre cinque secondi lo mettono invece in pausa; serve Riprendi al ritorno. Passare a Lavoro mette in pausa lo Studio; tornando a Studio ritrovi il timer fermo. I due metodi non mostrano promemoria contemporaneamente.
+
+**Ritmo** mostra le impostazioni della modalità scelta: quattro regole di pausa in Lavoro, concentrazione/pause/numero di sessioni in Studio. I tempi Pomodoro sono in minuti: concentrazione 1–180, pausa breve 1–60, pausa lunga almeno pari alla breve e fino a 120, ciclo 2–12 sessioni. Le modifiche si applicano alle fasi successive, conservando la durata del timer già avviato.
+
+**Generale** contiene lingua IT/EN, presenza, audio facoltativo, avvio con Windows, movimento ridotto, dimensione e compagnia. Velocità, attivazione generale delle animazioni, rinvio e soglia di inattività sono raccolti in Preferenze avanzate. Libro, portatile, piccoli passi e personalità restano configurabili.
+
+I menu mostrano solo comandi quotidiani, adatti alla modalità attiva. Non c’è più la scheda delle anteprime né il saluto di prova nel menu della mascotte. Le animazioni restano consultabili nel laboratorio AnimationLab, separato dall’app.
+
+Le preferenze sono persistenti; timer, sessioni completate e credito di lavoro rimangono in memoria. Chiudere il programma o riavviare Windows riparte con timer pronti e contatori a zero, mantenendo modalità e tempi scelti. L’avvio automatico non avvia una sessione di concentrazione.
 
 ## Animazioni effettive
 
@@ -39,9 +49,9 @@ Include **18 sequenze**, **829 PNG trasparenti**, 256 × 256, 12 fps: le undici 
 
 In Generale scegliere **Sempre visibile**, attivare **Ti fa compagnia mentre lavori** e premere **Applica**. Il bradipo alterna respiro, apertura del libro, lettura, chiusura, sguardi intorno, portatile e piccoli passi. All’inizio resta tranquillo per sei secondi (tre con Vivace, diciotto con Tranquillo), poi comincia. Se il PC risulta inattivo dorme: muovere il mouse riprende la sessione.
 
-Si possono scegliere Tranquillo, Equilibrato o Vivace e abilitare separatamente libro, portatile e passi. Le anteprime sono tutte nella scheda **Prova e usa**. Le attività non leggono il contenuto dello schermo, non ascoltano e non richiedono servizi online. Con movimento ridotto o animazioni disattivate restano pose ferme.
+Si possono scegliere Tranquillo, Equilibrato o Vivace e abilitare separatamente libro, portatile e passi. Le attività non leggono il contenuto dello schermo, non ascoltano e non richiedono servizi online. Con movimento ridotto o animazioni disattivate restano pose ferme.
 
-I passi sono un giro di andata/ritorno entro circa 60 DIP dal punto scelto, sullo stesso monitor, limitato all’area utile. Il puntatore sulla mascotte ferma l’attività. Trascinare conserva la posizione scelta e dà un intervallo tranquillo prima di ricominciare. Gli spostamenti automatici non sono scritti nelle preferenze. Durante inattività, pausa, lock/suspend, promemoria o anteprime la regia di compagnia si interrompe; il ritorno riparte con calma, senza recuperare attività arretrate. Quando arriva un invito mentre legge o scrive, ripone l’oggetto prima del saluto; il fumetto appare subito.
+I passi sono un giro di andata/ritorno entro circa 60 DIP dal punto scelto, sullo stesso monitor, limitato all’area utile. Il puntatore sulla mascotte ferma l’attività. Trascinare conserva la posizione scelta e dà un intervallo tranquillo prima di ricominciare. Gli spostamenti automatici non sono scritti nelle preferenze. Durante inattività, pausa, lock/suspend, promemoria la regia di compagnia si interrompe; il ritorno riparte con calma, senza recuperare attività arretrate. Quando arriva un invito mentre legge o scrive, ripone l’oggetto prima del saluto; il fumetto appare subito.
 
 Le sequenze di lettura e digitazione si aprono/chiudono in due secondi. In Equilibrato legge per 32 secondi e scrive per 40, con pause intermedie. Tranquillo allunga le permanenze, Vivace cambia attività più spesso. Un’unica velocità regola insieme fotogrammi e regia, preservando le durate delle transizioni. I promemoria mantengono i loro tempi reali.
 

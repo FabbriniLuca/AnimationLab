@@ -1,17 +1,27 @@
-SLOWLY 0.3 — AVVIO RAPIDO
+SLOWLY 0.4 — AVVIO RAPIDO
 
-1. Estrai tutto il contenuto dello ZIP in una cartella stabile.
-2. Se la versione di prova è aperta, usa la sua icona vicino all’orologio > Esci.
-3. Fai doppio clic su Slowly.exe.
-4. Imposta le tue preferenze e premi Applica.
+1. Estrai tutto lo ZIP in una cartella stabile.
+2. Se una vecchia versione è aperta, usa la sua icona vicino all’orologio > Esci.
+3. Apri Slowly.exe, mantenendo gli altri file e la cartella Assets al loro posto.
 
-Per la compagnia: Generale > Sempre visibile > Ti fa compagnia mentre lavori > Applica. Scegli Tranquillo, Equilibrato o Vivace e le attività libro, portatile e piccoli passi.
+SESSIONE
+Scegli Lavoro per i promemoria soft di occhi, postura, movimento e pausa lunga.
+Scegli Studio per il Pomodoro: Inizia concentrazione, Metti in pausa, Riprendi o Azzera il ciclo.
+I valori iniziali sono 25 minuti di concentrazione, 5 di pausa breve, 15 di pausa lunga ogni quattro sessioni.
+Le pause e la sessione successiva iniziano quando premi il relativo pulsante.
+Cambiare modalità è immediato; passando a Lavoro lo Studio viene messo in pausa.
 
-Per vedere subito il bradipo in movimento: scheda Prova e usa > scegli un’animazione > Mostra animazione sul desktop.
-Per iniziare una vera pausa senza aspettare: nella stessa scheda scegli Occhi, Postura, Movimento o Pausa lunga.
-Trascina il bradipo per spostarlo. Doppio clic sul bradipo o sull’icona vicino all’orologio riapre le impostazioni.
-Chiudi nasconde le impostazioni; Esci da Slowly (Prova e usa) o Esci dal tray chiude il programma.
+RITMO
+Modifica i tempi della modalità scelta, poi premi Applica. I timer già avviati conservano la loro durata.
 
-Funziona offline. Non servono .NET, Unreal, Blender o il browser: il runtime e le sequenze sono inclusi.
-Non separare Slowly.exe dagli altri file e dalla cartella Assets.
-Le impostazioni si salvano in %LOCALAPPDATA%/Slowly/settings.json.
+GENERALE
+Configura lingua, presenza, compagnia, dimensione, audio e avvio con Windows.
+Le impostazioni meno frequenti sono raccolte in Preferenze avanzate.
+Le prove delle animazioni sono disponibili nel laboratorio AnimationLab, separato dall’app.
+
+Trascina il bradipo per spostarlo. Doppio clic sul bradipo o sull’icona vicino all’orologio riapre la finestra.
+Chiudi lascia Slowly attivo; Esci da Slowly o Esci dal menu vicino all’orologio termina il programma.
+Le preferenze si salvano in %LOCALAPPDATA%/Slowly/settings.json. I contatori ripartono da zero dopo la chiusura.
+Se trasferisci l’app in un’altra cartella e usi l’avvio automatico, disattivalo e riattivalo nelle impostazioni premendo Applica ogni volta.
+
+Funziona offline. .NET è incluso; non servono Blender, Unreal o un browser aperti.

@@ -1,3 +1,18 @@
+PASS Pomodoro defaults are 25 focus, 5 short, 15 long and four sessions
+PASS Pomodoro waits for the first explicit start
+PASS Focus completes at the exact boundary with one session credit
+PASS Delayed ticks never consume an unstarted break
+PASS Pomodoro break and next focus each require a start
+PASS Every fourth completed focus earns the long break
+PASS Manual Pomodoro pause preserves elapsed time until resume
+PASS Lock and suspend pause Pomodoro without automatic restart
+PASS Pomodoro break can be paused without crediting the rest
+PASS Changing Pomodoro settings affects only future phases
+PASS Pomodoro reset clears progress and returns to ready
+PASS Pomodoro settings and backwards time are validated
+PASS Focus tick partition does not change completion
+PASS Legacy JSON defaults to Work without losing existing settings
+PASS Study mode and customized Pomodoro survive JSON reload
 PASS Companion starts reading after an initial quiet moment
 PASS Companion puts away props before switching activities
 PASS Reminder or inactivity resets companionship without catching up
@@ -57,4 +72,4 @@ PASS Settings roundtrip and atomic backup
 PASS Malformed settings preserved
 PASS Future settings version preserved
 PASS Invalid preferences rejected
-59/59 passed
+74/74 passed

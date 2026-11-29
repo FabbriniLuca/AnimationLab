@@ -1,34 +1,31 @@
-# Slowly 0.3 — verifiche del 29 novembre 2026
+# Slowly 0.4 — verifiche e distribuzione
 
-## Ambiente e compilazione
+## Versione inclusa
 
-Windows x64, SDK .NET 10.0.404, runtime Desktop 10.0.15. Blender 5.0 / EEVEE per rig, azioni native e PNG. Build Release senza avvisi o errori (`build-results.txt`); pubblicazione self-contained x64 (`publish-results.txt`). Non richiede Unreal o un browser aperto.
+Windows x64, .NET 10 self-contained. L’eseguibile portatile riporta **0.4.0**. Il pacchetto contiene modalità Lavoro/Studio, Pomodoro configurabile e le schermate Sessione, Generale e Ritmo, senza prove delle animazioni nei menu quotidiani. Gli asset v2/v3 restano invariati.
 
-## Motore e compagnia
+## Verifiche già eseguite durante lo sviluppo
 
-**59/59 test passati**, `test-results.txt`. Motore pause, coalescenza, snooze, impostazioni, regia e selezione fotogrammi; sequenza di compagnia, chiusura oggetti, priorità di pause/inattività/promemoria, attività disabilitate, personalità, reset dopo trascinamento e clock monotono. Nessuna attesa reale nei test del motore.
+**74/74 test passati**, `test-results.txt`. Comprendono i 59 controlli precedenti e 15 controlli Pomodoro: valori iniziali 25/5/15 e quattro sessioni, avvio esplicito, scadenze esatte, nessun avanzamento durante l’attesa, pausa lunga ogni quattro sessioni, pausa/ripresa, lock/suspend senza riavvio automatico, modifica dei tempi futuri, azzeramento, validazione, clock negativo, equivalenza dei tick e migrazione/persistenza JSON. Le scadenze complete sono verificate con tempo virtuale.
 
-## App Windows effettiva
+Build Release senza avvisi o errori (`build-results.txt`) e pubblicazione self-contained (`publish-results.txt`), su Windows x64 con SDK .NET 10.0.404.
 
-**19/19 verifiche passate**, `windows-smoke-results.txt`: HWND WPF reale, overlay visibile senza focus, stili nativi, DPI disponibile e recupero da coordinate fuori schermo, viste IT/EN, manifest v3, tutti gli **829 PNG** decodificati, differenze fra fotogrammi e trasparenza. Nella vera finestra impostazioni: disattivazione della compagnia, modifica di una regola, rifiuto input invalido, callback anteprima/pausa e ripristino della finestra ridotta a icona. Persistenza JSON delle opzioni di compagnia.
+**27/27 controlli WPF passati**, `windows-smoke-results.txt`. Finestra nativa e stili senza focus, DPI disponibile, recupero da coordinate fuori schermo, viste IT/EN, decodifica degli 829 PNG e trasparenza. Anche: ripristino della finestra ridotta a icona, configurazione della compagnia e delle pause, assenza dei controlli di anteprima, scelta/salvataggio Studio, modifica e validazione dei tempi Pomodoro, avvio/pausa/azzeramento dai controlli reali, viste di pausa e invito alla sessione successiva, persistenza delle preferenze. Le transizioni complete del Pomodoro in questa prova WPF usano il tempo virtuale del motore.
 
-**11/11 verifiche passate**, `companion-windows-results.txt`: ciclo di 55 secondi con il vero dispatcher WPF, senza clock simulato. Profilo isolato con Vivace, velocità 1.5, promemoria disattivati e soglia inattività alta. Osservate apertura/lettura/chiusura libro, sguardo intorno, apertura/digitazione/chiusura portatile e camminata. Misurati spostamento fisico della finestra (>15 pixel), ritorno alla posizione iniziale e assenza di acquisizione del primo piano. Le prove non modificano il profilo normale.
+**11/11 controlli della compagnia passati**, `companion-windows-results.txt`. Ciclo reale di 55 secondi eseguito con la versione 0.4 e un profilo isolato Lavoro: libro, portatile, sguardo e camminata; spostamento della finestra e ritorno alla posizione iniziale senza acquisire il primo piano.
 
-Ripetizione: `--smoke-test --data-dir CARTELLA --smoke-report FILE` per il controllo iniziale; `--companion-check --background --data-dir CARTELLA --smoke-report FILE` per il ciclo reale. Quest’ultimo richiede un profilo come sopra, sessione disponibile e puntatore lontano dalla mascotte. Entrambi usano istanze isolate e terminano con codice non zero in caso di errore. Non usare il profilo personale per questi controlli.
+Nell’interfaccia è stato inoltre osservato il passaggio Lavoro → Studio, l’avvio del conto alla rovescia da 25:00, Metti in pausa, Riprendi e il ritorno a Lavoro. Il controllo manuale è stato poi interrotto dall’utente con Esc. Non è stata attesa una sessione Pomodoro intera di 25 minuti nell’uso reale.
 
-## Rig e modello esportato
+## Confezionamento senza controllo del desktop
 
-**7/7 verifiche passate** in AnimationLab `slowly/animated-v3/verification.json`: 18 sequenze complete, fotogrammi della dimensione prevista, anteprime realmente diverse per ogni clip, 18 azioni native animate nel GLB, conservazione degli asset precedenti, audit dei pesi/deformazioni, assenza di errori browser. Il GLB è caricato e riprodotto in Chrome reale.
+Per aggiornare gli archivi e GitHub sono stati usati soltanto file e comandi Git: nessun avvio dell’app, controllo delle finestre o input da mouse/tastiera. Le prove Windows sopra descritte erano già state eseguite prima di questa operazione.
 
-Le due braccia sono superfici chiuse e separate, con soli pesi omero/avambraccio. L’audit Blender valuta **834 campioni completi**, controllando coordinate finite e rapporto di lunghezza degli spigoli rispetto al riposo (massimo 2.03; minimo 0.134; rifiuta >4 o <0.10). Il test browser verifica anche la geometria realmente deformata nel GLB su **544 campioni di braccio**, per escludere arti collassati o esplosi dopo l’esportazione. Questi controlli non costituiscono un’approvazione estetica.
+Il confezionamento confronta gli hash di eseguibile e librerie con la pubblicazione verificata, controlla integrità degli ZIP, versione dei sorgenti, presenza del motore Pomodoro e delle guide 0.4, e numero degli asset: **829 nuovi fotogrammi e 464 precedenti conservati**.
 
-Gli hash dei modelli, delle immagini e di tutti i file di animazione v2 già nel commit `639cb18` coincidono. I nuovi file sono in `animated-v3`; nell’app le nuove sequenze sono in `Assets/Companion`, mentre `Assets/Animations` conserva le 464 precedenti.
+## Verifiche degli asset conservate dalla versione 0.3
 
-## Prove ancora da svolgere
+`animation-verification.json` e `rig-audit.json` riportano le verifiche già eseguite sul set v3, invariato nella 0.4: 7/7 controlli browser, 18 azioni native, 834 campioni Blender e 544 campioni di braccio nel GLB. Non sono nuove prove eseguite per il confezionamento 0.4.
 
-- Passaggi fisici fra monitor con DPI diversi e scollegamento del monitor.
-- Blocco/sblocco, sospensione/ripresa e disconnessione remota reali: il motore è verificato con eventi simulati, senza bloccare o sospendere il PC dell’utente.
-- Una giornata intera di lavoro, consumi e un secondo PC pulito.
-- Avvio automatico al successivo accesso Windows: presente ma non provato riavviando o disconnettendo il PC.
+## Limiti delle verifiche
 
-Queste prove non sono dichiarate eseguite.
+Restano da provare passaggi fisici fra monitor con DPI diversi, scollegamento del monitor, blocco/sospensione reali, disconnessione remota, avvio al successivo accesso Windows, una giornata intera di lavoro e un secondo PC pulito. Lock/suspend del motore sono verificati con eventi simulati; non è stato bloccato o riavviato il PC dell’utente. Queste prove hardware non sono dichiarate eseguite.

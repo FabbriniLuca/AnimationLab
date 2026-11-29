@@ -4,7 +4,7 @@
     <UseWPF>true</UseWPF><UseWindowsForms>true</UseWindowsForms>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AssemblyName>Slowly</AssemblyName>
-    <Version>0.3.0</Version><Product>Slowly</Product><Description>Offline desktop break companion</Description>
+    <Version>0.4.0</Version><Product>Slowly</Product><Description>Offline desktop break companion</Description>
   </PropertyGroup>
   <ItemGroup>
     <Using Remove="System.Windows.Forms" />
