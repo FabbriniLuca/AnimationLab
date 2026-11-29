@@ -11,6 +11,12 @@ internal sealed class SettingsWindow : Window
 {
     private readonly TextBlock live = new() { FontSize = 14, TextWrapping = TextWrapping.Wrap };
     public void UpdateStatus(string status) => live.Text = status;
+    public void BringToFront()
+    {
+        if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
+        if (!IsVisible) Show();
+        Activate();
+    }
     public SettingsWindow(AppSettings current, Localization text, Func<AppSettings, bool> save,
         Action<MascotPose> preview, Action<BreakKind> manual, Action pause, Action? exit = null)
     {

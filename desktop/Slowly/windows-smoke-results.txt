@@ -10,6 +10,7 @@ PASS Manifest contains all 11 animations of current model
 PASS All 464 PNG frames decode successfully
 PASS Actual animation frames differ
 PASS Animation frames preserve transparent corners
+PASS Minimized settings restore when reopened
 PASS Settings controls apply a custom interval
 PASS Invalid settings are rejected in the real window
 PASS Animation preview control invokes selected pose

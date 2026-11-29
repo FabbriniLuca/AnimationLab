@@ -12,7 +12,7 @@ Build Release riuscita senza avvisi o errori: `build-results.txt`. Pubblicazione
 
 ## WPF e asset effettivi
 
-**17/17 controlli passati**: `windows-smoke-results.txt`. HWND reale, visibilità, stili nativi, overlay non in primo piano all’avvio, DPI, recupero da coordinate esterne, viste IT/EN, manifest del modello attuale, decodifica di tutti i **464 PNG**, fotogrammi realmente diversi e angoli trasparenti. I controlli della finestra WPF applicano una regola personalizzata, rifiutano input invalidi, avviano callback di anteprima/pausa manuale e verificano persistenza delle nuove preferenze.
+**18/18 controlli passati**: `windows-smoke-results.txt`. HWND reale, visibilità, stili nativi, overlay non in primo piano all’avvio, DPI, recupero da coordinate esterne, viste IT/EN, manifest del modello attuale, decodifica di tutti i **464 PNG**, fotogrammi realmente diversi e angoli trasparenti. I controlli della finestra WPF applicano una regola personalizzata, rifiutano input invalidi, avviano callback di anteprima/pausa manuale e verificano persistenza delle nuove preferenze. Verificato anche il ripristino delle impostazioni ridotte a icona quando vengono riaperte.
 
 I test di rendering dimostrano caricamento e assenza di eccezioni, non approvazione estetica. Il controllo del focus riguarda la comparsa iniziale; non certifica ogni combinazione di applicazioni o DPI.
 
@@ -33,3 +33,4 @@ Il nuovo GLB contiene realmente undici clip di armatura: appear, celebrate, disa
 - Tecnologie assistive diverse dalla navigazione standard della finestra impostazioni. L’overlay senza focus è destinato al puntatore; le azioni equivalenti sono nella finestra impostazioni.
 
 Queste prove non sono dichiarate eseguite.
+

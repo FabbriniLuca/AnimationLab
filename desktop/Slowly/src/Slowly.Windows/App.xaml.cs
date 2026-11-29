@@ -166,7 +166,7 @@ public partial class App : System.Windows.Application
     }
     private void OpenSettings()
     {
-        if (preferences is not null) { preferences.Activate(); return; }
+        if (preferences is not null) { preferences.BringToFront(); return; }
         preferences = new(settings, text, proposed =>
         {
             // Position can change while settings are open. Keep the freshest placement.

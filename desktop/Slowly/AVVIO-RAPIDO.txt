@@ -1,0 +1,15 @@
+SLOWLY 0.2 — AVVIO RAPIDO
+
+1. Estrai tutto il contenuto dello ZIP in una cartella stabile.
+2. Se la versione di prova è aperta, usa la sua icona vicino all’orologio > Esci.
+3. Fai doppio clic su Slowly.exe.
+4. Imposta le tue preferenze e premi Applica.
+
+Per vedere subito il bradipo in movimento: scheda Prova e usa > scegli un’animazione > Mostra animazione sul desktop.
+Per iniziare una vera pausa senza aspettare: nella stessa scheda scegli Occhi, Postura, Movimento o Pausa lunga.
+Trascina il bradipo per spostarlo. Doppio clic sul bradipo o sull’icona vicino all’orologio riapre le impostazioni.
+Chiudi nasconde le impostazioni; Esci da Slowly (Prova e usa) o Esci dal tray chiude il programma.
+
+Funziona offline. Non servono .NET, Unreal, Blender o il browser: il runtime e le sequenze sono inclusi.
+Non separare Slowly.exe dagli altri file e dalla cartella Assets.
+Le impostazioni si salvano in %LOCALAPPDATA%/Slowly/settings.json.

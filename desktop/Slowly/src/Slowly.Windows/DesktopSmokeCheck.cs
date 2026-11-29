@@ -70,6 +70,8 @@ internal static class DesktopSmokeCheck
         AppSettings? saved = null; MascotPose? previewed = null; BreakKind? manual = null;
         var settingsWindow = new SettingsWindow(new(), new("it"), s => { saved = s; return true; }, p => previewed = p, k => manual = k, () => { });
         settingsWindow.Show(); settingsWindow.UpdateLayout();
+        settingsWindow.WindowState = WindowState.Minimized; settingsWindow.BringToFront();
+        Check("Minimized settings restore when reopened", settingsWindow.WindowState == WindowState.Normal && settingsWindow.IsVisible);
         var tabs = Descendants(settingsWindow).OfType<TabControl>().Single(); tabs.SelectedIndex = 1; settingsWindow.UpdateLayout();
         var eyes = Descendants(settingsWindow).OfType<TextBox>().Single(e => AutomationProperties.GetAutomationId(e) == "EyesInterval"); eyes.Text = "7";
         var apply = Descendants(settingsWindow).OfType<Button>().Single(b => AutomationProperties.GetAutomationId(b) == "ApplySettings"); apply.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
