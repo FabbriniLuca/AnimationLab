@@ -1,36 +1,34 @@
-# Slowly 0.2 — verifiche del 29 novembre 2026
+# Slowly 0.3 — verifiche del 29 novembre 2026
 
-## Ambiente e build
+## Ambiente e compilazione
 
-Windows x64, SDK .NET 10.0.404 e runtime Desktop 10.0.15 nella cartella di lavoro. Blender 5.0 installato usato realmente per rig, animazioni, GLB e render EEVEE. Nessun runtime Unreal necessario all’app.
+Windows x64, SDK .NET 10.0.404, runtime Desktop 10.0.15. Blender 5.0 / EEVEE per rig, azioni native e PNG. Build Release senza avvisi o errori (`build-results.txt`); pubblicazione self-contained x64 (`publish-results.txt`). Non richiede Unreal o un browser aperto.
 
-Build Release riuscita senza avvisi o errori: `build-results.txt`. Pubblicazione Windows x64 self-contained con runtime incluso; il pacchetto finale viene verificato anche avviando direttamente il suo eseguibile.
+## Motore e compagnia
 
-## Motore, configurazione e regia
+**59/59 test passati**, `test-results.txt`. Motore pause, coalescenza, snooze, impostazioni, regia e selezione fotogrammi; sequenza di compagnia, chiusura oggetti, priorità di pause/inattività/promemoria, attività disabilitate, personalità, reset dopo trascinamento e clock monotono. Nessuna attesa reale nei test del motore.
 
-**50/50 test passati**: `test-results.txt`. Soglie e durate iniziali, coalescenza, rinvii e scadenza, disabilitazione delle singole regole, configurazione senza cancellare il lavoro, pausa manuale, cancellazione, sessioni locked/suspended simulate, inattività prudente, pausa manuale senza credito, vecchi JSON, backup atomico e preferenze non valide. Anche selezione dei fotogrammi, continuità dei loop, regia comparsa→saluto, rinvio→scomparsa, festeggiamento, movimento ridotto, anteprime e inversione del clock.
+## App Windows effettiva
 
-## WPF e asset effettivi
+**19/19 verifiche passate**, `windows-smoke-results.txt`: HWND WPF reale, overlay visibile senza focus, stili nativi, DPI disponibile e recupero da coordinate fuori schermo, viste IT/EN, manifest v3, tutti gli **829 PNG** decodificati, differenze fra fotogrammi e trasparenza. Nella vera finestra impostazioni: disattivazione della compagnia, modifica di una regola, rifiuto input invalido, callback anteprima/pausa e ripristino della finestra ridotta a icona. Persistenza JSON delle opzioni di compagnia.
 
-**18/18 controlli passati**: `windows-smoke-results.txt`. HWND reale, visibilità, stili nativi, overlay non in primo piano all’avvio, DPI, recupero da coordinate esterne, viste IT/EN, manifest del modello attuale, decodifica di tutti i **464 PNG**, fotogrammi realmente diversi e angoli trasparenti. I controlli della finestra WPF applicano una regola personalizzata, rifiutano input invalidi, avviano callback di anteprima/pausa manuale e verificano persistenza delle nuove preferenze. Verificato anche il ripristino delle impostazioni ridotte a icona quando vengono riaperte.
+**11/11 verifiche passate**, `companion-windows-results.txt`: ciclo di 55 secondi con il vero dispatcher WPF, senza clock simulato. Profilo isolato con Vivace, velocità 1.5, promemoria disattivati e soglia inattività alta. Osservate apertura/lettura/chiusura libro, sguardo intorno, apertura/digitazione/chiusura portatile e camminata. Misurati spostamento fisico della finestra (>15 pixel), ritorno alla posizione iniziale e assenza di acquisizione del primo piano. Le prove non modificano il profilo normale.
 
-I test di rendering dimostrano caricamento e assenza di eccezioni, non approvazione estetica. Il controllo del focus riguarda la comparsa iniziale; non certifica ogni combinazione di applicazioni o DPI.
+Ripetizione: `--smoke-test --data-dir CARTELLA --smoke-report FILE` per il controllo iniziale; `--companion-check --background --data-dir CARTELLA --smoke-report FILE` per il ciclo reale. Quest’ultimo richiede un profilo come sopra, sessione disponibile e puntatore lontano dalla mascotte. Entrambi usano istanze isolate e terminano con codice non zero in caso di errore. Non usare il profilo personale per questi controlli.
 
-## Prova sull’interfaccia Windows
+## Rig e modello esportato
 
-Eseguita su un profilo di prova isolato in `work/slowly-interaction`: apertura della finestra, navigazione da tastiera, modifica della durata occhi a 5 secondi, Applica con conferma "Impostazioni salvate", anteprima Saluto, avvio della vera pausa occhi e verifica del passaggio da conto alla rovescia a "Prossima pausa … 00:20:00" dopo il completamento. Il profilo normale non è stato usato per questa prova; nel pacchetto il valore iniziale per gli occhi rimane 20 secondi.
+**7/7 verifiche passate** in AnimationLab `slowly/animated-v3/verification.json`: 18 sequenze complete, fotogrammi della dimensione prevista, anteprime realmente diverse per ogni clip, 18 azioni native animate nel GLB, conservazione degli asset precedenti, audit dei pesi/deformazioni, assenza di errori browser. Il GLB è caricato e riprodotto in Chrome reale.
 
-## Animazioni native e conservazione
+Le due braccia sono superfici chiuse e separate, con soli pesi omero/avambraccio. L’audit Blender valuta **834 campioni completi**, controllando coordinate finite e rapporto di lunghezza degli spigoli rispetto al riposo (massimo 2.03; minimo 0.134; rifiuta >4 o <0.10). Il test browser verifica anche la geometria realmente deformata nel GLB su **544 campioni di braccio**, per escludere arti collassati o esplosi dopo l’esportazione. Questi controlli non costituiscono un’approvazione estetica.
 
-Il nuovo GLB contiene realmente undici clip di armatura: appear, celebrate, disappear, drink, eye_rest, idle, impatient, sleep, stretch, walk, wave. Le sequenze PNG provengono dal medesimo rig e modello; sono escluse copie del primo fotogramma al termine dei loop e inclusi gli estremi dei gesti singoli. I modelli e le animazioni già presenti in AnimationLab restano conservati. L’anteprima web del nuovo set è verificata separatamente nel relativo rapporto.
+Gli hash dei modelli, delle immagini e di tutti i file di animazione v2 già nel commit `639cb18` coincidono. I nuovi file sono in `animated-v3`; nell’app le nuove sequenze sono in `Assets/Companion`, mentre `Assets/Animations` conserva le 464 precedenti.
 
-## Da verificare ancora su hardware e nell’uso prolungato
+## Prove ancora da svolgere
 
-- Passaggi reali fra monitor con DPI diversi, scollegamento del monitor e cambio principale.
-- Blocco/sblocco e sospensione/ripresa reali, disconnessione Remote Desktop: il motore è testato con eventi simulati, senza bloccare o sospendere il PC dell’utente.
-- Una giornata intera di lavoro, consumo energetico e su un secondo PC pulito.
-- Accesso successivo a Windows con l’opzione di avvio automatico: il relativo codice è presente, ma il PC non è stato riavviato o disconnesso per testarlo.
-- Tecnologie assistive diverse dalla navigazione standard della finestra impostazioni. L’overlay senza focus è destinato al puntatore; le azioni equivalenti sono nella finestra impostazioni.
+- Passaggi fisici fra monitor con DPI diversi e scollegamento del monitor.
+- Blocco/sblocco, sospensione/ripresa e disconnessione remota reali: il motore è verificato con eventi simulati, senza bloccare o sospendere il PC dell’utente.
+- Una giornata intera di lavoro, consumi e un secondo PC pulito.
+- Avvio automatico al successivo accesso Windows: presente ma non provato riavviando o disconnettendo il PC.
 
 Queste prove non sono dichiarate eseguite.
-

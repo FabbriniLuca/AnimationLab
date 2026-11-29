@@ -1,6 +1,6 @@
-> Checkout GitHub: i sorgenti condividono le sequenze in `slowly/animated-v2/` del repository. La cartella `portable/` si crea con il comando publish indicato sotto e non è inclusa nel repository. Il pacchetto Windows già compilato è consegnato nella chat.
+> Checkout GitHub: i sorgenti condividono le sequenze in `slowly/animated-v3/` (nuove) e `slowly/animated-v2/` (precedenti conservate) del repository. La cartella `portable/` si crea con il comando publish indicato sotto e non è inclusa nel repository. Il pacchetto Windows già compilato è consegnato nella chat.
 
-# Slowly 0.2 — app Windows animata
+# Slowly 0.3 — app Windows animata
 
 Bradipo sul desktop, promemoria soft e pause configurabili. Completamente offline, senza account. Il programma Windows non richiede browser, Unreal o Blender aperti.
 
@@ -8,7 +8,7 @@ Bradipo sul desktop, promemoria soft e pause configurabili. Completamente offlin
 
 Nel pacchetto **Slowly-Windows-x64.zip**, scegliere Estrai tutto e aprire **Slowly.exe** nella cartella estratta. Conservare tutti gli altri file, compresa la cartella Assets. Il runtime è incluso: non occorre installare .NET. Se una versione di prova è già in esecuzione, uscire prima dal suo menu vicino all’orologio scegliendo Esci.
 
-Nella cartella di sviluppo la versione pubblicata si trova in `portable/Slowly.exe`; nell’archivio dei soli sorgenti si crea con il comando publish indicato sotto.
+Nella cartella di sviluppo la versione pubblicata si trova in `portable-0.3/Slowly.exe`; nell’archivio dei soli sorgenti si crea con il comando publish indicato sotto.
 
 Alla prima apertura compare la finestra delle impostazioni. Il bradipo resta sul desktop; trascinarlo per spostarlo. Fare doppio clic sul bradipo, cliccare l’ingranaggio o fare doppio clic sull’icona vicino all’orologio per tornare alle impostazioni. Avviare di nuovo l’eseguibile richiama la finestra dell’istanza già aperta.
 
@@ -25,19 +25,27 @@ Alla prima apertura compare la finestra delle impostazioni. Il bradipo resta sul
 | Movimento | 60 minuti | 5 minuti |
 | Lunga | 120 minuti continuativi | 15 minuti |
 
-**Prova e usa:** vedere subito ciascuna delle undici animazioni, iniziare una vera pausa senza aspettare un promemoria, sospendere/riprendere il conteggio per 30 minuti o uscire dall’app. Le anteprime non danno credito di pausa e non cambiano i contatori. Valori iniziali ripristina i campi principali; premere Applica per salvarli.
+**Prova e usa:** vedere subito ciascuna delle diciotto animazioni, iniziare una vera pausa senza aspettare un promemoria, sospendere/riprendere il conteggio per 30 minuti o uscire dall’app. Le anteprime non danno credito di pausa e non cambiano i contatori. Valori iniziali ripristina i campi principali; premere Applica per salvarli.
 
 Il menu del tray permette anche di iniziare una pausa occhi, rimandare gli inviti, sospendere/riprendere, riportare il bradipo sul monitor principale e uscire. Il doppio clic dell’eseguibile non crea copie del bradipo.
 
 ## Animazioni effettive
 
-L’app usa l’**ultima versione morbida del modello**, con un rig aggiunto in Blender 5. Sono incluse 11 sequenze di PNG trasparenti: idle, walk, appear, wave, eye_rest, stretch, drink, sleep, celebrate, disappear, impatient. Totale **464 fotogrammi**, 256 × 256, a 12 fps.
+L’app usa la revisione **companion v3** del modello esistente. Le braccia sono due superfici chiuse indipendenti, pesate soltanto sui rispettivi omero/avambraccio: non ricevono più deformazioni da testa, corpo o gambe. I vecchi modelli e le animazioni v1/v2 in AnimationLab restano intatti.
 
-Comportamento: respiro/battito occhi a riposo; sonno durante l’inattività; comparsa e saluto ai promemoria; occhi, stretching o tazza quando inizia una pausa; gesto discreto dopo il rinvio; festeggiamento al completamento; scomparsa quando è scelta la modalità a comparsa. Camminata è disponibile nelle anteprime: il bradipo non sposta autonomamente la finestra lungo il desktop, per rispettare il posizionamento tramite trascinamento.
+Include **18 sequenze**, **829 PNG trasparenti**, 256 × 256, 12 fps: le undici originali corrette e read, read_enter, read_exit, typing, typing_enter, typing_exit, look_around. Libro, portatile e tazza sono vera geometria locale dello stesso rig, non immagini aggiunte davanti al personaggio.
 
-Il timer grafico è separato dal motore delle pause. Le immagini si caricano su richiesta con cache limitata a 96 fotogrammi. Quando l’overlay è nascosto non decodifica immagini; in movimento ridotto mostra pose ferme e ferma il timer grafico. Il modello potrà essere sostituito cambiando sorgente/asset senza riscrivere le regole delle pause.
+### Compagnia durante il lavoro
 
-In AnimationLab il nuovo set è aggiunto in `slowly/animated-v2/`, con GLB che contiene tutte le 11 clip native, file Blender con rig, sequenze e anteprima web. I modelli e gli asset precedenti restano conservati. I fotogrammi sono render reali del modello: non sono immagini inventate per sostituire gesti mancanti.
+In Generale scegliere **Sempre visibile**, attivare **Ti fa compagnia mentre lavori** e premere **Applica**. Il bradipo alterna respiro, apertura del libro, lettura, chiusura, sguardi intorno, portatile e piccoli passi. All’inizio resta tranquillo per sei secondi (tre con Vivace, diciotto con Tranquillo), poi comincia. Se il PC risulta inattivo dorme: muovere il mouse riprende la sessione.
+
+Si possono scegliere Tranquillo, Equilibrato o Vivace e abilitare separatamente libro, portatile e passi. Le anteprime sono tutte nella scheda **Prova e usa**. Le attività non leggono il contenuto dello schermo, non ascoltano e non richiedono servizi online. Con movimento ridotto o animazioni disattivate restano pose ferme.
+
+I passi sono un giro di andata/ritorno entro circa 60 DIP dal punto scelto, sullo stesso monitor, limitato all’area utile. Il puntatore sulla mascotte ferma l’attività. Trascinare conserva la posizione scelta e dà un intervallo tranquillo prima di ricominciare. Gli spostamenti automatici non sono scritti nelle preferenze. Durante inattività, pausa, lock/suspend, promemoria o anteprime la regia di compagnia si interrompe; il ritorno riparte con calma, senza recuperare attività arretrate. Quando arriva un invito mentre legge o scrive, ripone l’oggetto prima del saluto; il fumetto appare subito.
+
+Le sequenze di lettura e digitazione si aprono/chiudono in due secondi. In Equilibrato legge per 32 secondi e scrive per 40, con pause intermedie. Tranquillo allunga le permanenze, Vivace cambia attività più spesso. Un’unica velocità regola insieme fotogrammi e regia, preservando le durate delle transizioni. I promemoria mantengono i loro tempi reali.
+
+Il timer grafico è separato dal motore delle pause. Cache limitata a 96 immagini; nessuna decodifica quando nascosto. I nuovi file Blender, GLB, player e verifiche sono aggiunti in `slowly/animated-v3/` di AnimationLab, senza sostituire gli asset precedenti.
 
 ## Regole del motore
 

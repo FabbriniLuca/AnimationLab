@@ -1,6 +1,6 @@
 namespace Slowly.Core;
 
-public enum MascotPose { Idle, Appear, Wave, EyeRest, Stretch, Drink, Sleep, Celebrate, Disappear, Impatient, Walk }
+public enum MascotPose { Idle, Appear, Wave, EyeRest, Stretch, Drink, Sleep, Celebrate, Disappear, Impatient, Walk, Read, ReadEnter, ReadExit, Typing, TypingEnter, TypingExit, LookAround }
 
 public sealed record AnimationClip
 {
@@ -30,12 +30,12 @@ public sealed record AnimationManifest
     public AnimationClip[] Clips { get; init; } = [];
     public bool IsValid() => SchemaVersion == 1 && Format == "png-sequence" && Fps is >= 1 and <= 60
         && FrameWidth is >= 32 and <= 1024 && FrameHeight is >= 32 and <= 1024
-        && Clips.Length == 11 && Clips.All(c => c.IsValid()) && Clips.Select(c => c.Id).Distinct().Count() == Clips.Length
+        && Clips.Length == Enum.GetValues<MascotPose>().Length && Clips.All(c => c.IsValid()) && Clips.Select(c => c.Id).Distinct().Count() == Clips.Length
         && Enum.GetValues<MascotPose>().All(p => Clips.Any(c => c.Id == Id(p)));
-    public static string Id(MascotPose pose) => pose == MascotPose.EyeRest ? "eye_rest" : pose.ToString().ToLowerInvariant();
+    public static string Id(MascotPose pose) => pose switch { MascotPose.EyeRest => "eye_rest", MascotPose.ReadEnter => "read_enter", MascotPose.ReadExit => "read_exit", MascotPose.TypingEnter => "typing_enter", MascotPose.TypingExit => "typing_exit", MascotPose.LookAround => "look_around", _ => pose.ToString().ToLowerInvariant() };
 }
 
-public readonly record struct AnimationDisplay(MascotPose Pose, TimeSpan Elapsed, bool Visible, bool Preview);
+public readonly record struct AnimationDisplay(MascotPose Pose, TimeSpan Elapsed, bool Visible, bool Preview, bool Transient = false);
 
 /// <summary>Monotonic-time animation sequencing, independent of the WPF rendering clock.</summary>
 public sealed class AnimationDirector
@@ -48,7 +48,7 @@ public sealed class AnimationDirector
     private TimeSpan lastTime;
     public static TimeSpan Duration(MascotPose pose) => TimeSpan.FromSeconds(pose switch
     {
-        MascotPose.Idle or MascotPose.Sleep => 6, MascotPose.Walk or MascotPose.Stretch or MascotPose.Drink => 4,
+        MascotPose.Read or MascotPose.Typing => 8, MascotPose.Idle or MascotPose.Sleep or MascotPose.LookAround => 6, MascotPose.Walk or MascotPose.Stretch or MascotPose.Drink => 4,
         MascotPose.EyeRest or MascotPose.Impatient => 3, _ => 2
     });
     public void Play(MascotPose pose, TimeSpan now, bool isPreview = false)
@@ -81,7 +81,7 @@ public sealed class AnimationDirector
         if (!wanted && shown && transient is null) Play(MascotPose.Disappear, now);
         lastWanted = wanted;
         if (wanted) shown = true;
-        return transient is { } pose ? new(pose, now - started, true, preview)
+        return transient is { } pose ? new(pose, now - started, true, preview, true)
             : new(basePose, now - baseStarted, shown && wanted, false);
     }
 }

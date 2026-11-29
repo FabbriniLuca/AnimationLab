@@ -6,13 +6,14 @@ PASS Overlay is not the foreground window
 PASS Per-monitor DPI available
 PASS Offscreen position recovered
 PASS All reminder and active-break views rendered in IT/EN
-PASS Manifest contains all 11 animations of current model
-PASS All 464 PNG frames decode successfully
+PASS Manifest contains all 18 animations of current model
+PASS All 829 PNG frames decode successfully
 PASS Actual animation frames differ
 PASS Animation frames preserve transparent corners
 PASS Minimized settings restore when reopened
+PASS Companionship can be disabled in the actual settings window
 PASS Settings controls apply a custom interval
 PASS Invalid settings are rejected in the real window
 PASS Animation preview control invokes selected pose
 PASS Manual break control invokes real break action
-PASS Animation and break settings survive JSON reload
+PASS Companion, animation and break settings survive JSON reload

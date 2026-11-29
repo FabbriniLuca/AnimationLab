@@ -27,6 +27,8 @@ internal sealed class Localization(string language)
         MascotPose.EyeRest => Pick("Riposo degli occhi", "Eye rest"), MascotPose.Stretch => Pick("Stretching", "Stretch"),
         MascotPose.Drink => Pick("Un sorso", "A sip"), MascotPose.Sleep => Pick("Sonno", "Sleep"),
         MascotPose.Celebrate => Pick("Pausa completata", "Break completed"), MascotPose.Disappear => Pick("Scomparsa", "Disappear"),
+        MascotPose.Read => Pick("Legge un libro", "Reading a book"), MascotPose.ReadEnter => Pick("Apre il libro", "Opens the book"), MascotPose.ReadExit => Pick("Ripone il libro", "Puts the book away"),
+        MascotPose.Typing => Pick("Scrive al portatile", "Typing on a laptop"), MascotPose.TypingEnter => Pick("Apre il portatile", "Opens the laptop"), MascotPose.TypingExit => Pick("Chiude il portatile", "Closes the laptop"), MascotPose.LookAround => Pick("Si guarda intorno", "Looks around"),
         _ => Pick("Pausa rimandata", "Snoozed break")
     };
 }

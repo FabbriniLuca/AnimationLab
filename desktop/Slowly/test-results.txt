@@ -1,3 +1,12 @@
+PASS Companion starts reading after an initial quiet moment
+PASS Companion puts away props before switching activities
+PASS Reminder or inactivity resets companionship without catching up
+PASS Companion respects reduced motion, static mode and reminder-only presence
+PASS Disabled companion activities never appear over repeated cycles
+PASS Personality changes activity frequency and safely restarts the plan
+PASS Companion rejects reversed clocks and undefined styles
+PASS Manual drag reset gives a fresh quiet interval
+PASS Director lets prop exit complete before reminder gesture
 PASS Default preferences reproduce requested break rules
 PASS Disabled reminders preserve debt without prompting
 PASS Changing schedule preserves work and active duration
@@ -48,4 +57,4 @@ PASS Settings roundtrip and atomic backup
 PASS Malformed settings preserved
 PASS Future settings version preserved
 PASS Invalid preferences rejected
-50/50 passed
+59/59 passed

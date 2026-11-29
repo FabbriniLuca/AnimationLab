@@ -1,0 +1,16 @@
+{
+  "frames": 834,
+  "armGroups": {
+    "LeftContinuousArm": [
+      "LeftArm",
+      "LeftForearm"
+    ],
+    "RightContinuousArm": [
+      "RightArm",
+      "RightForearm"
+    ]
+  },
+  "maxEdgeStretch": 2.0295281321764107,
+  "minEdgeRatio": 0.13445617282097264,
+  "finite": true
+}

@@ -47,6 +47,14 @@ internal sealed class SettingsWindow : Window
         var audio = new CheckBox { Content = T("Segnale sonoro ai promemoria", "Play a sound for reminders"), IsChecked = current.Audio, Margin = new Thickness(0, 0, 0, 6) };
         var startup = new CheckBox { Content = T("Avvia Slowly quando accedo a Windows", "Start Slowly when I sign in to Windows"), IsChecked = current.StartWithWindows, Margin = new Thickness(0, 0, 0, 12) };
         general.Children.Add(animations); general.Children.Add(reduced); general.Children.Add(audio); general.Children.Add(startup);
+        var companion = new CheckBox { Content = T("Ti fa compagnia mentre lavori", "Keeps you company while you work"), IsChecked = current.CompanionEnabled, Margin = new Thickness(0, 12, 0, 6) };
+        AutomationProperties.SetAutomationId(companion, "CompanionEnabled");
+        var style = new ComboBox { ItemsSource = new[] { T("Tranquillo", "Quiet"), T("Equilibrato", "Balanced"), T("Vivace", "Lively") }, SelectedIndex = (int)current.CompanionStyle };
+        var reading = new CheckBox { Content = T("Legge un libro", "Reads a book"), IsChecked = current.CompanionReading, Margin = new Thickness(0, 0, 0, 6) };
+        var typing = new CheckBox { Content = T("Scrive al portatile", "Types on a laptop"), IsChecked = current.CompanionTyping, Margin = new Thickness(0, 0, 0, 6) };
+        var walking = new CheckBox { Content = T("Fa piccoli passi vicino alla posizione scelta", "Takes small steps near your chosen position"), IsChecked = current.CompanionWalking, Margin = new Thickness(0, 0, 0, 6) };
+        general.Children.Add(companion); Field(general, T("Carattere", "Personality"), style); general.Children.Add(reading); general.Children.Add(typing); general.Children.Add(walking);
+        general.Children.Add(new TextBlock { Text = T("Le attività partono con Sempre visibile e si fermano durante pause, inattività e promemoria. Movimento ridotto le disattiva. Passa a Prova e usa per vederle subito.", "Activities run in Always visible mode and stop for breaks, inactivity and reminders. Reduced motion disables them. Use Try and use for an immediate preview."), TextWrapping = TextWrapping.Wrap, Foreground = Brushes.DimGray });
         var size = new Slider { Minimum = 120, Maximum = 320, Value = current.MascotSize, TickFrequency = 10, IsSnapToTickEnabled = true, ToolTip = T("Dimensione sul desktop", "Desktop size") };
         Field(general, T("Dimensione del bradipo", "Sloth size"), size);
         var speed = new ComboBox { ItemsSource = new[] { .5, .75, 1, 1.25, 1.5 }, SelectedItem = current.AnimationSpeed }; if (speed.SelectedIndex < 0) { speed.ItemsSource = new[] { .5, .75, 1, 1.25, 1.5, current.AnimationSpeed }.Distinct().Order().ToArray(); speed.SelectedItem = current.AnimationSpeed; }
@@ -88,7 +96,7 @@ internal sealed class SettingsWindow : Window
         tryPanel.Children.Add(new TextBlock { Text = T("Puoi sempre continuare a lavorare. Fai doppio clic sul bradipo o sull’icona vicino all’orologio per tornare qui.", "You can always keep working. Double-click the sloth or the tray icon to return here."), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 14, 0, 0) });
         defaults.Click += (_, _) =>
         {
-            var d = new AppSettings(); animations.IsChecked = true; reduced.IsChecked = false; audio.IsChecked = false; presence.SelectedIndex = 0; size.Value = d.MascotSize; speed.SelectedItem = 1d; snooze.Text = "5"; idle.Text = "120";
+            var d = new AppSettings(); companion.IsChecked = reading.IsChecked = typing.IsChecked = walking.IsChecked = true; style.SelectedIndex = 1; animations.IsChecked = true; reduced.IsChecked = false; audio.IsChecked = false; presence.SelectedIndex = 0; size.Value = d.MascotSize; speed.SelectedItem = 1d; snooze.Text = "5"; idle.Text = "120";
             foreach (var entry in inputs) { var r = d.Schedule.For(entry.Key); entry.Value.On.IsChecked = r.Enabled; entry.Value.Interval.Text = r.IntervalMinutes.ToString(CultureInfo.InvariantCulture); entry.Value.Duration.Text = DurationText(entry.Key, r.DurationSeconds); }
         };
         apply.Click += (_, _) =>
@@ -105,7 +113,7 @@ internal sealed class SettingsWindow : Window
                     return new() { Enabled = i.On.IsChecked == true, IntervalMinutes = Number(i.Interval), DurationSeconds = seconds };
                 }
                 var proposed = current with { Language = language.SelectedIndex == 0 ? "it" : "en", Presence = (PresenceMode)presence.SelectedIndex, Audio = audio.IsChecked == true,
-                    Animations = animations.IsChecked == true, ReducedMotion = reduced.IsChecked == true, StartWithWindows = startup.IsChecked == true, MascotSize = (int)size.Value, AnimationSpeed = (double)speed.SelectedItem,
+                    CompanionEnabled = companion.IsChecked == true, CompanionStyle = (CompanionStyle)style.SelectedIndex, CompanionReading = reading.IsChecked == true, CompanionTyping = typing.IsChecked == true, CompanionWalking = walking.IsChecked == true, Animations = animations.IsChecked == true, ReducedMotion = reduced.IsChecked == true, StartWithWindows = startup.IsChecked == true, MascotSize = (int)size.Value, AnimationSpeed = (double)speed.SelectedItem,
                     SnoozeMinutes = Number(snooze), IdleSeconds = Number(idle), Schedule = new() { Eyes = Rule(BreakKind.Eyes), Posture = Rule(BreakKind.Posture), Movement = Rule(BreakKind.Movement), Long = Rule(BreakKind.Long) } };
                 if (!proposed.IsValid()) throw new FormatException();
                 if (save(proposed)) { if (proposed.Language != current.Language) Close(); else { error.Foreground = Brushes.DarkGreen; error.Text = T("Impostazioni salvate.", "Settings saved."); } }

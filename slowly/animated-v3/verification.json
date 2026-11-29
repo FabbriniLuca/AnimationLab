@@ -1,0 +1,36 @@
+{
+  "environment": "Windows x64, Chrome headless, actual Blender GLB and PNG output",
+  "tests": [
+    {
+      "name": "All 18 PNG sequences have exactly 829 frames and correct dimensions",
+      "result": "PASS"
+    },
+    {
+      "name": "PNG preview switches between distinct actual frames for every clip",
+      "result": "PASS"
+    },
+    {
+      "name": "GLB loads 18 actual native rig clips; every clip animates the mesh",
+      "result": "PASS"
+    },
+    {
+      "name": "Existing Slowly models, v1/v2 animations and Ohana assets are unchanged",
+      "result": "PASS"
+    },
+    {
+      "name": "Both continuous arms have exclusive arm weights and pass 834 deformation samples",
+      "result": "PASS"
+    },
+    {
+      "name": "Native GLB arm vertices remain finite and substantial in all 18 clips",
+      "result": "PASS"
+    },
+    {
+      "name": "No browser errors while playing native and prerendered clips",
+      "result": "PASS"
+    }
+  ],
+  "passed": 7,
+  "failed": 0,
+  "errors": []
+}

@@ -1,0 +1,11 @@
+PASS Actual WPF companionship displayed ReadEnter
+PASS Actual WPF companionship displayed Read
+PASS Actual WPF companionship displayed ReadExit
+PASS Actual WPF companionship displayed LookAround
+PASS Actual WPF companionship displayed TypingEnter
+PASS Actual WPF companionship displayed Typing
+PASS Actual WPF companionship displayed TypingExit
+PASS Actual WPF companionship displayed Walk
+PASS Companion never owned the foreground window
+PASS Walk moved the native window by more than 15 pixels
+PASS Walk returned to its original position

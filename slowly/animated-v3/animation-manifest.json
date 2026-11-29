@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "character": "slowly-companion-v3",
+  "format": "png-sequence",
+  "fps": 12,
+  "frameWidth": 256,
+  "frameHeight": 256,
+  "clips": [
+    {
+      "id": "idle",
+      "durationSeconds": 6,
+      "loop": true,
+      "frames": 72,
+      "directory": "idle"
+    },
+    {
+      "id": "walk",
+      "durationSeconds": 4,
+      "loop": true,
+      "frames": 48,
+      "directory": "walk"
+    },
+    {
+      "id": "appear",
+      "durationSeconds": 2,
+      "loop": false,
+      "frames": 25,
+      "directory": "appear"
+    },
+    {
+      "id": "wave",
+      "durationSeconds": 2,
+      "loop": false,
+      "frames": 25,
+      "directory": "wave"
+    },
+    {
+      "id": "eye_rest",
+      "durationSeconds": 3,
+      "loop": false,
+      "frames": 37,
+      "directory": "eye_rest"
+    },
+    {
+      "id": "stretch",
+      "durationSeconds": 4,
+      "loop": false,
+      "frames": 49,
+      "directory": "stretch"
+    },
+    {
+      "id": "drink",
+      "durationSeconds": 4,
+      "loop": false,
+      "frames": 49,
+      "directory": "drink"
+    },
+    {
+      "id": "sleep",
+      "durationSeconds": 6,
+      "loop": true,
+      "frames": 72,
+      "directory": "sleep"
+    },
+    {
+      "id": "celebrate",
+      "durationSeconds": 2,
+      "loop": false,
+      "frames": 25,
+      "directory": "celebrate"
+    },
+    {
+      "id": "disappear",
+      "durationSeconds": 2,
+      "loop": false,
+      "frames": 25,
+      "directory": "disappear"
+    },
+    {
+      "id": "impatient",
+      "durationSeconds": 3,
+      "loop": false,
+      "frames": 37,
+      "directory": "impatient"
+    },
+    {
+      "id": "read",
+      "durationSeconds": 8,
+      "loop": true,
+      "frames": 96,
+      "directory": "read"
+    },
+    {
+      "id": "read_enter",
+      "durationSeconds": 2,
+      "loop": false,
+      "frames": 25,
+      "directory": "read_enter"
+    },
+    {
+      "id": "read_exit",
+      "durationSeconds": 2,
+      "loop": false,
+      "frames": 25,
+      "directory": "read_exit"
+    },
+    {
+      "id": "typing",
+      "durationSeconds": 8,
+      "loop": true,
+      "frames": 96,
+      "directory": "typing"
+    },
+    {
+      "id": "typing_enter",
+      "durationSeconds": 2,
+      "loop": false,
+      "frames": 25,
+      "directory": "typing_enter"
+    },
+    {
+      "id": "typing_exit",
+      "durationSeconds": 2,
+      "loop": false,
+      "frames": 25,
+      "directory": "typing_exit"
+    },
+    {
+      "id": "look_around",
+      "durationSeconds": 6,
+      "loop": false,
+      "frames": 73,
+      "directory": "look_around"
+    }
+  ]
+}

@@ -38,7 +38,7 @@ public partial class App : System.Windows.Application
     {
         base.OnStartup(e);
         var originalForeground = NativeDesktop.GetForegroundWindow();
-        var smokeSuffix = e.Args.Contains("--smoke-test") ? ".Smoke." + Environment.ProcessId : "";
+        var smokeSuffix = e.Args.Contains("--smoke-test") || e.Args.Contains("--companion-check") ? ".Smoke." + Environment.ProcessId : "";
         instance = new Mutex(true, "Local\\Slowly.Desktop.SingleInstance" + smokeSuffix, out var first);
         if (!first)
         {
@@ -53,7 +53,7 @@ public partial class App : System.Windows.Application
         var firstLaunch = !File.Exists(SettingsPath());
         settings = store.Load(); text = new(settings.Language); engine.Reconfigure(settings.Schedule);
         IMascotSource images;
-        try { images = new PngSequenceMascotSource(Path.Combine(AppContext.BaseDirectory, "Assets", "Animations")); }
+        try { images = new PngSequenceMascotSource(Path.Combine(AppContext.BaseDirectory, "Assets", "Companion")); }
         catch (Exception ex) when (ex is IOException or System.Text.Json.JsonException) { images = new StaticMascotSource(Path.Combine(AppContext.BaseDirectory, "Assets")); }
         overlay = new(images);
         overlay.StartRequested += () => { Tick(); if (engine.StartBreak()) PlayActive(); Refresh(); };
@@ -72,9 +72,15 @@ public partial class App : System.Windows.Application
         SessionEnding += (_, _) => Quit();
         elapsed.Start(); timer.Tick += (_, _) => Tick(); timer.Start();
         overlay.Render(engine, settings, text);
-        overlay.Show(); NativeDesktop.Place(overlay, settings.PixelX, settings.PixelY);
+        overlay.Show(); overlay.Reposition(settings.PixelX, settings.PixelY);
         Refresh();
         if (!e.Args.Contains("--smoke-test") && !e.Args.Contains("--background") && (firstLaunch || e.Args.Contains("--settings"))) OpenSettings();
+        if (e.Args.Contains("--companion-check"))
+        {
+            var index = Array.IndexOf(e.Args, "--smoke-report");
+            if (index < 0 || index + 1 >= e.Args.Length) { Quit(2); return; }
+            DesktopCompanionCheck.Start(overlay, e.Args[index + 1], Quit);
+        }
         if (store.Warning is not null)
             Dispatcher.BeginInvoke(() => System.Windows.MessageBox.Show(text.Pick("Impossibile leggere le impostazioni. Uso i valori iniziali; il file originale è conservato.\n", "Settings could not be read. Using defaults; the original file is preserved.\n") + store.Warning, "Slowly"));
         if (e.Args.Contains("--smoke-test"))
@@ -160,7 +166,7 @@ public partial class App : System.Windows.Application
         menu.Items.Add(text.Pick("Rimanda promemoria", "Snooze reminders"), null, (_, _) => Dispatcher.Invoke(() => { Tick(); engine.Snooze(TimeSpan.FromMinutes(settings.SnoozeMinutes)); Refresh(); }));
         menu.Items.Add(text.Pick("Pausa occhi adesso", "Take an eye break now"), null, (_, _) => Dispatcher.Invoke(() => StartManual(BreakKind.Eyes)));
         menu.Items.Add(text.Pick("Sospendi / riprendi promemoria", "Pause / resume reminders"), null, (_, _) => Dispatcher.Invoke(TogglePause));
-        menu.Items.Add(text.Pick("Riporta sullo schermo principale", "Move to primary display"), null, (_, _) => Dispatcher.Invoke(() => { NativeDesktop.Place(overlay); SavePosition(); }));
+        menu.Items.Add(text.Pick("Riporta sullo schermo principale", "Move to primary display"), null, (_, _) => Dispatcher.Invoke(() => { overlay.Reposition(); SavePosition(); }));
         menu.Items.Add(text.Pick("Esci", "Exit"), null, (_, _) => Dispatcher.Invoke(Quit));
         tray.ContextMenuStrip = menu; old?.Dispose();
     }

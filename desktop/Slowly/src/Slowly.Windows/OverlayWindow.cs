@@ -20,6 +20,12 @@ internal sealed class OverlayWindow : Window
     private readonly Border bubble;
     private readonly IMascotSource source;
     private readonly AnimationDirector director = new();
+    private readonly CompanionScheduler companion = new();
+    private bool working, autoWalking;
+    private NativeDesktop.Rect walkOrigin;
+    private int walkDirection = -1;
+    private TimeSpan holdUntil;
+    private TimeSpan lastWalkElapsed;
     private readonly Stopwatch clock = Stopwatch.StartNew();
     private TimeSpan lastFrameTime, animationTime;
     private readonly DispatcherTimer animator = new() { Interval = TimeSpan.FromMilliseconds(1000d / 12) };
@@ -53,7 +59,7 @@ internal sealed class OverlayWindow : Window
         {
             if (e.ClickCount == 2) { SettingsRequested?.Invoke(); return; }
             if (!NativeDesktop.GetCursorPos(out pointerOrigin) || !NativeDesktop.GetWindowRect(new WindowInteropHelper(this).Handle, out windowOrigin)) return;
-            dragging = true; drag.CaptureMouse(); e.Handled = true;
+            autoWalking = false; companion.Reset(); holdUntil = AnimationNow() + TimeSpan.FromSeconds(6); dragging = true; drag.CaptureMouse(); e.Handled = true;
         };
         drag.MouseMove += (_, _) =>
         {
@@ -71,7 +77,7 @@ internal sealed class OverlayWindow : Window
     private nint Hook(nint handle, int message, nint wParam, nint lParam, ref bool handled)
     {
         if (message == 0x0021) { handled = true; return 3; }
-        if (message is NativeDesktop.DpiChanged or NativeDesktop.DisplayChanged) Dispatcher.BeginInvoke(() => NativeDesktop.Clamp(this));
+        if (message is NativeDesktop.DpiChanged or NativeDesktop.DisplayChanged) { autoWalking = false; companion.Reset(); Dispatcher.BeginInvoke(() => NativeDesktop.Clamp(this)); }
         return 0;
     }
     private TimeSpan AnimationNow()
@@ -80,17 +86,34 @@ internal sealed class OverlayWindow : Window
         animationTime += TimeSpan.FromTicks((long)((now - lastFrameTime).Ticks * preferences.AnimationSpeed));
         lastFrameTime = now; return animationTime;
     }
-    public void Play(MascotPose pose) { director.Play(pose, AnimationNow()); Animate(); }
+    public void Play(MascotPose pose)
+    {
+        var now = AnimationNow();
+        var close = CurrentPose is MascotPose.Read or MascotPose.ReadEnter ? MascotPose.ReadExit
+            : CurrentPose is MascotPose.Typing or MascotPose.TypingEnter ? MascotPose.TypingExit : (MascotPose?)null;
+        if (close is { } exit) director.PlayThen(exit, pose, now); else director.Play(pose, now);
+        companion.Reset(); Animate();
+    }
     public void Remind()
     {
         if (!IsVisible) director.PlayThen(MascotPose.Appear, MascotPose.Wave, AnimationNow());
-        else director.Play(MascotPose.Wave, AnimationNow());
+        else { Play(MascotPose.Wave); return; }
         Animate();
     }
-    public void Preview(MascotPose pose) { director.Play(pose, AnimationNow(), true); Animate(); }
+    public void Preview(MascotPose pose) { companion.Reset(); director.Play(pose, AnimationNow(), true); Animate(); }
+    public void Reposition(int? x = null, int? y = null)
+    {
+        autoWalking = false; companion.Reset(); holdUntil = AnimationNow() + TimeSpan.FromSeconds(6);
+        NativeDesktop.Place(this, x, y);
+    }
     private void Animate()
     {
-        var display = director.Update(AnimationNow(), wanted, resting, blocked, preferences.ReducedMotion || !preferences.Animations);
+        var now = AnimationNow();
+        var display = director.Update(now, wanted, resting, blocked, preferences.ReducedMotion || !preferences.Animations);
+        var activity = companion.Update(now, preferences, working && !dragging && now >= holdUntil && !display.Transient && !display.Preview);
+        if (!display.Transient && !display.Preview && working && resting == MascotPose.Idle)
+            display = display with { Pose = activity.Pose, Elapsed = activity.Elapsed };
+        WalkAlongDesktop(display);
         CurrentPose = display.Pose;
         if (!display.Visible) { if (IsVisible) Hide(); animator.Stop(); return; }
         var sample = preferences.Animations ? display.Elapsed : TimeSpan.Zero;
@@ -101,9 +124,39 @@ internal sealed class OverlayWindow : Window
         if (preferences.ReducedMotion || !preferences.Animations) animator.Stop();
         else if (!animator.IsEnabled) animator.Start();
     }
+    private void WalkAlongDesktop(AnimationDisplay display)
+    {
+        var walking = display.Visible && display.Pose == MascotPose.Walk && !display.Transient && !display.Preview
+            && working && !blocked && !dragging && preferences.CompanionWalking && !preferences.ReducedMotion;
+        if (!walking)
+        {
+            if (autoWalking && !dragging) { NativeDesktop.Move(new WindowInteropHelper(this).Handle, walkOrigin.Left, walkOrigin.Top); NativeDesktop.Clamp(this); }
+            autoWalking = false; mascot.RenderTransform = Transform.Identity; return;
+        }
+        if (IsMouseOver) { companion.Reset(); holdUntil = AnimationNow() + TimeSpan.FromSeconds(6); return; }
+        var handle = new WindowInteropHelper(this).Handle;
+        if (!autoWalking || display.Elapsed < lastWalkElapsed)
+        {
+            if (!NativeDesktop.GetWindowRect(handle, out walkOrigin)) return;
+            autoWalking = true; walkDirection = -walkDirection;
+            var area = System.Windows.Forms.Screen.FromRectangle(System.Drawing.Rectangle.FromLTRB(walkOrigin.Left, walkOrigin.Top, walkOrigin.Right, walkOrigin.Bottom)).WorkingArea;
+            var distance = (int)(60 * NativeDesktop.GetDpiForWindow(handle) / 96d);
+            if (walkOrigin.Right + distance > area.Right) walkDirection = -1;
+            else if (walkOrigin.Left - distance < area.Left) walkDirection = 1;
+        }
+        lastWalkElapsed = display.Elapsed;
+        // A round trip preserves the user-chosen location. No settings writes or focus changes.
+        var u = Math.Clamp(display.Elapsed.TotalSeconds / 4, 0, 1);
+        var offset = Math.Pow(Math.Sin(Math.PI * u), 2) * 60 * NativeDesktop.GetDpiForWindow(handle) / 96d;
+        var direction = u < .5 ? walkDirection : -walkDirection;
+        mascot.RenderTransformOrigin = new Point(.5,.5); mascot.RenderTransform = new ScaleTransform(direction < 0 ? 1 : -1, 1);
+        NativeDesktop.Move(handle, walkOrigin.Left + (int)(walkDirection * offset), walkOrigin.Top); NativeDesktop.Clamp(this);
+        if (u > .97) { NativeDesktop.Move(handle, walkOrigin.Left, walkOrigin.Top); }
+    }
     public void Render(BreakEngine engine, AppSettings settings, Localization text, bool paused = false, bool unavailable = false)
     {
         preferences = settings; blocked = unavailable;
+        working = !unavailable && !paused && !engine.Suppressed && engine.Active is null && engine.Visible is null;
         var active = engine.Active; var reminder = engine.Visible;
         wanted = !unavailable && (active is not null || reminder is not null || settings.Presence == PresenceMode.Always);
         resting = engine.Suppressed || paused ? MascotPose.Sleep : MascotPose.Idle;

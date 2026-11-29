@@ -4,13 +4,15 @@
     <UseWPF>true</UseWPF><UseWindowsForms>true</UseWindowsForms>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AssemblyName>Slowly</AssemblyName>
-    <Version>0.2.0</Version><Product>Slowly</Product><Description>Offline desktop break companion</Description>
+    <Version>0.3.0</Version><Product>Slowly</Product><Description>Offline desktop break companion</Description>
   </PropertyGroup>
   <ItemGroup>
     <Using Remove="System.Windows.Forms" />
     <Using Remove="System.Drawing" />
     <ProjectReference Include="../Slowly.Core/Slowly.Core.csproj" />
     <ProjectReference Include="../Slowly.Infrastructure/Slowly.Infrastructure.csproj" />
+    <Content Include="../../../../slowly/animated-v3/**/*.png" Link="Assets/Companion/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../../../slowly/animated-v3/animation-manifest.json" Link="Assets/Companion/animation-manifest.json" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../../../slowly/animated-v2/**/*.png" Link="Assets/Animations/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../../../slowly/animated-v2/animation-manifest.json" Link="Assets/Animations/animation-manifest.json" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets/**/*" CopyToOutputDirectory="PreserveNewest" />

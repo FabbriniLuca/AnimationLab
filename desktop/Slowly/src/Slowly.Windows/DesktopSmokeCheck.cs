@@ -46,8 +46,8 @@ internal static class DesktopSmokeCheck
             }
         }
         Check("All reminder and active-break views rendered in IT/EN", true);
-        var source = new PngSequenceMascotSource(Path.Combine(AppContext.BaseDirectory, "Assets", "Animations"));
-        Check("Manifest contains all 11 animations of current model", source.Manifest.Character == "slowly-soft-v2" && source.Manifest.Clips.Length == 11);
+        var source = new PngSequenceMascotSource(Path.Combine(AppContext.BaseDirectory, "Assets", "Companion"));
+        Check("Manifest contains all 18 animations of current model", source.Manifest.Character == "slowly-companion-v3" && source.Manifest.Clips.Length == 18);
         var decoded = 0;
         foreach (var pose in Enum.GetValues<MascotPose>())
         {
@@ -58,7 +58,7 @@ internal static class DesktopSmokeCheck
                 if (frame.PixelWidth == 256 && frame.PixelHeight == 256) decoded++;
             }
         }
-        Check("All 464 PNG frames decode successfully", decoded == 464);
+        Check("All 829 PNG frames decode successfully", decoded == 829);
         static byte[] Pixels(BitmapSource frame)
         {
             var converted = new FormatConvertedBitmap(frame, PixelFormats.Bgra32, null, 0);
@@ -73,6 +73,12 @@ internal static class DesktopSmokeCheck
         settingsWindow.WindowState = WindowState.Minimized; settingsWindow.BringToFront();
         Check("Minimized settings restore when reopened", settingsWindow.WindowState == WindowState.Normal && settingsWindow.IsVisible);
         var tabs = Descendants(settingsWindow).OfType<TabControl>().Single(); tabs.SelectedIndex = 1; settingsWindow.UpdateLayout();
+        tabs.SelectedIndex = 0; settingsWindow.UpdateLayout();
+        var company = Descendants(settingsWindow).OfType<CheckBox>().Single(c => AutomationProperties.GetAutomationId(c) == "CompanionEnabled");
+        company.IsChecked = false;
+        Descendants(settingsWindow).OfType<Button>().Single(b => AutomationProperties.GetAutomationId(b) == "ApplySettings").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Check("Companionship can be disabled in the actual settings window", saved is { CompanionEnabled: false });
+        tabs.SelectedIndex = 1; settingsWindow.UpdateLayout();
         var eyes = Descendants(settingsWindow).OfType<TextBox>().Single(e => AutomationProperties.GetAutomationId(e) == "EyesInterval"); eyes.Text = "7";
         var apply = Descendants(settingsWindow).OfType<Button>().Single(b => AutomationProperties.GetAutomationId(b) == "ApplySettings"); apply.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         Check("Settings controls apply a custom interval", saved?.Schedule.Eyes.IntervalMinutes == 7);
@@ -84,7 +90,7 @@ internal static class DesktopSmokeCheck
         Check("Manual break control invokes real break action", manual == BreakKind.Eyes);
         settingsWindow.Close();
         var temporary = Path.Combine(Path.GetTempPath(), "Slowly-Smoke-" + Guid.NewGuid() + ".json");
-        try { var store = new SettingsStore(temporary); var configured = new AppSettings { ReducedMotion = true, MascotSize = 240, Schedule = new() { Eyes = new() { IntervalMinutes = 7, DurationSeconds = 15 } } }; store.Save(configured); Check("Animation and break settings survive JSON reload", store.Load() == configured); }
+        try { var store = new SettingsStore(temporary); var configured = new AppSettings { CompanionEnabled = false, CompanionStyle = CompanionStyle.Lively, CompanionWalking = false, ReducedMotion = true, MascotSize = 240, Schedule = new() { Eyes = new() { IntervalMinutes = 7, DurationSeconds = 15 } } }; store.Save(configured); Check("Companion, animation and break settings survive JSON reload", store.Load() == configured); }
         finally { if (File.Exists(temporary)) File.Delete(temporary); }
         if (reportPath is not null) File.WriteAllLines(reportPath, results);
         if (results.Any(r => r.StartsWith("FAIL ", StringComparison.Ordinal)))
