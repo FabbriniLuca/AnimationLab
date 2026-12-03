@@ -10,7 +10,7 @@ const model=gltf.scene.clone(true),rig=createRig(model),get=n=>model.getObjectBy
 function test(name,f){try{f();tests.push({name,result:'PASS'});}catch(e){tests.push({name,result:'FAIL',error:e.stack});}}
 function center(o){o.geometry.computeBoundingBox();return o.localToWorld(o.geometry.boundingBox.getCenter(new THREE.Vector3()));}
 function near(a,b,eps=1e-6){assert(a.distanceTo(b)<eps,`${a.toArray()} / ${b.toArray()}`);}
-test('Only implemented clips are advertised',()=>{for(let id of ['idle','blink','greet'])assert(supportsClip(id));assert(!supportsClip('count-1'));assert.equal(supportedClips.length,29);});
+test('Only implemented clips are advertised',()=>{for(let id of ['idle','blink','greet'])assert(supportsClip(id));assert(!supportsClip('count-1'));assert.equal(supportedClips.length,36);});
 test('All samples finite, both variants and full intensity range',()=>{for(let clip of supportedClips)for(let variant of ['a','b'])for(let intensity of [0,1,1.5])for(let i=0;i<=24;i++){let p=sampleMotion({clip,time:durations[clip]*i/24,variant,intensity});const finite=x=>typeof x==='number'?Number.isFinite(x):Array.isArray(x)?x.every(finite):x&&typeof x==='object'?Object.values(x).every(finite):true;assert(finite(p));rig.apply({clip,time:durations[clip]*i/24,variant,intensity});model.updateMatrixWorld(true);assert(new THREE.Box3().setFromObject(model).min.toArray().every(Number.isFinite));}});
 test('Blink contracts around each eye center and reopens without moving the face',()=>{rig.apply({neutral:true});model.updateMatrixWorld(true);let eye=get('GEO_Eye_R'),base=center(eye),screen=get('GEO_Screen_Glass').matrixWorld.clone();rig.apply({clip:'blink',time:1.08});model.updateMatrixWorld(true);near(center(eye),base);assert(eye.scale.y<.1);assert(screen.equals(get('GEO_Screen_Glass').matrixWorld));rig.apply({clip:'blink',time:2.4});assert.equal(eye.scale.y,1);});
 test('Greeting moves the hand and wrist together and returns to neutral',()=>{rig.apply({neutral:true});model.updateMatrixWorld(true);let hand=get('CTRL_Hand_R'),wrist=get('GEO_Wrist_R'),base=hand.quaternion.clone(),relative=wrist.matrix.clone();assert.equal(wrist.parent,hand);rig.apply({clip:'greet',time:1});model.updateMatrixWorld(true);assert(hand.quaternion.angleTo(base)>1);assert(relative.equals(wrist.matrix));rig.apply({clip:'greet',time:2.4});assert(hand.quaternion.angleTo(base)<1e-6);});
@@ -30,10 +30,34 @@ test('Phone and laptop hand targets remain within the new short arm reach',()=>{
 test('Phone pickup and put-away use one fixed shoulder, a rigid grip and monotone paths',()=>{for(const clip of ['phone-pick','phone-away']){let previous=null;for(let i=0;i<=100;i++){const pose=sampleMotion({clip,time:durations[clip]*i/100}),hand=pose.targets[1]||[1.73,1.15,.15];assert.equal(pose.targets[0],null);if(pose.targets[1])assert.deepEqual(pose.armAnchors[1],[1.42,1.42,.30]);if(pose.phone){const offset=pose.phone.position.map((v,j)=>v-hand[j]);near(new THREE.Vector3(...offset),new THREE.Vector3(-.06,.26,-.05));const direction=new THREE.Vector3(...pose.phone.look).sub(new THREE.Vector3(...pose.phone.position));near(direction,new THREE.Vector3(-1,.02,.08));}if(previous){const sign=clip==='phone-pick'?1:-1;assert((hand[1]-previous[1])*sign>=-1e-6);assert((hand[2]-previous[2])*sign>=-1e-6);}previous=hand;}}});
 test('Computer typing has visible alternating wrist and elbow travel in all three seats',()=>{for(const clip of ['type-chair','type-sofa','type-desk']){assert.deepEqual(sampleMotion({clip,time:.2,intensity:0}).targets,sampleMotion({clip,time:1.2,intensity:0}).targets);const wrists=[[],[]],elbows=[[],[]];for(let i=0;i<=80;i++){const options={clip,time:durations[clip]*i/80};rig.apply(options);for(let side=0;side<2;side++){const arm=rig.props.arms.userData.joints[side];wrists[side].push(arm.wrist[1]);elbows[side].push(arm.elbow[1]);}}for(let side=0;side<2;side++){assert(Math.max(...wrists[side])-Math.min(...wrists[side])>.13);assert(Math.max(...elbows[side])-Math.min(...elbows[side])>.025);}}});
 test('Phone elbows follow a continuous bend without flipping during pickup and put-away',()=>{for(const clip of ['phone-pick','phone-away']){let previous=null;for(let i=0;i<1000;i++){rig.apply({clip,time:durations[clip]*i/1000});const arm=rig.props.arms.userData.joints?.[1];if(arm){const elbow=new THREE.Vector3(...arm.elbow);if(previous)assert(elbow.distanceTo(previous)<.02);previous=elbow;}}}});
+const newClips = ['curious','thumb','excited','error','recover','long-wait','appear'];
 const revisedClips = [
  'greet','think','present','point-down','clap','phone-pick','phone-answer',
- 'phone-away','type-desk','jump',
+ 'phone-away','type-desk','jump',...newClips,
 ];
+test('New procedural clips match the catalog duration and loop flags',()=>{
+ const catalog=JSON.parse(fs.readFileSync(new URL('./catalogo-animazioni.json',import.meta.url)));
+ const capabilities=JSON.parse(fs.readFileSync(new URL('./animation-capabilities.json',import.meta.url)));
+ for(const clip of newClips){
+  const entry=catalog.clips.find(item=>item.id===clip);
+  assert.equal(durations[clip],entry.duration);
+  assert.equal(capabilities.loopClips.includes(clip),entry.loop);
+  if(entry.loop){
+   const start=sampleMotion({clip,time:0}),end=sampleMotion({clip,time:durations[clip]});
+   assert(Math.abs(start.bodyY-end.bodyY)<1e-8);
+   assert.deepEqual(start.targets,end.targets);
+   assert.equal(start.gazeX,end.gazeX);
+  }
+  for(let f=0;f<=24;f++){
+   const pose=sampleMotion({clip,time:durations[clip]*f/24});
+   if(clip!=='excited')assert.equal(pose.rootY,0);
+   assert.deepEqual(pose.footLift,[0,0]);
+  }
+ }
+ assert(sampleMotion({clip:'excited',time:.7}).rootY>0);
+ assert(sampleMotion({clip:'appear',time:0}).entryScale<1);
+ assert.equal(sampleMotion({clip:'appear',time:1.5}).entryScale,1);
+});
 test('Revised gestures never flip the elbow through the pole during consecutive samples',()=>{
  for(const clip of revisedClips)for(const variant of ['a','b'])for(const intensity of [.5,1,1.5]){
   let previous=[null,null];

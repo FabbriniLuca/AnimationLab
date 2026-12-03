@@ -82,6 +82,10 @@
       "result": "PASS"
     },
     {
+      "name": "New procedural clips match the catalog duration and loop flags",
+      "result": "PASS"
+    },
+    {
       "name": "Revised gestures never flip the elbow through the pole during consecutive samples",
       "result": "PASS"
     },
@@ -90,6 +94,6 @@
       "result": "PASS"
     }
   ],
-  "passed": 22,
+  "passed": 23,
   "failed": 0
 }
