@@ -9,7 +9,7 @@ export function createProps(model){
  const mesh=(geometry,mat,parent,pos=[0,0,0])=>{ownG.add(geometry);const o=new T.Mesh(geometry,mat);o.position.set(...pos);parent.add(o);return o;};
  const box=(w,h,d,mat,parent,pos)=>mesh(new T.BoxGeometry(w,h,d),mat,parent,pos);
  function rounded(w,h,d,r,mat,parent,pos=[0,0,0]){const s=new T.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);const geo=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelSize:Math.min(.018,d/4),bevelThickness:.01,bevelSegments:3,steps:1,curveSegments:8});geo.translate(0,0,-d/2);return mesh(geo,mat,parent,pos);}
- const costumes={},HAT_DROP=.26;
+ const costumes={};
  const body=model.getObjectByName('CTRL_Body');
  const scarfRed=material(0xc64745,.88),scarfStripe=material(0xffe2c9,.88);
  const straw=material(0xe4bd63,.86),ribbon=material(0x39734f,.78);
@@ -61,18 +61,24 @@ export function createProps(model){
   for(const y of [-.25,-.30])rounded(.15,.026,.046,.006,scarfStripe,tail,[0,y,.003]);
  }
  const hat=attach('hat');
- const brim=mesh(new T.CylinderGeometry(1.05,1.08,.085,64),straw,hat,[0,3.866,0]);
+ // The head is a dome (top 3.82, about 3.69 at the crown's edge, 3.45 under
+ // the brim's edge): a flat, solid brim could only float or cut into it.
+ // The brim is a sloping ring and the crown is open below, so the hat rests
+ // on the head without any point inside the shell.
+ const brimProfile=[[.64,.02],[1.08,-.215],[1.08,-.26],[.64,-.025],[.64,.02]].map(([r,y])=>new T.Vector2(r,y));
+ const brim=mesh(new T.LatheGeometry(brimProfile,64),straw,hat,[0,3.75,0]);
  brim.scale.z=.75;
- const crown=mesh(new T.CylinderGeometry(.56,.68,.44,48),straw,hat,[0,4.12,0]);
+ const crown=mesh(new T.CylinderGeometry(.56,.68,.44,48,1,true),straw,hat,[0,3.94,0]);
  crown.scale.z=.80;
- const trim=mesh(new T.CylinderGeometry(.666,.686,.108,48),ribbon,hat,[0,3.975,0]);
+ const crownTop=mesh(new T.CircleGeometry(.56,48),straw,hat,[0,4.16,0]);
+ crownTop.rotation.x=-Math.PI/2;crownTop.scale.y=.80;
+ const trim=mesh(new T.CylinderGeometry(.686,.69,.108,48,1,true),ribbon,hat,[0,3.78,0]);
  trim.scale.z=.80;
- // A flat brim on a round head touches it only at the top: sink the hat so
- // the brim rests on the head instead of floating above it.
- hat.position.y-=HAT_DROP;
  const santa=attach('santa');
- const fur=mesh(new T.SphereGeometry(1,36,16),white,santa,[0,3.95,0]);
- fur.scale.set(.81,.125,.56);
+ // Fur band as a ring around the dome, so it hugs the head instead of
+ // resting on its top point.
+ const fur=mesh(new T.TorusGeometry(.74,.11,16,64),white,santa,[0,3.82,0]);
+ fur.rotation.x=Math.PI/2;fur.scale.y=.70;
  const capShape=new T.Shape();
  capShape.moveTo(-.72,0);capShape.bezierCurveTo(-.46,.60,-.16,.83,.57,.65);
  capShape.bezierCurveTo(.59,.62,.48,.56,.45,.52);
@@ -81,7 +87,6 @@ export function createProps(model){
  mesh(cap,santaRed,santa,[0,3.90,-.325]);
  const pom=mesh(new T.SphereGeometry(.21,24,16),white,santa,[.63,4.53,0]);
  pom.scale.z=.92;
- santa.position.y-=HAT_DROP;
  const phone=group('PROP_Smartphone');phone.scale.setScalar(1.25);rounded(.37,.67,.075,.055,caseMat,phone);rounded(.305,.535,.012,.028,screen,phone,[0,.006,.049]);
  for(let i=0;i<4;i++)rounded(i%2?.17:.23,.025,.004,.01,mint,phone,[i%2?.025:-.015,.12-i*.065,.059]);
  const lens=mesh(new T.CylinderGeometry(.025,.025,.008,16),metal,phone,[-.105,.24,-.052]);lens.rotation.x=Math.PI/2;
