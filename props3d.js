@@ -1,5 +1,5 @@
 import * as T from './vendor/three-0.180.0/build/three.module.js';
-import {armStyle} from './arms3d.js?v=2.1.0';
+import {armStyle} from './arms3d.js?v=2.2.0';
 // Local editable geometry. Screens face the mascot, not the viewer.
 export function createProps(model){
  const root=new T.Group();root.name='Runtime_Props_And_Arms';model.add(root);const ownG=new Set(),ownM=new Set();
@@ -31,10 +31,10 @@ export function createProps(model){
  const mouthNode=model.getObjectByName('Face_Mouth'),smile=model.getObjectByName('GEO_Mouth_Smile');let voice=null;if(mouthNode){voice=mesh(new T.TorusGeometry(.085,.014,8,32),mint,mouthNode,[0,1.81,1.145]);voice.name='Semantic_Voice_Mouth';voice.visible=false;}
  const screenNormal=()=>new T.Vector3(0,0,1).applyQuaternion(phone.quaternion);
  return {root,phone,laptop,lid,chair,sofa,desk,arms,
-  reset(){if(voice)voice.visible=false;if(smile)smile.visible=true;for(const g of [phone,laptop,chair,sofa,desk,arms])g.visible=false;},
+  reset(){arms.userData.joints=[];if(voice)voice.visible=false;if(smile)smile.visible=true;for(const g of [phone,laptop,chair,sofa,desk,arms])g.visible=false;},
   setVoice(amount){if(!voice)return;const active=amount>.08;voice.visible=active;if(smile)smile.visible=!active;voice.scale.set(1.3,.3+amount*.85,1);},
   setPhone(p){phone.visible=true;phone.position.set(...p.position);phone.lookAt(new T.Vector3(...p.look));},
-  setLaptop(kind){laptop.visible=true;laptop.position.set(0,kind==='desk'?1.10:.83,kind==='desk'?1.46:1.25);chair.visible=kind!=='sofa';sofa.visible=kind==='sofa';desk.visible=kind==='desk';},
+  setLaptop(kind){laptop.visible=true;laptop.position.set(0,kind==='desk'?1.10:.83,kind==='desk'?1.56:1.25);chair.visible=kind!=='sofa';sofa.visible=kind==='sofa';desk.visible=kind==='desk';},
   setArms(solutions){arms.visible=true;arms.userData.joints=solutions;for(let i=0;i<2;i++){const pose=solutions[i];segments[i*2].visible=segments[i*2+1].visible=!!pose;if(!pose)continue;link(segments[i*2],pose.shoulder,pose.elbow);link(segments[i*2+1],pose.elbow,pose.wrist);}},
   diagnostics(){return {phoneNormal:screenNormal().toArray()};},
   dispose(){voice?.removeFromParent();root.removeFromParent();for(const g of ownG)g.dispose();for(const m of ownM)m.dispose();root.clear();}

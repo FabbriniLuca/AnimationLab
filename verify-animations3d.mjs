@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import * as THREE from './vendor/three-0.180.0/build/three.module.js';
 import {GLTFLoader} from './vendor/three-0.180.0/examples/jsm/loaders/GLTFLoader.js';
 import {sampleMotion,createRig,supportsClip,supportedClips,durations} from './animations3d.js';
+import {solveArm} from './arms3d.js';
 const raw=fs.readFileSync(new URL('./models/ohana-neutral.glb',import.meta.url));
 const gltf=await new GLTFLoader().parseAsync(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength),'');
 const model=gltf.scene.clone(true),rig=createRig(model),get=n=>model.getObjectByName(n),tests=[];
@@ -29,4 +30,42 @@ test('Phone and laptop hand targets remain within the new short arm reach',()=>{
 test('Phone pickup and put-away use one fixed shoulder, a rigid grip and monotone paths',()=>{for(const clip of ['phone-pick','phone-away']){let previous=null;for(let i=0;i<=100;i++){const pose=sampleMotion({clip,time:durations[clip]*i/100}),hand=pose.targets[1]||[1.73,1.15,.15];assert.equal(pose.targets[0],null);if(pose.targets[1])assert.deepEqual(pose.armAnchors[1],[1.42,1.42,.30]);if(pose.phone){const offset=pose.phone.position.map((v,j)=>v-hand[j]);near(new THREE.Vector3(...offset),new THREE.Vector3(-.06,.26,-.05));const direction=new THREE.Vector3(...pose.phone.look).sub(new THREE.Vector3(...pose.phone.position));near(direction,new THREE.Vector3(-1,.02,.08));}if(previous){const sign=clip==='phone-pick'?1:-1;assert((hand[1]-previous[1])*sign>=-1e-6);assert((hand[2]-previous[2])*sign>=-1e-6);}previous=hand;}}});
 test('Computer typing has visible alternating wrist and elbow travel in all three seats',()=>{for(const clip of ['type-chair','type-sofa','type-desk']){assert.deepEqual(sampleMotion({clip,time:.2,intensity:0}).targets,sampleMotion({clip,time:1.2,intensity:0}).targets);const wrists=[[],[]],elbows=[[],[]];for(let i=0;i<=80;i++){const options={clip,time:durations[clip]*i/80};rig.apply(options);for(let side=0;side<2;side++){const arm=rig.props.arms.userData.joints[side];wrists[side].push(arm.wrist[1]);elbows[side].push(arm.elbow[1]);}}for(let side=0;side<2;side++){assert(Math.max(...wrists[side])-Math.min(...wrists[side])>.13);assert(Math.max(...elbows[side])-Math.min(...elbows[side])>.025);}}});
 test('Phone elbows follow a continuous bend without flipping during pickup and put-away',()=>{for(const clip of ['phone-pick','phone-away']){let previous=null;for(let i=0;i<1000;i++){rig.apply({clip,time:durations[clip]*i/1000});const arm=rig.props.arms.userData.joints?.[1];if(arm){const elbow=new THREE.Vector3(...arm.elbow);if(previous)assert(elbow.distanceTo(previous)<.02);previous=elbow;}}}});
+const revisedClips = [
+ 'greet','think','present','point-down','clap','phone-pick','phone-answer',
+ 'phone-away','type-desk','jump',
+];
+test('Revised gestures never flip the elbow through the pole during consecutive samples',()=>{
+ for(const clip of revisedClips)for(const variant of ['a','b'])for(const intensity of [.5,1,1.5]){
+  let previous=[null,null];
+  for(let f=0;f<=240;f++){
+   const pose=sampleMotion({clip,variant,intensity,time:durations[clip]*f/240});
+   for(let side=0;side<2;side++){
+    const current=solveArm(pose.targets[side],side,pose.armBlend[side],pose.armAnchors[side]);
+    if(previous[side]&&current){
+     const delta=new THREE.Vector3(...current.elbow).distanceTo(previous[side]);
+     assert(delta<.13,`${clip} frame ${f}: elbow delta ${delta}`);
+    }
+    previous[side]=current?new THREE.Vector3(...current.elbow):null;
+   }
+  }
+ }
+});
+test('Sampled palm vertices clear the shipped body and face during the revised clips',()=>{
+ const body=get('CTRL_Body'),ray=new THREE.Raycaster();
+ const palms=['L','R'].map(side=>get('GEO_Hand_'+side));
+ for(const clip of revisedClips)for(let f=0;f<=12;f++){
+  rig.apply({clip,time:durations[clip]*f/12});
+  model.updateMatrixWorld(true);
+  for(const palm of palms){
+   const positions=palm.geometry.getAttribute('position');
+   for(let i=0;i<positions.count;i+=Math.max(1,Math.floor(positions.count/16))){
+    const point=palm.localToWorld(new THREE.Vector3().fromBufferAttribute(positions,i));
+    const direction=new THREE.Vector3(point.x,0,point.z).normalize();
+    ray.set(point.clone().addScaledVector(direction,4),direction.negate());
+    const hit=ray.intersectObject(body,true)[0];
+    assert(!hit||hit.distance>=3.99,`${clip} frame ${f}: palm penetration ${4-hit.distance}`);
+   }
+  }
+ }
+});
 const report={environment:'Node + actual shipped GLB and Three.js geometry; not a GPU/browser test',tests,passed:tests.filter(t=>t.result==='PASS').length,failed:tests.filter(t=>t.result==='FAIL').length};fs.writeFileSync(new URL('./verification-animations3d.json',import.meta.url),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));process.exitCode=report.failed?1:0;
