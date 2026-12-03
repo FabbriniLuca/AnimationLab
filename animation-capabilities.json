@@ -1,4 +1,19 @@
 {
+  "loopClips": [
+    "idle",
+    "blink",
+    "listen",
+    "think",
+    "speak",
+    "puzzled",
+    "phone-answer",
+    "phone-type",
+    "type-chair",
+    "type-sofa",
+    "type-desk",
+    "curious",
+    "long-wait"
+  ],
   "modelVersion": "0.5.0",
   "supportedClips": [
     "idle",
@@ -29,7 +44,14 @@
     "phone-type",
     "type-chair",
     "type-sofa",
-    "type-desk"
+    "type-desk",
+    "curious",
+    "thumb",
+    "excited",
+    "error",
+    "recover",
+    "long-wait",
+    "appear"
   ],
   "durations": {
     "idle": 4,
@@ -60,17 +82,26 @@
     "phone-type": 4,
     "type-chair": 4,
     "type-sofa": 4.6,
-    "type-desk": 4
+    "type-desk": 4,
+    "curious": 2.6,
+    "thumb": 2,
+    "excited": 2.4,
+    "error": 2.5,
+    "recover": 2,
+    "long-wait": 5,
+    "appear": 1.5
   },
   "implementation": "procedural in animations3d.js; no embedded GLB animations",
   "propsSource": "props3d.js",
   "armStyle": {
     "id": "balanced-fixed-length",
-    "version": "2.1.0",
-    "source": "arms3d.js",
+    "version": "2.2.0",
     "upperLength": 0.49,
     "lowerLength": 0.49,
-    "maxReach": 0.94
+    "upperRadius": 0.15,
+    "lowerRadius": 0.145,
+    "maxReach": 0.94,
+    "source": "arms3d.js"
   },
   "props": [
     "smartphone",

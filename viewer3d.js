@@ -3,7 +3,7 @@ import {GLTFLoader} from './vendor/three-0.180.0/examples/jsm/loaders/GLTFLoader
 import {OrbitControls} from './vendor/three-0.180.0/examples/jsm/controls/OrbitControls.js';
 
 // Semantic animation adapter. It consumes no quantized 2D pose and creates no RAF/timer.
-import {supportsClip,supportedClips,createRig} from './animations3d.js?v=0.8.0';
+import {supportsClip,supportedClips,createRig} from './animations3d.js?v=0.8.1';
 
 const MODEL_URL=new URL('./models/ohana-neutral.glb?v=0.5.0.1',import.meta.url).href;
 const pool={asset:null,promise:null,refs:0,loads:0};
