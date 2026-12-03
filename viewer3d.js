@@ -3,7 +3,7 @@ import {GLTFLoader} from './vendor/three-0.180.0/examples/jsm/loaders/GLTFLoader
 import {OrbitControls} from './vendor/three-0.180.0/examples/jsm/controls/OrbitControls.js';
 
 // Semantic animation adapter. It consumes no quantized 2D pose and creates no RAF/timer.
-import {supportsClip,supportedClips,createRig} from './animations3d.js?v=0.8.1';
+import {supportsClip,supportedClips,createRig} from './animations3d.js?v=0.9.0';
 
 const MODEL_URL=new URL('./models/ohana-neutral.glb?v=0.5.0.1',import.meta.url).href;
 const pool={asset:null,promise:null,refs:0,loads:0};
@@ -50,7 +50,7 @@ class NeutralView{
    }).catch(error=>{if(this.dead)return;status(host,'Caricamento GLB non riuscito: '+error.message+'. Il 2D resta disponibile.',true);this.failed=true;if(this.hasRef){release();this.hasRef=false;}this.dirty=false;});
   }catch(error){status(host,'WebGL non disponibile: '+error.message+'. Scegli Visualizzazione 2D.',true);this.failed=true;this.disposeResources();}
  }
- apply(config,settings){this.motion={...(config.motion||{neutral:true}),parts:settings.parts};if(this.dead||!this.renderer||this.failed)return;const w=Math.max(1,Math.round(config.width||this.host.clientWidth)),h=Math.max(1,Math.round(config.height||this.host.clientHeight)),ratio=Math.min(window.devicePixelRatio||1,2),size=w+'x'+h+'@'+ratio;
+ apply(config,settings){this.motion={...(config.motion||{neutral:true}),parts:settings.parts,costume:settings.costume};if(this.dead||!this.renderer||this.failed)return;const w=Math.max(1,Math.round(config.width||this.host.clientWidth)),h=Math.max(1,Math.round(config.height||this.host.clientHeight)),ratio=Math.min(window.devicePixelRatio||1,2),size=w+'x'+h+'@'+ratio;
   if(this.lastSize!==size){this.lastSize=size;this.renderer.setPixelRatio(ratio);this.renderer.setSize(w,h,false);const aspect=w/h,half=2.4/Math.min(1,aspect);this.camera.left=-half*aspect;this.camera.right=half*aspect;this.camera.top=half;this.camera.bottom=-half;this.camera.updateProjectionMatrix();this.dirty=true;}
   const raw=JSON.stringify([settings,config.camera]);if(raw===this.lastSettings)return;this.lastSettings=raw;this.renderer.toneMappingExposure=settings.exposure;this.scene.background.set(settings.dark?0x251b2c:0xfff8e9);this.ambient.intensity=2.4*settings.light;this.key.intensity=3.2*settings.light;this.fill.intensity=1.6*settings.light;this.rim.intensity=1.9*settings.light;this.grid.visible=settings.grid;this.pivots.visible=settings.pivots;
   this.settingCamera=true;const cam=config.camera,sphere=new THREE.Spherical(8,Math.PI/2-cam.pitch,cam.yaw);this.camera.position.copy(new THREE.Vector3().setFromSpherical(sphere).add(this.controls.target));this.camera.zoom=cam.zoom;this.camera.updateProjectionMatrix();this.controls.update();this.settingCamera=false;

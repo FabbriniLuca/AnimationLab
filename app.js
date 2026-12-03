@@ -106,6 +106,8 @@
   $('qualityStrip').hidden=!saved.settings.qualityCompare;$('neutralInfo').textContent='NEUTRA · '+R.describe(saved.settings.characterA,saved.settings.resolutionA);$('currentInfo').textContent=saved.settings.characterA==='ohana'?'Griglia originale 128×112, centrata nel riquadro':'Base demo · griglia 64×64';
   const size=saved.settings.size,dpr=window.devicePixelRatio||1;$('pixelInfo').textContent=`Visualizzazione: ${size}×${size} px CSS per ogni vista · Canvas fisico: ${Math.round(size*dpr)}×${Math.round(size*dpr)} px · DPR ${dpr}. Riduzione senza interpolazione; nessun ingrandimento del disegno precedente.`;
  }
+ let costume3d='none';
+ $('costume3d').onchange=event=>{costume3d=event.target.value;render();};
  function render(){let opts=renderOptions(),p=poseFor(current,time,saved.settings.variantA),pb=poseFor(current,time,saved.settings.variantB),configs=[];
   if(transition){let t=ease(transition.elapsed/.14);p=blendPose(transition.from,p,t);pb=blendPose(transition.fromB,pb,t);if(t===1)transition=null;}lastPose=p;
   const showTools=tab==='model3d'||(tab==='studio'&&(saved.settings.rendererA==='3d'||(saved.settings.ab&&saved.settings.rendererB==='3d')));$('threeTools').hidden=!showTools;
@@ -125,7 +127,7 @@
   else if(tab==='scenes')R.draw($('sceneCanvas'),sceneRunning?poseFor(sceneClip,sceneLocal,'a',true):M.neutralPose(),{...renderOptions('A',144),grid:false,anchors:false});
   else if(tab==='model3d'){const host=$('threeHostN');configs.push({id:'N',host,width:host.clientWidth||480,height:host.clientHeight||480,camera:saved.view3d.cameras.N});}
   for(const id of ['A','B'])if(saved.settings['renderer'+id]==='3d')$('caption'+id).textContent=window.Ohana3D?.supportsClip(current.id)?'3D · '+current.name:'Modello 3D · posa neutra';
-  window.Ohana3D?.synchronize(configs,{...saved.view3d,dark:saved.settings.dark},onThreeCamera);
+  window.Ohana3D?.synchronize(configs,{...saved.view3d,costume:costume3d,dark:saved.settings.dark},onThreeCamera);
   if(showTools&&tab==='studio'&&$('cameraTarget').value==='N')$('cameraTarget').value=saved.settings.rendererA==='3d'?'A':'B';
   if(showTools){const target=$('cameraTarget').value||'N',preset=saved.view3d.cameras[target].preset;$('threeZoom').value=saved.view3d.cameras[target].zoom;document.querySelectorAll('[data-camera]').forEach(button=>{const active=button.dataset.camera===preset;button.classList.toggle('active',active);button.setAttribute('aria-pressed',active);});}
   $('scrub').value=String(clamp(time/current.duration,0,1)*1000);$('time').textContent=time.toFixed(1)+' s';$('stateStatus').textContent=`Stato: ${current.state} · clip: ${current.id}${playing?'':' · in pausa'}`;$('channelStatus').textContent=`volto: ${saved.settings.expression==='auto'?p.face:saved.settings.expression} / gesto: ${p.hand} / moto: ${current.motion}`;
