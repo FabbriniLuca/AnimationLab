@@ -61,15 +61,24 @@ export function createProps(model){
   for(const y of [-.25,-.30])rounded(.15,.026,.046,.006,scarfStripe,tail,[0,y,.003]);
  }
  const hat=attach('hat');
- const brim=mesh(new T.CylinderGeometry(1.05,1.08,.085,64),straw,hat,[0,3.866,0]);
+ // The head is a dome (top 3.82, about 3.69 at the crown's edge, 3.45 under
+ // the brim's edge): a flat, solid brim could only float or cut into it.
+ // The brim is a sloping ring and the crown is open below, so the hat rests
+ // on the head without any point inside the shell.
+ const brimProfile=[[.64,.02],[1.08,-.215],[1.08,-.26],[.64,-.025],[.64,.02]].map(([r,y])=>new T.Vector2(r,y));
+ const brim=mesh(new T.LatheGeometry(brimProfile,64),straw,hat,[0,3.75,0]);
  brim.scale.z=.75;
- const crown=mesh(new T.CylinderGeometry(.56,.68,.44,48),straw,hat,[0,4.12,0]);
+ const crown=mesh(new T.CylinderGeometry(.56,.68,.44,48,1,true),straw,hat,[0,3.94,0]);
  crown.scale.z=.80;
- const trim=mesh(new T.CylinderGeometry(.666,.686,.108,48),ribbon,hat,[0,3.975,0]);
+ const crownTop=mesh(new T.CircleGeometry(.56,48),straw,hat,[0,4.16,0]);
+ crownTop.rotation.x=-Math.PI/2;crownTop.scale.y=.80;
+ const trim=mesh(new T.CylinderGeometry(.686,.69,.108,48,1,true),ribbon,hat,[0,3.78,0]);
  trim.scale.z=.80;
  const santa=attach('santa');
- const fur=mesh(new T.SphereGeometry(1,36,16),white,santa,[0,3.95,0]);
- fur.scale.set(.81,.125,.56);
+ // Fur band as a ring around the dome, so it hugs the head instead of
+ // resting on its top point.
+ const fur=mesh(new T.TorusGeometry(.74,.11,16,64),white,santa,[0,3.82,0]);
+ fur.rotation.x=Math.PI/2;fur.scale.y=.70;
  const capShape=new T.Shape();
  capShape.moveTo(-.72,0);capShape.bezierCurveTo(-.46,.60,-.16,.83,.57,.65);
  capShape.bezierCurveTo(.59,.62,.48,.56,.45,.52);
