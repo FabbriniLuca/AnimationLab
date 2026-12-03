@@ -141,4 +141,39 @@ test('Costumes clear both hands, articulated arms and the face in sampled approv
   }
  }
 });
+test('Hat brims stay within 0.12 of the head during idle, nod and phone-answer',()=>{
+ const body=get('CTRL_Body'),shell=[],ray=new THREE.Raycaster();
+ body.traverse(node=>{
+  if(node.isMesh&&node.name.startsWith('GEO_Shell_Continuous_Geometry'))shell.push(node);
+ });
+ const up=new THREE.Vector3(0,1,0);
+ const maxGap=.12;
+ for(const [id,geometry] of [['hat','LatheGeometry'],['santa','TorusGeometry']]){
+  const brim=rig.props.costumes[id].children.find(mesh=>mesh.geometry?.type===geometry);
+  assert(brim,`Missing ${id} brim mesh (${geometry})`);
+  const positions=brim.geometry.getAttribute('position');
+  // Lowest ring of the lathe is its outer edge. On the horizontal torus
+  // the mesh's positive Z axis becomes the downward direction.
+  const height=id==='hat' ? i=>positions.getY(i) : i=>-positions.getZ(i);
+  const bottom=Math.min(...Array.from({length:positions.count},(_,i)=>height(i)));
+  for(const clip of ['idle','nod','phone-answer'])for(let frame=0;frame<=8;frame++){
+   rig.apply({clip,time:durations[clip]*frame/8,costume:id});
+   model.updateMatrixWorld(true);
+   const direction=up.clone().transformDirection(body.matrixWorld);
+   let nearest=null;
+   for(let i=0;i<positions.count;i++){
+    if(height(i)>bottom+1e-5)continue;
+    const point=brim.localToWorld(new THREE.Vector3().fromBufferAttribute(positions,i));
+    const offset=2;
+    ray.set(point.clone().addScaledVector(direction,offset),direction.clone().negate());
+    const contact=ray.intersectObjects(shell,false)[0];
+    if(!contact)continue;
+    const gap=contact.distance-offset;
+    if(!nearest||Math.abs(gap)<Math.abs(nearest.gap))nearest={gap,point};
+   }
+   assert(nearest&&Math.abs(nearest.gap)<maxGap,
+    `${id} / ${clip} frame ${frame}: closest vertical gap ${nearest?.gap} at ${nearest?.point.toArray()}`);
+  }
+ }
+});
 const report={environment:'Node + actual shipped GLB and Three.js geometry; not a GPU/browser test',tests,passed:tests.filter(t=>t.result==='PASS').length,failed:tests.filter(t=>t.result==='FAIL').length};fs.writeFileSync(new URL('./verification-animations3d.json',import.meta.url),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));process.exitCode=report.failed?1:0;
