@@ -70,8 +70,8 @@ export function sampleMotion({clip='idle',time=0,intensity=1,variant='a',reduced
  if(clip==='bow')p.bodyPitch=.16*Math.sin(Math.PI*u)*strength;
  if(clip==='clap'){
   const together=hold(u,0,.25,.74,1),beat=x=>reduced?.5:.5-.5*cycle(x,4);
-  gesture(0,[-.29-.14*beat(u-.015),1.53,1.53],together*clamp(strength),{roll:-.16,yaw:.08,arc:.60});
-  gesture(1,[.29+.12*beat(u),1.58,1.53],together*clamp(strength),{roll:.12,yaw:-.08,arc:.60});
+  gesture(0,[-.29-.14*beat(u-.015),1.43,1.53],together*clamp(strength),{roll:-.16,yaw:.08,arc:.60});
+  gesture(1,[.29+.12*beat(u),1.48,1.53],together*clamp(strength),{roll:.12,yaw:-.08,arc:.60});
  }
  if(clip.startsWith('phone-')){
   if(clip==='phone-type'){
