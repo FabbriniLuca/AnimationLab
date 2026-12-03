@@ -92,4 +92,53 @@ test('Sampled palm vertices clear the shipped body and face during the revised c
   }
  }
 });
+test('One costume follows the body and can be removed in the same frame',()=>{
+ const body=get('CTRL_Body');
+ for(const id of ['scarf','hat','santa']){
+  rig.apply({clip:'greet',time:1,costume:id});
+  assert.equal(rig.props.costumes[id].parent,body);
+  assert.deepEqual(Object.entries(rig.props.costumes).filter(([,object])=>object.visible).map(([name])=>name),[id]);
+ }
+ rig.apply({clip:'greet',time:1});
+ assert(Object.values(rig.props.costumes).every(object=>!object.visible));
+});
+test('Costumes clear both hands, articulated arms and the face in sampled approved clips',()=>{
+ const approved=['idle','blink','look-left','look-right','greet','listen','nod','think','speak','interrupt',
+  'point-down','present','jump','clap','satisfied','puzzled','phone-pick','phone-answer','phone-away',
+  'type-desk','curious','thumb','excited','error','recover','long-wait','appear'];
+ const face=get('GEO_Screen_Bezel');
+ const palms=['L','R'].map(side=>get('GEO_Hand_'+side));
+ const shell=[];
+ get('CTRL_Body').traverse(node=>{if(node.isMesh&&node.name.startsWith('GEO_Shell_Continuous_Geometry'))shell.push(node);});
+ const meshes=object=>{const result=[];object.traverseVisible(node=>{if(node.isMesh)result.push(node);});return result;};
+ const ray=new THREE.Raycaster(),direction=new THREE.Vector3(.17,.18,1).normalize();
+ function clear(source,target,label){
+  const bounds=new THREE.Box3().setFromObject(target);
+  if(!bounds.intersectsBox(new THREE.Box3().setFromObject(source)))return;
+  const vertices=source.geometry.getAttribute('position');
+  for(let i=0;i<vertices.count;i+=Math.max(1,Math.floor(vertices.count/36))){
+   const point=source.localToWorld(new THREE.Vector3().fromBufferAttribute(vertices,i));
+   if(!bounds.containsPoint(point))continue;
+   ray.set(point.clone().addScaledVector(direction,-5),direction);
+   const contacts=ray.intersectObject(target,false);
+   ray.set(point.clone().addScaledVector(direction,5),direction.clone().negate());
+   const back=ray.intersectObject(target,false);
+   assert(!(contacts[0]?.distance<4.96&&back[0]?.distance<4.96),`${label} ${source.geometry.type} ${point.toArray()} ${contacts[0]?.distance} ${back[0]?.distance}`);
+  }
+ }
+ for(const [id,costume]of Object.entries(rig.props.costumes)){
+  for(const clip of approved)for(let f=0;f<=12;f++){
+   rig.apply({clip,time:durations[clip]*f/12,costume:id,intensity:1.5,variant:'b'});
+   model.updateMatrixWorld(true);
+   // The collar and hats are rigid relative to their shell parent.
+   const obstacles=[face,...palms,...meshes(rig.props.arms)];
+   if(clip==='idle'&&f===0)obstacles.push(...shell);
+   for(const clothing of meshes(costume)){
+    for(const obstacle of obstacles){
+     clear(clothing,obstacle,`${id} / ${clip} /${f} / ${obstacle.name}`);
+    }
+   }
+  }
+ }
+});
 const report={environment:'Node + actual shipped GLB and Three.js geometry; not a GPU/browser test',tests,passed:tests.filter(t=>t.result==='PASS').length,failed:tests.filter(t=>t.result==='FAIL').length};fs.writeFileSync(new URL('./verification-animations3d.json',import.meta.url),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));process.exitCode=report.failed?1:0;

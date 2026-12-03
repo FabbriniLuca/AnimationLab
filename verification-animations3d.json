@@ -92,8 +92,16 @@
     {
       "name": "Sampled palm vertices clear the shipped body and face during the revised clips",
       "result": "PASS"
+    },
+    {
+      "name": "One costume follows the body and can be removed in the same frame",
+      "result": "PASS"
+    },
+    {
+      "name": "Costumes clear both hands, articulated arms and the face in sampled approved clips",
+      "result": "PASS"
     }
   ],
-  "passed": 23,
+  "passed": 25,
   "failed": 0
 }

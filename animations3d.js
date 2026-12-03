@@ -1,5 +1,5 @@
 import * as T from './vendor/three-0.180.0/build/three.module.js';
-import {createProps} from './props3d.js?v=0.8.0';
+import {createProps} from './props3d.js?v=0.9.0';
 import {solveArm} from './arms3d.js?v=2.2.0';
 // All times belong to the existing shared lab timeline. No RAF or timer here.
 export const durations=Object.freeze({idle:4,blink:2.4,greet:2.4,'look-left':2,'look-right':2,listen:4,nod:1.3,think:3,speak:4,interrupt:1.2,'point-left':2,'point-right':2,'point-up':2,'point-down':2,present:2.5,walk:3,run:2.8,jump:2.4,bow:2,clap:2.2,satisfied:3,puzzled:3,'phone-pick':3.2,'phone-answer':4,'phone-away':2.6,'phone-type':4,'type-chair':4,'type-sofa':4.6,'type-desk':4,curious:2.6,thumb:2,excited:2.4,error:2.5,recover:2,'long-wait':5,appear:1.5});
@@ -161,8 +161,8 @@ export function createRig(model){
  const eyes=['GEO_Eye_L','GEO_Eye_R'].map(node).filter(o=>o?.geometry).map(o=>{o.geometry.computeBoundingBox();return {o,center:o.geometry.boundingBox.getCenter(new T.Vector3())};});
  const controlled=[model,body,right,left,...feet,...eyes.map(x=>x.o)].filter(Boolean),rest=new Map(controlled.map(o=>[o,{position:o.position.clone(),quaternion:o.quaternion.clone(),scale:o.scale.clone()}]));let previous='';
  function placeHand(i,target){const hand=handNodes[i],palm=palms[i];if(!hand||!palm||!target)return;model.updateMatrixWorld(true);palm.geometry.computeBoundingBox();const actual=palm.localToWorld(palm.geometry.boundingBox.getCenter(new T.Vector3())),desired=model.localToWorld(new T.Vector3(...target));hand.parent.worldToLocal(actual);hand.parent.worldToLocal(desired);hand.position.add(desired.sub(actual));}
- return {props,apply(options={}){const pose=sampleMotion(options),key=JSON.stringify([pose,options.parts,options.layers,options.limbs]);if(key===previous)return false;previous=key;
-  for(const [o,r]of rest){o.position.copy(r.position);o.quaternion.copy(r.quaternion);o.scale.copy(r.scale);}props.reset();for(const wrist of wrists)if(wrist)wrist.visible=options.parts?.connections!==false;
+ return {props,apply(options={}){const pose=sampleMotion(options),key=JSON.stringify([pose,options.parts,options.layers,options.limbs,options.costume]);if(key===previous)return false;previous=key;
+  for(const [o,r]of rest){o.position.copy(r.position);o.quaternion.copy(r.quaternion);o.scale.copy(r.scale);}props.reset();props.setCostume(options.costume,pose);for(const wrist of wrists)if(wrist)wrist.visible=options.parts?.connections!==false;
   model.position.x+=pose.rootX;model.position.y+=pose.rootY+footLevel*originalScaleY*(1-pose.entryScale);
   model.scale.multiplyScalar(pose.entryScale);
   if(body){body.position.y+=pose.bodyY;body.rotateZ(pose.bodyRoll);body.rotateX(pose.bodyPitch);body.rotateY(pose.bodyYaw);}
