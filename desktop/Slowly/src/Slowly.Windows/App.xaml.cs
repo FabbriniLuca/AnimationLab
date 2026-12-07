@@ -14,6 +14,8 @@ public partial class App : System.Windows.Application
 {
     private readonly BreakEngine engine = new();
     private readonly PomodoroEngine pomodoro = new();
+    private readonly BreakCheckInScheduler breakCheckIns = new();
+    private MotivationWindow? motivationWindow;
     private static string SettingsPath()
     {
         var args = Environment.GetCommandLineArgs(); var i = Array.IndexOf(args, "--data-dir");
@@ -31,7 +33,7 @@ public partial class App : System.Windows.Application
     private TimeSpan previous;
     private bool locked, disconnected, suspended, reminderWasVisible, quitting, idleNow;
     private PomodoroPhase lastStudyPhase;
-    private bool lastStudyPaused;
+    private bool lastStudyPaused, hadActiveWorkBreak;
     private TimeSpan shownAt;
     private TimeSpan pauseUntil;
     private Mutex? instance;
@@ -59,9 +61,9 @@ public partial class App : System.Windows.Application
         try { images = new PngSequenceMascotSource(Path.Combine(AppContext.BaseDirectory, "Assets", "Companion")); }
         catch (Exception ex) when (ex is IOException or System.Text.Json.JsonException) { images = new StaticMascotSource(Path.Combine(AppContext.BaseDirectory, "Assets")); }
         overlay = new(images);
-        overlay.StartRequested += () => { if (settings.Mode == ActivityMode.Study) { StartStudy(); return; } Tick(); if (engine.StartBreak()) PlayActive(); Refresh(); };
+        overlay.StartRequested += () => { if (settings.Mode == ActivityMode.Study) { StartStudy(); return; } Tick(); if (engine.StartBreak()) { breakCheckIns.Reset(); PlayActive(); } Refresh(); };
         overlay.SnoozeRequested += () => { Tick(); engine.Snooze(TimeSpan.FromMinutes(settings.SnoozeMinutes)); overlay.Play(MascotPose.Impatient); Refresh(); };
-        overlay.CancelRequested += () => { if (settings.Mode == ActivityMode.Study) { PauseStudy(); return; } Tick(); engine.CancelBreak(); engine.Snooze(TimeSpan.FromMinutes(settings.SnoozeMinutes)); overlay.Play(MascotPose.Impatient); Refresh(); };
+        overlay.CancelRequested += () => { if (settings.Mode == ActivityMode.Study) PauseStudy(); else CancelWorkBreak(); };
         overlay.SettingsRequested += OpenSettings;
         overlay.PositionChanged += SavePosition;
         tray = new Forms.NotifyIcon { Icon = System.Drawing.SystemIcons.Information, Text = "Slowly", Visible = true };
@@ -133,6 +135,13 @@ public partial class App : System.Windows.Application
     }
     private void Refresh()
     {
+        TimeSpan? remaining = settings.Mode == ActivityMode.Study
+            ? (pomodoro.IsBreak && !pomodoro.IsPaused ? pomodoro.Remaining : null)
+            : (engine.Active is { } currentBreak ? currentBreak.Required - currentBreak.Elapsed : null);
+        var context = settings.Mode == ActivityMode.Study ? "study:" + pomodoro.Phase : "work:" + engine.Active?.Kind;
+        var checkIn = breakCheckIns.Update(elapsed.Elapsed, remaining, context, State == SessionState.Available && settings.OccasionalBreakUpdates);
+        var showBreakCountdown = !settings.OccasionalBreakUpdates || checkIn.Visible;
+        if(checkIn.Started) overlay.Remind();
         if (settings.Mode == ActivityMode.Study)
         {
             if (pomodoro.Phase != lastStudyPhase)
@@ -143,11 +152,12 @@ public partial class App : System.Windows.Application
                 UpdateTray();
             }
             if(lastStudyPaused != pomodoro.IsPaused) { lastStudyPaused = pomodoro.IsPaused; UpdateTray(); }
-            overlay.RenderStudy(pomodoro, settings, text, idleNow, State is SessionState.Locked or SessionState.Suspended);
+            overlay.RenderStudy(pomodoro, settings, text, idleNow, State is SessionState.Locked or SessionState.Suspended, showBreakCountdown);
             tray.Text = ("Slowly · " + text.PomodoroTitle(pomodoro) + " · " + Localization.Countdown(pomodoro.Remaining))[..Math.Min(63, ("Slowly · " + text.PomodoroTitle(pomodoro) + " · " + Localization.Countdown(pomodoro.Remaining)).Length)];
         }
         else
         {
+            if(hadActiveWorkBreak != (engine.Active is not null)) { hadActiveWorkBreak = engine.Active is not null; UpdateTray(); }
             var visible = State is SessionState.Available or SessionState.Paused && (engine.Active is not null || engine.Visible is not null || settings.Presence == PresenceMode.Always);
             var reminderVisible = visible && engine.Visible is not null;
             if (reminderVisible && !reminderWasVisible)
@@ -156,7 +166,7 @@ public partial class App : System.Windows.Application
                 if (settings.Audio) System.Media.SystemSounds.Asterisk.Play();
             }
             reminderWasVisible = reminderVisible;
-            overlay.Render(engine, settings, text, State == SessionState.Paused, State is SessionState.Locked or SessionState.Suspended);
+            overlay.Render(engine, settings, text, State == SessionState.Paused, State is SessionState.Locked or SessionState.Suspended, showBreakCountdown);
             tray.Text = text.Pick("Slowly · Lavoro", "Slowly · Work");
         }
         preferences?.UpdateStatus(StatusText());
@@ -173,7 +183,9 @@ public partial class App : System.Windows.Application
         {
             disconnected = false; locked = NativeDesktop.InputDesktopUnavailable();
         }
-        engine.Advance(TimeSpan.Zero, State); pomodoro.Advance(TimeSpan.Zero, State); Refresh();
+        engine.Advance(TimeSpan.Zero, State); pomodoro.Advance(TimeSpan.Zero, State);
+        if(State is SessionState.Locked or SessionState.Suspended) motivationWindow?.PauseForSession();
+        Refresh();
     });
     private void OnPowerChanged(object sender, PowerModeChangedEventArgs e) => Dispatcher.Invoke(() =>
     {
@@ -181,7 +193,9 @@ public partial class App : System.Windows.Application
         Tick();
         if (e.Mode == PowerModes.Suspend) suspended = true;
         if (e.Mode == PowerModes.Resume) suspended = false;
-        engine.Advance(TimeSpan.Zero, State); pomodoro.Advance(TimeSpan.Zero, State); Refresh();
+        engine.Advance(TimeSpan.Zero, State); pomodoro.Advance(TimeSpan.Zero, State);
+        if(State is SessionState.Locked or SessionState.Suspended) motivationWindow?.PauseForSession();
+        Refresh();
     });
     private void OnDisplayChanged(object? sender, EventArgs e) => Dispatcher.BeginInvoke(() => NativeDesktop.Clamp(overlay));
     private void UpdateTray()
@@ -205,6 +219,7 @@ public partial class App : System.Windows.Application
         }
         else
         {
+            if(engine.Active is not null) menu.Items.Add(text.Pick("Interrompi pausa", "Cancel break"), null, (_,_) => Dispatcher.Invoke(CancelWorkBreak));
             menu.Items.Add(text.Pick("Rimanda promemoria", "Snooze reminders"), null, (_, _) => Dispatcher.Invoke(() => { Tick(); engine.Snooze(TimeSpan.FromMinutes(settings.SnoozeMinutes)); Refresh(); }));
             menu.Items.Add(text.Pick("Pausa occhi adesso", "Take an eye break now"), null, (_, _) => Dispatcher.Invoke(() => StartManual(BreakKind.Eyes)));
             menu.Items.Add(text.Pick("Sospendi / riprendi promemoria", "Pause / resume reminders"), null, (_, _) => Dispatcher.Invoke(TogglePause));
@@ -216,7 +231,7 @@ public partial class App : System.Windows.Application
     private void OpenSettings()
     {
         if (preferences is not null) { preferences.BringToFront(); return; }
-        preferences = new(settings, text, ApplySettings, StartManual, TogglePause, Quit, StartStudy, PauseStudy, ResetStudy);
+        preferences = new(settings, text, ApplySettings, StartManual, TogglePause, Quit, StartStudy, PauseStudy, ResetStudy, ShowMotivation);
         preferences.Closed += (_, _) => preferences = null;
         preferences.Show();
         preferences.UpdateStatus(StatusText());
@@ -237,13 +252,35 @@ public partial class App : System.Windows.Application
         if(settings.Mode == ActivityMode.Work) engine.Advance(TimeSpan.Zero, State, idleNow);
         UpdateTray(); Refresh(); return true;
     }
+    private void ShowMotivation()
+    {
+        try
+        {
+            if(!File.Exists(settings.MotivationVideoPath))
+            {
+                System.Windows.MessageBox.Show(text.Pick("Non trovo il video. Puoi scegliere il file in Generale → Preferenze avanzate.\n", "Video not found. Choose the file in General → Advanced preferences.\n") + settings.MotivationVideoPath, "Slowly"); return;
+            }
+            if(motivationWindow is not null)
+            {
+                if(string.Equals(motivationWindow.VideoPath, Path.GetFullPath(settings.MotivationVideoPath), StringComparison.OrdinalIgnoreCase)) { motivationWindow.BringToFront(); return; }
+                motivationWindow.Close();
+            }
+            var player = new MotivationWindow(settings.MotivationVideoPath, text);
+            motivationWindow = player; player.Closed += (_,_) => { if(ReferenceEquals(motivationWindow, player)) motivationWindow = null; };
+            player.Show();
+        }
+        catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
+        {
+            System.Windows.MessageBox.Show(text.Pick("Non riesco ad aprire il video.\n", "Could not open the video.\n") + ex.Message, "Slowly");
+        }
+    }
     private void StartStudy()
     {
         if(settings.Mode != ActivityMode.Study) return;
         Tick(); if(State != SessionState.Available) return;
         var wasBreak = pomodoro.IsBreak;
         pomodoro.StartOrResume();
-        if(pomodoro.IsBreak && !wasBreak) overlay.Play(MascotPose.Drink);
+        if(pomodoro.IsBreak && !wasBreak) { breakCheckIns.Reset(); overlay.Play(MascotPose.Drink); }
         UpdateTray(); Refresh();
     }
     private void PauseStudy() { if(settings.Mode != ActivityMode.Study) return; Tick(); pomodoro.Pause(); UpdateTray(); Refresh(); }
@@ -252,11 +289,17 @@ public partial class App : System.Windows.Application
     {
         if (engine.Active is { } a) overlay.Play(a.Kind switch { BreakKind.Eyes => MascotPose.EyeRest, BreakKind.Long => MascotPose.Drink, _ => MascotPose.Stretch });
     }
+    private void CancelWorkBreak()
+    {
+        if(settings.Mode != ActivityMode.Work) return;
+        Tick(); if(engine.Active is null) return;
+        engine.CancelBreak(); engine.Snooze(TimeSpan.FromMinutes(settings.SnoozeMinutes)); overlay.Play(MascotPose.Impatient); Refresh();
+    }
     private void StartManual(BreakKind kind)
     {
         if(settings.Mode != ActivityMode.Work) return;
         Tick(); pauseUntil = TimeSpan.Zero; engine.Advance(TimeSpan.Zero, State);
-        if (engine.StartBreak(kind)) PlayActive(); Refresh();
+        if (engine.StartBreak(kind)) { breakCheckIns.Reset(); PlayActive(); } Refresh();
     }
     private void TogglePause()
     {
@@ -305,7 +348,7 @@ public partial class App : System.Windows.Application
     {
         if (quitting) return;
         quitting = true; timer.Stop();
-        preferences?.Close(); overlay.Close(); Shutdown(exitCode);
+        motivationWindow?.Close(); preferences?.Close(); overlay.Close(); Shutdown(exitCode);
     }
     protected override void OnExit(ExitEventArgs e)
     {

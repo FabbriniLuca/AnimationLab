@@ -9,6 +9,8 @@ public sealed record AppSettings
     public ActivityMode Mode { get; init; } = ActivityMode.Work;
     public PomodoroSettings Pomodoro { get; init; } = new();
     public bool Audio { get; init; }
+    public bool OccasionalBreakUpdates { get; init; } = true;
+    public string MotivationVideoPath { get; init; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Videos", "Motivation", "can you take one more step@davidgoggins.mp4");
     public bool Animations { get; init; } = true;
     public bool CompanionEnabled { get; init; } = true;
     public CompanionStyle CompanionStyle { get; init; } = CompanionStyle.Balanced;
@@ -26,6 +28,7 @@ public sealed record AppSettings
     public int? PixelY { get; init; }
     public bool IsValid() => Version == 1 && Language is "it" or "en" && Enum.IsDefined(Presence) && Enum.IsDefined(CompanionStyle)
         && Enum.IsDefined(Mode) && Pomodoro is not null && Pomodoro.IsValid()
+        && MotivationVideoPath is { Length: > 0 and <= 32767 } && Path.IsPathFullyQualified(MotivationVideoPath)
         && SnoozeMinutes is >= 1 and <= 60 && IdleSeconds is >= 30 and <= 3600
         && MascotSize is >= 120 and <= 320 && double.IsFinite(AnimationSpeed) && AnimationSpeed is >= .5 and <= 1.5
         && Schedule is not null && Schedule.IsValid()

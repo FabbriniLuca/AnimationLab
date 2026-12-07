@@ -1,0 +1,2 @@
+PASS opened local video; duration=32,00s; size=960x720; muted=True
+PASS native playback reached MediaEnded; resources closed

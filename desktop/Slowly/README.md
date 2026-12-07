@@ -1,6 +1,6 @@
 > Checkout GitHub: le sequenze condivise sono in `slowly/animated-v3/` e `slowly/animated-v2/`. La cartella del programma portatile si crea con il comando publish indicato sotto; il pacchetto Windows compilato è consegnato nella chat.
 
-# Slowly 0.4 — app Windows animata
+# Slowly 0.5 — app Windows animata
 
 Bradipo sul desktop, promemoria soft e pause configurabili. Completamente offline, senza account. Il programma Windows non richiede browser, Unreal o Blender aperti.
 
@@ -8,7 +8,7 @@ Bradipo sul desktop, promemoria soft e pause configurabili. Completamente offlin
 
 Nel pacchetto **Slowly-Windows-x64.zip**, scegliere Estrai tutto e aprire **Slowly.exe** nella cartella estratta. Conservare tutti gli altri file, compresa la cartella Assets. Il runtime è incluso: non occorre installare .NET. Se una versione di prova è già in esecuzione, uscire prima dal suo menu vicino all’orologio scegliendo Esci.
 
-Nella cartella di sviluppo la versione pubblicata si trova in `portable-0.4/Slowly.exe`; nell’archivio dei soli sorgenti si crea con il comando publish indicato sotto.
+Nella cartella di sviluppo la versione pubblicata si trova in `portable-0.5/Slowly.exe`; nell’archivio dei soli sorgenti si crea con il comando publish indicato sotto.
 
 Alla prima apertura compare la finestra delle impostazioni. Il bradipo resta sul desktop; trascinarlo per spostarlo. Fare doppio clic sul bradipo, cliccare l’ingranaggio o fare doppio clic sull’icona vicino all’orologio per tornare alle impostazioni. Avviare di nuovo l’eseguibile richiama la finestra dell’istanza già aperta.
 
@@ -27,7 +27,7 @@ Alla prima apertura compare la finestra delle impostazioni. Il bradipo resta sul
 
 **Studio** usa il metodo Pomodoro: inizialmente **25 minuti di concentrazione**, **5 di pausa breve**, **15 di pausa lunga ogni quattro sessioni completate**. Premi Inizia concentrazione. Alla fine il bradipo propone la pausa: premi Inizia pausa quando sei pronto. Dopo la pausa avvii la concentrazione successiva. Nessuna fase successiva parte o viene accreditata durante l’attesa.
 
-Metti in pausa ferma il tempo; Riprendi continua da dove eri rimasto; Azzera il ciclo cancella sessioni completate e timer, riportandoti pronto a iniziare. Il tempo rimanente e le sessioni completate compaiono nella schermata principale; il conto alla rovescia è anche nel suggerimento dell’icona vicino all’orologio. L’overlay mostra gli inviti e le pause, senza un fumetto fisso durante la concentrazione. In Solo ai promemoria il bradipo ricompare ai cambi di fase.
+Metti in pausa ferma il tempo; Riprendi continua da dove eri rimasto; Azzera il ciclo cancella sessioni completate e timer, riportandoti pronto a iniziare. Il tempo rimanente e le sessioni completate compaiono nella schermata principale; il conto alla rovescia è anche nel suggerimento dell’icona vicino all’orologio. L’overlay mostra gli inviti e aggiornamenti occasionali durante le pause, senza un fumetto fisso durante la concentrazione. In Solo ai promemoria il bradipo ricompare ai cambi di fase.
 
 Leggere senza usare mouse/tastiera conta come concentrazione: l’inattività non ferma il Pomodoro. Blocco, sospensione, disconnessione e ritardi inattesi del programma oltre cinque secondi lo mettono invece in pausa; serve Riprendi al ritorno. Passare a Lavoro mette in pausa lo Studio; tornando a Studio ritrovi il timer fermo. I due metodi non mostrano promemoria contemporaneamente.
 
@@ -38,6 +38,24 @@ Leggere senza usare mouse/tastiera conta come concentrazione: l’inattività no
 I menu mostrano solo comandi quotidiani, adatti alla modalità attiva. Non c’è più la scheda delle anteprime né il saluto di prova nel menu della mascotte. Le animazioni restano consultabili nel laboratorio AnimationLab, separato dall’app.
 
 Le preferenze sono persistenti; timer, sessioni completate e credito di lavoro rimangono in memoria. Chiudere il programma o riavviare Windows riparte con timer pronti e contatori a zero, mantenendo modalità e tempi scelti. L’avvio automatico non avvia una sessione di concentrazione.
+
+## Comparse durante le pause
+
+Durante una pausa avviata, sia in Lavoro sia in Studio, Slowly mostra ogni tanto il tempo rimasto alla fine della pausa. Il primo aggiornamento arriva dopo circa 5–18 secondi (entro 6 secondi per la pausa occhi iniziale); il messaggio resta circa 7 secondi, poi lascia un intervallo casuale di 20–45 secondi prima del successivo. Il ritardo è calcolato sul tempo reale e non sulla velocità delle animazioni. I ritardi del processo non producono raffiche di messaggi arretrati.
+
+In Solo ai promemoria il bradipo compare per l’aggiornamento e poi si nasconde; in Sempre visibile resta la mascotte e compare il fumetto. Blocco, sospensione e fine/interruzione della pausa annullano gli aggiornamenti. Gli inviti a iniziare la pausa e i comandi Riprendi del Pomodoro fermo restano disponibili come prima. Il conto alla rovescia è comunque leggibile nella finestra principale.
+
+Generale contiene **Mostra il tempo della pausa con comparse occasionali**. Se lo disattivi, il conto alla rovescia resta visibile durante la pausa come nelle versioni precedenti.
+
+## Vai con la motivazione
+
+Nella scheda **Sessione**, il pulsante **Vai con la motivazione** apre il video locale in un lettore interno di Slowly, sia in Lavoro sia in Studio. Il file iniziale è `Videos/Motivation/can you take one more step@davidgoggins.mp4` nella cartella dell’utente Windows (sul PC configurato: `C:/Users/ardui/Videos/Motivation/`).
+
+Il video parte solo quando premi il pulsante. Al termine si chiude la finestra e vengono rilasciate le risorse del lettore. Puoi regolare il volume, mettere in pausa/riprendere, chiudere con il pulsante o premere Esc. Premere di nuovo il pulsante mentre lo stesso video è aperto riporta avanti il lettore già esistente. Blocco/sospensione del PC mettono in pausa anche il video; chiudere Slowly chiude il proprio lettore. Nessun altro programma video viene aperto o terminato.
+
+Per cambiare file: **Generale → Preferenze avanzate → Video per la motivazione → Scegli video…**, poi Applica. Se il file manca o il formato non è leggibile compare un messaggio, senza terminare Slowly. La riproduzione non avvia né azzera Pomodoro e pause.
+
+Il file video rimane nella sua cartella: non viene copiato nello ZIP o caricato su GitHub. Non viene scaricato alcun contenuto. Il segnale audio dei promemoria e il volume del video sono indipendenti.
 
 ## Animazioni effettive
 

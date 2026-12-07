@@ -1,31 +1,31 @@
-# Slowly 0.4 — verifiche e distribuzione
+# Slowly 0.5 — verifiche del 7 dicembre 2026
 
-## Versione inclusa
+## Novità incluse
 
-Windows x64, .NET 10 self-contained. L’eseguibile portatile riporta **0.4.0**. Il pacchetto contiene modalità Lavoro/Studio, Pomodoro configurabile e le schermate Sessione, Generale e Ritmo, senza prove delle animazioni nei menu quotidiani. Gli asset v2/v3 restano invariati.
+Aggiornamenti occasionali sul tempo restante durante le pause Lavoro e Studio, lettore del video motivazionale locale e pulsante nella scheda Sessione. Versione Windows x64 0.5.0 self-contained. Modelli e animazioni esistenti invariati.
 
-## Verifiche già eseguite durante lo sviluppo
+## Verifiche eseguite per questa versione
 
-**74/74 test passati**, `test-results.txt`. Comprendono i 59 controlli precedenti e 15 controlli Pomodoro: valori iniziali 25/5/15 e quattro sessioni, avvio esplicito, scadenze esatte, nessun avanzamento durante l’attesa, pausa lunga ogni quattro sessioni, pausa/ripresa, lock/suspend senza riavvio automatico, modifica dei tempi futuri, azzeramento, validazione, clock negativo, equivalenza dei tick e migrazione/persistenza JSON. Le scadenze complete sono verificate con tempo virtuale.
+- Build Release senza avvisi o errori: `build-results.txt`. Pubblicazione x64: `publish-results.txt`.
+- **83/83 test passati**, `test-results.txt`: tutti i 74 precedenti più nove controlli sui tempi casuali delle comparse, durata e intervalli, pause brevi, disattivazione e blocco, riavvio/cambio modalità, ritardi del processo senza raffiche, percorso video con spazi e @, migrazione e persistenza delle nuove preferenze.
+- Il file richiesto è presente. Verifica nativa Windows/WPF **senza finestre e completamente muta**: apertura del video locale, durata **32 secondi**, video **960×720**, riproduzione degli ultimi 0,5 secondi, ricezione dell’evento `MediaEnded` e rilascio del lettore. Risultato: `media-probe-results.txt`. Il resto del video non è stato riprodotto nella prova.
+- Il controllo riproducibile è incluso nei sorgenti in `tools/MediaProbe`: compilare su Windows con .NET 10 ed eseguire passando il percorso assoluto del file come unico argomento. Non apre finestre e imposta sia IsMuted sia Volume=0.
+- Confezionamento: corrispondenza degli hash fra eseguibile/librerie e pubblicazione, integrità degli ZIP, versione 0.5.0, presenza dei nuovi sorgenti e delle guide, 829 PNG v3 e 464 PNG v2 conservati. Il video personale non è incluso negli archivi o nel repository.
 
-Build Release senza avvisi o errori (`build-results.txt`) e pubblicazione self-contained (`publish-results.txt`), su Windows x64 con SDK .NET 10.0.404.
+## Comportamento del lettore implementato
 
-**27/27 controlli WPF passati**, `windows-smoke-results.txt`. Finestra nativa e stili senza focus, DPI disponibile, recupero da coordinate fuori schermo, viste IT/EN, decodifica degli 829 PNG e trasparenza. Anche: ripristino della finestra ridotta a icona, configurazione della compagnia e delle pause, assenza dei controlli di anteprima, scelta/salvataggio Studio, modifica e validazione dei tempi Pomodoro, avvio/pausa/azzeramento dai controlli reali, viste di pausa e invito alla sessione successiva, persistenza delle preferenze. Le transizioni complete del Pomodoro in questa prova WPF usano il tempo virtuale del motore.
+La finestra usa MediaElement con controllo manuale. `MediaEnded` chiude la finestra; `Closed` arresta e chiude la risorsa multimediale. Il pulsante apre soltanto il video scelto, con pausa/ripresa, volume ed Esc. Non avvia o termina altri lettori. Errori di apertura e formati illeggibili sono gestiti con messaggi. Blocco/sospensione mettono in pausa il video; uscire da Slowly chiude il proprio lettore.
 
-**11/11 controlli della compagnia passati**, `companion-windows-results.txt`. Ciclo reale di 55 secondi eseguito con la versione 0.4 e un profilo isolato Lavoro: libro, portatile, sguardo e camminata; spostamento della finestra e ritorno alla posizione iniziale senza acquisire il primo piano.
+Riferimento API: [Microsoft — controllo di MediaElement](https://learn.microsoft.com/en-us/dotnet/desktop/wpf/graphics-multimedia/how-to-control-a-mediaelement-play-pause-stop-volume-and-speed).
 
-Nell’interfaccia è stato inoltre osservato il passaggio Lavoro → Studio, l’avvio del conto alla rovescia da 25:00, Metti in pausa, Riprendi e il ritorno a Lavoro. Il controllo manuale è stato poi interrotto dall’utente con Esc. Non è stata attesa una sessione Pomodoro intera di 25 minuti nell’uso reale.
+Non è stata aperta la nuova finestra video né è stata verificata visivamente la sua chiusura in questa sessione. Il test muto verifica il supporto nativo del file e l’evento di fine; non sostituisce una prova dell’intera finestra. Non sono state controllate finestre, mouse o tastiera dell’utente e l’app già in esecuzione non è stata riavviata.
 
-## Confezionamento senza controllo del desktop
+## Rapporti storici conservati
 
-Per aggiornare gli archivi e GitHub sono stati usati soltanto file e comandi Git: nessun avvio dell’app, controllo delle finestre o input da mouse/tastiera. Le prove Windows sopra descritte erano già state eseguite prima di questa operazione.
+`windows-smoke-results.txt` (27 controlli) e `companion-windows-results.txt` (11 controlli) provengono dalla versione 0.4 e non sono stati rieseguiti per la 0.5. Il controllo WPF nei sorgenti include il nuovo pulsante, ma non è stato avviato qui.
 
-Il confezionamento confronta gli hash di eseguibile e librerie con la pubblicazione verificata, controlla integrità degli ZIP, versione dei sorgenti, presenza del motore Pomodoro e delle guide 0.4, e numero degli asset: **829 nuovi fotogrammi e 464 precedenti conservati**.
+`animation-verification.json` e `rig-audit.json` provengono dalla verifica del set v3, rimasto invariato: 18 clip, 7 controlli browser, 834 campioni Blender e 544 campioni di braccio nel GLB. Non costituiscono nuove prove della versione 0.5.
 
-## Verifiche degli asset conservate dalla versione 0.3
+## Prove ancora da svolgere
 
-`animation-verification.json` e `rig-audit.json` riportano le verifiche già eseguite sul set v3, invariato nella 0.4: 7/7 controlli browser, 18 azioni native, 834 campioni Blender e 544 campioni di braccio nel GLB. Non sono nuove prove eseguite per il confezionamento 0.4.
-
-## Limiti delle verifiche
-
-Restano da provare passaggi fisici fra monitor con DPI diversi, scollegamento del monitor, blocco/sospensione reali, disconnessione remota, avvio al successivo accesso Windows, una giornata intera di lavoro e un secondo PC pulito. Lock/suspend del motore sono verificati con eventi simulati; non è stato bloccato o riavviato il PC dell’utente. Queste prove hardware non sono dichiarate eseguite.
+Uso visivo del nuovo lettore e delle comparse in una pausa completa; monitor con DPI diversi e scollegamento; blocco/sospensione reali e accesso successivo a Windows; uso prolungato e secondo PC pulito. Gli eventi di sessione del motore sono verificati con tempo/eventi simulati. Queste prove aggiuntive non sono dichiarate eseguite.

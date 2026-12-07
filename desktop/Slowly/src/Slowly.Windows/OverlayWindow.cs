@@ -153,22 +153,22 @@ internal sealed class OverlayWindow : Window
         NativeDesktop.Move(handle, walkOrigin.Left + (int)(walkDirection * offset), walkOrigin.Top); NativeDesktop.Clamp(this);
         if (u > .97) { NativeDesktop.Move(handle, walkOrigin.Left, walkOrigin.Top); }
     }
-    public void Render(BreakEngine engine, AppSettings settings, Localization text, bool paused = false, bool unavailable = false)
+    public void Render(BreakEngine engine, AppSettings settings, Localization text, bool paused = false, bool unavailable = false, bool showBreakCountdown = true)
     {
         preferences = settings; blocked = unavailable;
         working = !unavailable && !paused && !engine.Suppressed && engine.Active is null && engine.Visible is null;
         var active = engine.Active; var reminder = engine.Visible;
-        wanted = !unavailable && (active is not null || reminder is not null || settings.Presence == PresenceMode.Always);
+        wanted = !unavailable && ((active is not null && showBreakCountdown) || reminder is not null || settings.Presence == PresenceMode.Always);
         resting = engine.Suppressed || paused ? MascotPose.Sleep : MascotPose.Idle;
         if (settings.ReducedMotion && active is not null) resting = active.Kind switch { BreakKind.Eyes => MascotPose.EyeRest, BreakKind.Posture => MascotPose.Stretch, _ => MascotPose.Drink };
         ApplyPreferences(settings, text);
         mascot.ToolTip = "Slowly";
         start.Content = text.Pick("Inizia pausa", "Start break"); snooze.Content = text.Pick($"Tra {settings.SnoozeMinutes} min", $"In {settings.SnoozeMinutes} min"); cancel.Content = text.Pick("Interrompi", "Cancel break");
         start.Visibility = snooze.Visibility = reminder is not null ? Visibility.Visible : Visibility.Collapsed; cancel.Visibility = active is not null ? Visibility.Visible : Visibility.Collapsed;
-        bubble.Visibility = active is not null || reminder is not null ? Visibility.Visible : Visibility.Collapsed;
+        bubble.Visibility = (active is not null && showBreakCountdown) || reminder is not null ? Visibility.Visible : Visibility.Collapsed;
         var kind = active?.Kind ?? reminder?.Kind; heading.Text = kind.HasValue ? text.Title(kind.Value) : "slowly.";
         description.Text = kind.HasValue ? text.Advice(kind.Value) : "";
-        status.Text = active is not null ? text.Pick("Pausa in corso · ", "Break in progress · ") + (active.Required - active.Elapsed).ToString(@"mm\:ss")
+        status.Text = active is not null ? text.Pick("Mancano ", "Remaining: ") + Localization.Countdown(active.Required - active.Elapsed) + text.Pick(" alla fine della pausa", " until the break ends")
             : reminder is not null ? text.Pick("Durata · ", "Duration · ") + reminder.Duration.ToString(@"mm\:ss") : "";
         Animate();
     }
@@ -178,14 +178,14 @@ internal sealed class OverlayWindow : Window
         if (mascot.Width != size) { mascot.Width = mascot.Height = size; Width = Math.Max(330, size + 20); Height = size + 190; if (IsLoaded) Dispatcher.BeginInvoke(() => NativeDesktop.Clamp(this)); }
         missing.Text = text.Pick("slowly.\nImmagini non disponibili", "slowly.\nImages unavailable");
     }
-    public void RenderStudy(PomodoroEngine study, AppSettings settings, Localization text, bool idle, bool unavailable)
+    public void RenderStudy(PomodoroEngine study, AppSettings settings, Localization text, bool idle, bool unavailable, bool showBreakCountdown = true)
     {
         preferences = settings; blocked = unavailable;
         ApplyPreferences(settings, text);
         working = !unavailable && !idle && study.Phase == PomodoroPhase.Focus && !study.IsPaused;
         resting = idle || study.IsPaused ? MascotPose.Sleep : MascotPose.Idle;
-        wanted = !unavailable && (settings.Presence == PresenceMode.Always || study.Waiting || study.IsPaused || study.IsBreak);
-        var showCard = study.Waiting || study.IsPaused || study.IsBreak;
+        wanted = !unavailable && (settings.Presence == PresenceMode.Always || study.Waiting || study.IsPaused || (study.IsBreak && showBreakCountdown));
+        var showCard = study.Waiting || study.IsPaused || (study.IsBreak && showBreakCountdown);
         bubble.Visibility = showCard ? Visibility.Visible : Visibility.Collapsed;
         start.Visibility = study.Waiting || study.IsPaused ? Visibility.Visible : Visibility.Collapsed;
         snooze.Visibility = Visibility.Collapsed;
@@ -196,7 +196,7 @@ internal sealed class OverlayWindow : Window
         description.Text = study.IsPaused ? text.Pick("Il tempo è fermo. Riprendi quando sei pronto.", "Time is stopped. Resume when you are ready.")
             : study.Phase == PomodoroPhase.FocusReady ? text.Pick("Puoi iniziare una nuova sessione di studio.", "You can start a new study session.")
             : text.Pick("Allontanati dallo schermo e prenditi un momento per te.", "Step away from the screen and take a moment for yourself.");
-        status.Text = Localization.Countdown(study.Remaining);
+        status.Text = study.IsBreak && !study.IsPaused ? text.Pick("Mancano ", "Remaining: ") + Localization.Countdown(study.Remaining) + text.Pick(" alla fine della pausa", " until the break ends") : Localization.Countdown(study.Remaining);
         mascot.ToolTip = text.PomodoroTitle(study) + " · " + status.Text;
         Animate();
     }

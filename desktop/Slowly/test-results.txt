@@ -1,3 +1,12 @@
+PASS Break updates wait before appearing and stay visible for seven seconds
+PASS Break updates use different bounded random initial delays
+PASS Break updates leave an irregular quiet interval between appearances
+PASS Short eye breaks get an update before completing
+PASS Inactive, locked or disabled break updates immediately clear the message
+PASS Restarted pauses and mode changes cannot inherit old check-ins
+PASS Late ticks show one update without replaying missed appearances
+PASS Motivation video defaults to the requested filename and accepts spaces and at signs
+PASS New break and motivation preferences migrate and persist
 PASS Pomodoro defaults are 25 focus, 5 short, 15 long and four sessions
 PASS Pomodoro waits for the first explicit start
 PASS Focus completes at the exact boundary with one session credit
@@ -72,4 +81,4 @@ PASS Settings roundtrip and atomic backup
 PASS Malformed settings preserved
 PASS Future settings version preserved
 PASS Invalid preferences rejected
-74/74 passed
+83/83 passed

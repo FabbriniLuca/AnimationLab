@@ -1,4 +1,4 @@
-SLOWLY 0.4 — AVVIO RAPIDO
+SLOWLY 0.5 — AVVIO RAPIDO
 
 1. Estrai tutto lo ZIP in una cartella stabile.
 2. Se una vecchia versione è aperta, usa la sua icona vicino all’orologio > Esci.
@@ -16,7 +16,13 @@ Modifica i tempi della modalità scelta, poi premi Applica. I timer già avviati
 
 GENERALE
 Configura lingua, presenza, compagnia, dimensione, audio e avvio con Windows.
+Il bradipo comunica il tempo restante durante le pause con comparse occasionali.
 Le impostazioni meno frequenti sono raccolte in Preferenze avanzate.
+
+MOTIVAZIONE
+In Sessione premi Vai con la motivazione: apre il video locale e chiude il lettore al termine.
+Per cambiare file usa Generale > Preferenze avanzate > Video per la motivazione > Scegli video, poi Applica.
+Il video resta nella tua cartella e non è incluso nel pacchetto.
 Le prove delle animazioni sono disponibili nel laboratorio AnimationLab, separato dall’app.
 
 Trascina il bradipo per spostarlo. Doppio clic sul bradipo o sull’icona vicino all’orologio riapre la finestra.

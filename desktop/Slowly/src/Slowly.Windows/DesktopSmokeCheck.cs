@@ -67,8 +67,8 @@ internal static class DesktopSmokeCheck
         Check("Actual animation frames differ", !Pixels((BitmapSource)source.Frame(MascotPose.Wave, TimeSpan.Zero)!).SequenceEqual(Pixels((BitmapSource)source.Frame(MascotPose.Wave, TimeSpan.FromSeconds(1))!)));
         var idlePixels = Pixels((BitmapSource)source.Frame(MascotPose.Idle, TimeSpan.Zero)!);
         Check("Animation frames preserve transparent corners", idlePixels[3] == 0);
-        AppSettings? saved = null; BreakKind? manual = null; var study = new PomodoroEngine();
-        var settingsWindow = new SettingsWindow(new(), new("it"), s => { saved = s; study.Reconfigure(s.Pomodoro); return true; }, k => manual = k, () => { }, pomodoroStart: study.StartOrResume, pomodoroPause: study.Pause, pomodoroReset: study.Reset);
+        AppSettings? saved = null; BreakKind? manual = null; var study = new PomodoroEngine(); var motivationRequested = false;
+        var settingsWindow = new SettingsWindow(new(), new("it"), s => { saved = s; study.Reconfigure(s.Pomodoro); return true; }, k => manual = k, () => { }, pomodoroStart: study.StartOrResume, pomodoroPause: study.Pause, pomodoroReset: study.Reset, motivation: () => motivationRequested = true);
         settingsWindow.Show(); settingsWindow.UpdateLayout();
         settingsWindow.WindowState = WindowState.Minimized; settingsWindow.BringToFront();
         Check("Minimized settings restore when reopened", settingsWindow.WindowState == WindowState.Normal && settingsWindow.IsVisible);
@@ -85,6 +85,8 @@ internal static class DesktopSmokeCheck
         eyes.Text = "invalid"; saved = null; apply.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Check("Invalid settings are rejected in the real window", saved is null);
         eyes.Text = "7";
         tabs.SelectedIndex = 0; settingsWindow.UpdateLayout();
+        Descendants(settingsWindow).OfType<Button>().Single(b => AutomationProperties.GetAutomationId(b) == "MotivationVideo").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Check("Motivation button invokes its action without opening another player", motivationRequested);
         Check("Everyday tabs replace animation testing", tabs.Items.Count == 3 && !Descendants(settingsWindow).OfType<Button>().Any(b => AutomationProperties.GetAutomationId(b) == "PreviewAnimation"));
         Descendants(settingsWindow).OfType<Button>().Single(b => AutomationProperties.GetAutomationId(b) == "ManualEyes").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         Check("Work session still offers a real manual eye break", manual == BreakKind.Eyes);
