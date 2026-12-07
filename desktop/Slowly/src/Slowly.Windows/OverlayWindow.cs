@@ -18,7 +18,13 @@ internal sealed class OverlayWindow : Window
     private readonly TextBlock missing = new() { TextAlignment = TextAlignment.Center, FontSize = 16, Margin = new Thickness(10) };
     private readonly Button start = new(), snooze = new(), cancel = new();
     private readonly Border bubble;
+    private readonly WrapPanel actionButtons = new(), coachButtons = new() { Margin = new Thickness(0,8,0,0) };
+    private readonly Button coachStudy = new(), coachMotivation = new(), coachSmallStep = new(), coachLater = new(), coachPomodoro = new();
+    private CoachMessage? coachMessage;
+    public event Action<CoachReply>? CoachReplyRequested;
+    public void SetCoach(CoachMessage? message) => coachMessage = message;
     private readonly IMascotSource source;
+    private readonly bool headless;
     private readonly AnimationDirector director = new();
     private readonly CompanionScheduler companion = new();
     private bool working, autoWalking;
@@ -36,9 +42,10 @@ internal sealed class OverlayWindow : Window
     private NativeDesktop.Rect windowOrigin;
     public MascotPose CurrentPose { get; private set; }
     public event Action? StartRequested, SnoozeRequested, CancelRequested, SettingsRequested, PositionChanged;
-    public OverlayWindow(IMascotSource source)
+    public OverlayWindow(IMascotSource source, bool headless = false)
     {
         this.source = source;
+        this.headless = headless;
         Width = 330; Height = 390;
         WindowStyle = WindowStyle.None; ResizeMode = ResizeMode.NoResize;
         AllowsTransparency = true; Background = Brushes.Transparent;
@@ -47,8 +54,12 @@ internal sealed class OverlayWindow : Window
         var root = new Grid(); root.RowDefinitions.Add(new() { Height = GridLength.Auto });
         root.RowDefinitions.Add(new() { Height = new GridLength(1, GridUnitType.Star) }); root.RowDefinitions.Add(new() { Height = GridLength.Auto });
         var card = new StackPanel(); card.Children.Add(heading); card.Children.Add(description); card.Children.Add(status);
-        var buttons = new WrapPanel { Margin = new Thickness(0, 8, 0, 0) };
-        buttons.Children.Add(start); buttons.Children.Add(snooze); buttons.Children.Add(cancel); card.Children.Add(buttons);
+        var buttons = actionButtons; buttons.Margin = new Thickness(0,8,0,0);
+        buttons.Children.Add(start); buttons.Children.Add(snooze); buttons.Children.Add(cancel); card.Children.Add(buttons); card.Children.Add(coachButtons);
+        foreach(var (button,reply) in new[]{(coachStudy,CoachReply.Studying),(coachMotivation,CoachReply.NeedMotivation),(coachSmallStep,CoachReply.SmallStep),(coachPomodoro,CoachReply.Pomodoro),(coachLater,CoachReply.NotNow)})
+        {
+            button.Click += (_,_) => CoachReplyRequested?.Invoke(reply); coachButtons.Children.Add(button);
+        }
         bubble = new Border { CornerRadius = new CornerRadius(20), Padding = new Thickness(16), Background = new SolidColorBrush(Color.FromRgb(246, 248, 239)), BorderBrush = new SolidColorBrush(Color.FromRgb(194, 210, 187)), BorderThickness = new Thickness(1), Child = card, Margin = new Thickness(8, 0, 8, 0) };
         root.Children.Add(bubble);
         var drag = new Grid { Background = Brushes.Transparent, Cursor = Cursors.SizeAll, HorizontalAlignment = HorizontalAlignment.Right };
@@ -68,7 +79,7 @@ internal sealed class OverlayWindow : Window
         drag.MouseLeftButtonUp += (_, _) => { if (!dragging) return; dragging = false; drag.ReleaseMouseCapture(); NativeDesktop.Clamp(this); PositionChanged?.Invoke(); };
         drag.LostMouseCapture += (_, _) => dragging = false;
         var menu = new ContextMenu(); var open = new MenuItem { Header = "Slowly…" }; open.Click += (_, _) => SettingsRequested?.Invoke();
-        var wave = new MenuItem { Header = "👋" }; wave.Click += (_, _) => Preview(MascotPose.Wave); menu.Items.Add(open); menu.Items.Add(wave); drag.ContextMenu = menu;
+        menu.Items.Add(open); drag.ContextMenu = menu;
         Grid.SetRow(drag, 2); root.Children.Add(drag); Content = root;
         start.Click += (_, _) => StartRequested?.Invoke(); snooze.Click += (_, _) => SnoozeRequested?.Invoke(); cancel.Click += (_, _) => CancelRequested?.Invoke();
         SourceInitialized += (_, _) => { var handle = new WindowInteropHelper(this).Handle; NativeDesktop.Configure(handle); HwndSource.FromHwnd(handle)?.AddHook(Hook); };
@@ -120,7 +131,7 @@ internal sealed class OverlayWindow : Window
         var frame = source.Frame(display.Pose, sample);
         if (!ReferenceEquals(mascot.Source, frame)) mascot.Source = frame;
         mascot.Visibility = frame is null ? Visibility.Collapsed : Visibility.Visible; missing.Visibility = frame is null ? Visibility.Visible : Visibility.Collapsed;
-        if (!IsVisible) Show();
+        if (!IsVisible && !headless) Show();
         if (preferences.ReducedMotion || !preferences.Animations) animator.Stop();
         else if (!animator.IsEnabled) animator.Start();
     }
@@ -170,7 +181,7 @@ internal sealed class OverlayWindow : Window
         description.Text = kind.HasValue ? text.Advice(kind.Value) : "";
         status.Text = active is not null ? text.Pick("Mancano ", "Remaining: ") + Localization.Countdown(active.Required - active.Elapsed) + text.Pick(" alla fine della pausa", " until the break ends")
             : reminder is not null ? text.Pick("Durata · ", "Duration · ") + reminder.Duration.ToString(@"mm\:ss") : "";
-        Animate();
+        ApplyCoach(settings, text); Animate();
     }
     private void ApplyPreferences(AppSettings settings, Localization text)
     {
@@ -182,7 +193,7 @@ internal sealed class OverlayWindow : Window
     {
         preferences = settings; blocked = unavailable;
         ApplyPreferences(settings, text);
-        working = !unavailable && !idle && study.Phase == PomodoroPhase.Focus && !study.IsPaused;
+        working = !unavailable && !idle && study.Phase is PomodoroPhase.Focus or PomodoroPhase.SmallStep && !study.IsPaused;
         resting = idle || study.IsPaused ? MascotPose.Sleep : MascotPose.Idle;
         wanted = !unavailable && (settings.Presence == PresenceMode.Always || study.Waiting || study.IsPaused || (study.IsBreak && showBreakCountdown));
         var showCard = study.Waiting || study.IsPaused || (study.IsBreak && showBreakCountdown);
@@ -194,10 +205,50 @@ internal sealed class OverlayWindow : Window
         cancel.Content = text.Pick("Metti in pausa", "Pause");
         heading.Text = text.PomodoroTitle(study);
         description.Text = study.IsPaused ? text.Pick("Il tempo è fermo. Riprendi quando sei pronto.", "Time is stopped. Resume when you are ready.")
+            : study.Phase == PomodoroPhase.SmallStepComplete ? text.Pick($"Hai iniziato, {settings.UserName}! Vuoi continuare con un Pomodoro?", "You made a start! Ready for a Pomodoro?")
             : study.Phase == PomodoroPhase.FocusReady ? text.Pick("Puoi iniziare una nuova sessione di studio.", "You can start a new study session.")
             : text.Pick("Allontanati dallo schermo e prenditi un momento per te.", "Step away from the screen and take a moment for yourself.");
         status.Text = study.IsBreak && !study.IsPaused ? text.Pick("Mancano ", "Remaining: ") + Localization.Countdown(study.Remaining) + text.Pick(" alla fine della pausa", " until the break ends") : Localization.Countdown(study.Remaining);
         mascot.ToolTip = text.PomodoroTitle(study) + " · " + status.Text;
-        Animate();
+        ApplyCoach(settings, text); Animate();
     }
+    private void ApplyCoach(AppSettings settings, Localization text)
+    {
+        actionButtons.Visibility = Visibility.Visible; coachButtons.Visibility = Visibility.Collapsed;
+        if(coachMessage is not { } message) return;
+        working = false; wanted = true; bubble.Visibility = Visibility.Visible;
+        actionButtons.Visibility = Visibility.Collapsed;
+        coachButtons.Visibility = message.Kind == CoachMessageKind.Praise ? Visibility.Collapsed : Visibility.Visible;
+        var question = message.Kind == CoachMessageKind.Question;
+        coachStudy.Visibility = coachMotivation.Visibility = question ? Visibility.Visible : Visibility.Collapsed;
+        coachPomodoro.Visibility = question ? Visibility.Collapsed : Visibility.Visible;
+        coachStudy.Content = text.Pick("Studio", "I'm studying"); coachMotivation.Content = text.Pick("Sono pigro", "I need a push");
+        coachSmallStep.Content = text.Pick("Inizio per 5 minuti", "I'll start for 5 minutes"); coachLater.Content = text.Pick("Non ora", "Not now"); coachPomodoro.Content = text.Pick("Inizia Pomodoro", "Start Pomodoro");
+        var name = settings.UserName;
+        heading.Text = message.Kind switch
+        {
+            CoachMessageKind.Question => message.Variant switch
+            {
+                0 => text.Pick($"Che fai, {name}?", $"What are you up to, {name}?"),
+                1 => text.Pick($"Come va, {name}?", $"How's it going, {name}?"),
+                2 => text.Pick($"Facciamo un piccolo passo, {name}?", $"One small step, {name}?"),
+                _ => text.Pick($"Ci sei, {name}?", $"Still with me, {name}?")
+            },
+            CoachMessageKind.Praise => text.Pick($"Bravo, {name}!", $"Well done, {name}!"),
+            _ => text.Pick($"Partiamo, {name}?", $"Shall we start, {name}?")
+        };
+        description.Text = message.Kind switch
+        {
+            CoachMessageKind.Praise => message.Variant switch
+            {
+                0 => text.Pick("Un passo alla volta. Ti lascio concentrarti.", "One step at a time. I'll let you focus."),
+                1 => text.Pick("Continua così. Sono qui a farti compagnia.", "Keep going. I'm here to keep you company."),
+                _ => text.Pick("Bene così: conta esserci, anche poco alla volta.", "That's good: showing up matters, a little at a time.")
+            },
+            CoachMessageKind.SmallStepInvite => text.Pick("Non serve decidere tutta la giornata. Possiamo cominciare con cinque minuti.", "You don't have to plan the whole day. We can start with five minutes."),
+            _ => text.Pick("Stai studiando o ti serve una piccola spinta?", "Are you studying, or could you use a little push?")
+        };
+        status.Text = "";
+    }
+
 }

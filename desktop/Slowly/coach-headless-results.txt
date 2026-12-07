@@ -1,0 +1,9 @@
+PASS Personalized question is rendered
+PASS Four everyday replies are displayed
+PASS Study button sends Studying
+PASS Motivation button sends explicit video intent
+PASS Praise has encouragement and no reply buttons
+PASS Video follow-up offers a small step and a Pomodoro
+PASS Question and replies are localized in English
+PASS MediaEnded closes its own unshown window and marks completion
+PASS Manual close does not trigger a completed-video follow-up

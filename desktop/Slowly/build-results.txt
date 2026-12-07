@@ -1,15 +1,12 @@
   Individuazione dei progetti da ripristinare...
-  C:\Users\ardui\Documents\Codex\2026-11-28\referenced-chatgpt-conversation-this-is-an\outputs\Slowly\src\Slowly.Core\Slowly.Core.csproj ripristinato (in 137 ms).
-  C:\Users\ardui\Documents\Codex\2026-11-28\referenced-chatgpt-conversation-this-is-an\outputs\Slowly\src\Slowly.Infrastructure\Slowly.Infrastructure.csproj ripristinato (in 150 ms).
-  C:\Users\ardui\Documents\Codex\2026-11-28\referenced-chatgpt-conversation-this-is-an\outputs\Slowly\src\Slowly.Windows\Slowly.Windows.csproj ripristinato (in 150 ms).
-  1 di 4 progetti sono aggiornati per il ripristino.
-  Slowly.Core -> C:\Users\ardui\Documents\Codex\2026-11-28\referenced-chatgpt-conversation-this-is-an\work\motivation-artifacts\bin\Slowly.Core\release\Slowly.Core.dll
-  Slowly.Infrastructure -> C:\Users\ardui\Documents\Codex\2026-11-28\referenced-chatgpt-conversation-this-is-an\work\motivation-artifacts\bin\Slowly.Infrastructure\release\Slowly.Infrastructure.dll
-  Slowly.Windows -> C:\Users\ardui\Documents\Codex\2026-11-28\referenced-chatgpt-conversation-this-is-an\work\motivation-artifacts\bin\Slowly.Windows\release\Slowly.dll
-  Slowly.Tests -> C:\Users\ardui\Documents\Codex\2026-11-28\referenced-chatgpt-conversation-this-is-an\work\motivation-artifacts\bin\Slowly.Tests\release\Slowly.Tests.dll
+  Tutti i progetti sono aggiornati per il ripristino.
+  Slowly.Core -> C:\Users\ardui\Documents\Codex\2026-11-28\referenced-chatgpt-conversation-this-is-an\work\coach-artifacts\bin\Slowly.Core\release\Slowly.Core.dll
+  Slowly.Infrastructure -> C:\Users\ardui\Documents\Codex\2026-11-28\referenced-chatgpt-conversation-this-is-an\work\coach-artifacts\bin\Slowly.Infrastructure\release\Slowly.Infrastructure.dll
+  Slowly.Windows -> C:\Users\ardui\Documents\Codex\2026-11-28\referenced-chatgpt-conversation-this-is-an\work\coach-artifacts\bin\Slowly.Windows\release\Slowly.dll
+  Slowly.Tests -> C:\Users\ardui\Documents\Codex\2026-11-28\referenced-chatgpt-conversation-this-is-an\work\coach-artifacts\bin\Slowly.Tests\release\Slowly.Tests.dll
 
 Compilazione completata.
     Avvisi: 0
     Errori: 0
 
-Tempo trascorso 00:00:05.66
+Tempo trascorso 00:00:29.29

@@ -9,6 +9,8 @@ internal sealed class Localization(string language)
     public string PomodoroTitle(PomodoroEngine engine) => engine.IsPaused ? Pick("Pomodoro in pausa", "Pomodoro paused") : engine.Phase switch
     {
         PomodoroPhase.Focus => Pick("Concentrazione", "Focus"),
+        PomodoroPhase.SmallStep => Pick("Un piccolo inizio", "A small start"),
+        PomodoroPhase.SmallStepComplete => Pick("Cinque minuti fatti!", "Five minutes done!"),
         PomodoroPhase.ShortBreak => Pick("Pausa breve", "Short break"),
         PomodoroPhase.LongBreak => Pick("Pausa lunga", "Long break"),
         PomodoroPhase.BreakReady => engine.NextBreakIsLong ? Pick("È il momento di una pausa lunga", "Time for a long break") : Pick("È il momento di una pausa", "Time for a break"),

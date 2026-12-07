@@ -1,6 +1,6 @@
 > Checkout GitHub: le sequenze condivise sono in `slowly/animated-v3/` e `slowly/animated-v2/`. La cartella del programma portatile si crea con il comando publish indicato sotto; il pacchetto Windows compilato è consegnato nella chat.
 
-# Slowly 0.5 — app Windows animata
+# Slowly 0.6 — app Windows animata
 
 Bradipo sul desktop, promemoria soft e pause configurabili. Completamente offline, senza account. Il programma Windows non richiede browser, Unreal o Blender aperti.
 
@@ -8,7 +8,7 @@ Bradipo sul desktop, promemoria soft e pause configurabili. Completamente offlin
 
 Nel pacchetto **Slowly-Windows-x64.zip**, scegliere Estrai tutto e aprire **Slowly.exe** nella cartella estratta. Conservare tutti gli altri file, compresa la cartella Assets. Il runtime è incluso: non occorre installare .NET. Se una versione di prova è già in esecuzione, uscire prima dal suo menu vicino all’orologio scegliendo Esci.
 
-Nella cartella di sviluppo la versione pubblicata si trova in `portable-0.5/Slowly.exe`; nell’archivio dei soli sorgenti si crea con il comando publish indicato sotto.
+Nella cartella di sviluppo la versione pubblicata si trova in `portable-0.6/Slowly.exe`; nell’archivio dei soli sorgenti si crea con il comando publish indicato sotto.
 
 Alla prima apertura compare la finestra delle impostazioni. Il bradipo resta sul desktop; trascinarlo per spostarlo. Fare doppio clic sul bradipo, cliccare l’ingranaggio o fare doppio clic sull’icona vicino all’orologio per tornare alle impostazioni. Avviare di nuovo l’eseguibile richiama la finestra dell’istanza già aperta.
 
@@ -38,6 +38,25 @@ Leggere senza usare mouse/tastiera conta come concentrazione: l’inattività no
 I menu mostrano solo comandi quotidiani, adatti alla modalità attiva. Non c’è più la scheda delle anteprime né il saluto di prova nel menu della mascotte. Le animazioni restano consultabili nel laboratorio AnimationLab, separato dall’app.
 
 Le preferenze sono persistenti; timer, sessioni completate e credito di lavoro rimangono in memoria. Chiudere il programma o riavviare Windows riparte con timer pronti e contatori a zero, mantenendo modalità e tempi scelti. L’avvio automatico non avvia una sessione di concentrazione.
+
+## Un compagno per iniziare a studiare
+
+Lascia Slowly attivo e chiudi la finestra delle impostazioni con Chiudi. Dopo qualche minuto può comparire **Che fai, Luca?**, **Come va, Luca?** o un altro invito breve. Le frasi e le risposte funzionano offline.
+
+- **Studio**: risponde Bravo, Luca! e con un incoraggiamento. Ti lascia tranquillo per almeno 45 minuti, senza cambiare timer o modalità.
+- **Sono pigro**: avvia il video motivazionale configurato. La riproduzione parte soltanto in risposta al tuo clic.
+- **Inizio per 5 minuti**: passa a Studio e avvia un vero timer breve. Alla fine puoi proseguire con un Pomodoro normale. Il piccolo inizio non conta come un Pomodoro completato e non modifica i tempi abituali.
+- **Non ora**: nasconde l’invito e rimanda per almeno 30 minuti. Anche una domanda ignorata si chiude da sola dopo 20 secondi e lascia un intervallo tranquillo.
+
+Quando termina un video avviato da Sono pigro, il bradipo propone **Partiamo, Luca?**, con Inizio per 5 minuti, Inizia Pomodoro e Non ora. Chiudere manualmente il video non produce questa proposta. Il timer successivo parte sempre da un tuo clic.
+
+Le domande sono sospese durante concentrazione, piccoli inizi, pause o inviti Pomodoro già presenti, video, impostazioni aperte, inattività e blocco/sospensione. In modalità Lavoro hanno priorità i promemoria già dovuti. Una sessione di Studio in pausa viene rispettata anche passando a Lavoro: non viene sovrascritta da un nuovo timer.
+
+Il primo invito arriva dopo circa 2–4 minuti disponibili. L’intervallo indicativo successivo è variabile (75–150% del valore scelto), con massimo tre domande spontanee in un’ora e rinvii più lunghi dopo risposta o mancata risposta. Al ritorno da un’interruzione lascia comunque almeno due minuti tranquilli, senza recuperare domande arretrate. Non usa suoni per richiamarti.
+
+In **Generale** puoi disattivare Chiedimi ogni tanto cosa sto facendo. In **Preferenze avanzate** trovi nome e intervallo indicativo (10–60 minuti). Gli inviti sono disponibili anche in Solo ai promemoria, senza prendere il focus. La finestra principale conserva i controlli per pausa/ripresa e azzeramento del piccolo inizio.
+
+![Esempio del nuovo invito](coach-preview.png)
 
 ## Comparse durante le pause
 

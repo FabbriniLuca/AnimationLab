@@ -14,6 +14,7 @@ internal sealed class MotivationWindow : Window
     private bool paused;
     private readonly string resumeLabel;
     public string VideoPath { get; }
+    public bool Completed { get; private set; }
     public MotivationWindow(string path, Localization text)
     {
         VideoPath = Path.GetFullPath(path);
@@ -34,7 +35,7 @@ internal sealed class MotivationWindow : Window
         var status = new TextBlock { Text = text.Pick("Caricamento…", "Loading…"), Foreground = Brushes.White, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(16) };
         DockPanel.SetDock(status, Dock.Bottom); root.Children.Add(status); root.Children.Add(video); Content = root;
         video.MediaOpened += (_,_) => { toggle.IsEnabled = true; status.Visibility = Visibility.Collapsed; };
-        video.MediaEnded += (_,_) => Close();
+        video.MediaEnded += (_,_) => { Completed = true; Close(); };
         video.MediaFailed += (_,_) => { toggle.IsEnabled = false; status.Visibility = Visibility.Visible; status.Text = text.Pick("Non riesco a riprodurre questo video. Controlla il file o scegli un altro video nelle preferenze avanzate.", "This video could not be played. Check the file or choose another video in advanced preferences."); };
         Loaded += (_,_) => { video.Source = new Uri(VideoPath, UriKind.Absolute); video.Play(); };
         Closed += (_,_) => { video.Stop(); video.Close(); };

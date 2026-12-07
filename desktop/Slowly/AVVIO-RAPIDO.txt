@@ -1,4 +1,4 @@
-SLOWLY 0.5 — AVVIO RAPIDO
+SLOWLY 0.6 — AVVIO RAPIDO
 
 1. Estrai tutto lo ZIP in una cartella stabile.
 2. Se una vecchia versione è aperta, usa la sua icona vicino all’orologio > Esci.
@@ -18,6 +18,12 @@ GENERALE
 Configura lingua, presenza, compagnia, dimensione, audio e avvio con Windows.
 Il bradipo comunica il tempo restante durante le pause con comparse occasionali.
 Le impostazioni meno frequenti sono raccolte in Preferenze avanzate.
+
+INVITI PERSONALI
+Chiudi le impostazioni e lascia Slowly attivo. Ogni tanto può chiedere Che fai, Luca?
+Studio riceve un incoraggiamento. Sono pigro avvia il video. Inizio per 5 minuti avvia un breve timer.
+Non ora rimanda di almeno 30 minuti. Dopo il video puoi scegliere cinque minuti o un Pomodoro.
+Il piccolo inizio non conta come un Pomodoro completo. Nome, intervallo e attivazione sono in Generale.
 
 MOTIVAZIONE
 In Sessione premi Vai con la motivazione: apre il video locale e chiude il lettore al termine.

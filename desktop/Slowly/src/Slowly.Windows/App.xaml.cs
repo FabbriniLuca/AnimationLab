@@ -15,6 +15,9 @@ public partial class App : System.Windows.Application
     private readonly BreakEngine engine = new();
     private readonly PomodoroEngine pomodoro = new();
     private readonly BreakCheckInScheduler breakCheckIns = new();
+    private readonly FocusCoach focusCoach = new();
+    private CoachMessage? lastCoachMessage;
+    private bool offerStudyAfterVideo;
     private MotivationWindow? motivationWindow;
     private static string SettingsPath()
     {
@@ -42,6 +45,14 @@ public partial class App : System.Windows.Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        var renderCheck = Array.IndexOf(e.Args,"--coach-headless-check");
+        if(renderCheck>=0)
+        {
+            if(renderCheck+1>=e.Args.Length) { Shutdown(2); return; }
+            try { CoachHeadlessCheck.Run(e.Args[renderCheck+1]); Shutdown(0); }
+            catch(Exception ex) { File.WriteAllText(Path.Combine(e.Args[renderCheck+1],"coach-headless-error.txt"),ex.ToString()); Shutdown(1); }
+            return;
+        }
         var originalForeground = NativeDesktop.GetForegroundWindow();
         var smokeSuffix = e.Args.Contains("--smoke-test") || e.Args.Contains("--companion-check") ? ".Smoke." + Environment.ProcessId : "";
         instance = new Mutex(true, "Local\\Slowly.Desktop.SingleInstance" + smokeSuffix, out var first);
@@ -66,6 +77,7 @@ public partial class App : System.Windows.Application
         overlay.CancelRequested += () => { if (settings.Mode == ActivityMode.Study) PauseStudy(); else CancelWorkBreak(); };
         overlay.SettingsRequested += OpenSettings;
         overlay.PositionChanged += SavePosition;
+        overlay.CoachReplyRequested += ReplyToCoach;
         tray = new Forms.NotifyIcon { Icon = System.Drawing.SystemIcons.Information, Text = "Slowly", Visible = true };
         tray.DoubleClick += (_, _) => Dispatcher.Invoke(OpenSettings);
         UpdateTray();
@@ -142,12 +154,19 @@ public partial class App : System.Windows.Application
         var checkIn = breakCheckIns.Update(elapsed.Elapsed, remaining, context, State == SessionState.Available && settings.OccasionalBreakUpdates);
         var showBreakCountdown = !settings.OccasionalBreakUpdates || checkIn.Visible;
         if(checkIn.Started) overlay.Remind();
+        var eligible = State == SessionState.Available && !idleNow && preferences is null && motivationWindow is null
+            && (settings.Mode == ActivityMode.Study || (engine.Active is null && engine.Visible is null && engine.Pending is null)) && !pomodoro.Running && !pomodoro.Waiting;
+        var coachMessage = focusCoach.Update(elapsed.Elapsed, settings, eligible);
+        overlay.SetCoach(coachMessage);
+        if(coachMessage != lastCoachMessage && coachMessage?.Kind is CoachMessageKind.Question or CoachMessageKind.SmallStepInvite) overlay.Remind();
+        lastCoachMessage = coachMessage;
+
         if (settings.Mode == ActivityMode.Study)
         {
             if (pomodoro.Phase != lastStudyPhase)
             {
                 if (pomodoro.Phase == PomodoroPhase.BreakReady) { overlay.Remind(); NotifyStudy(); }
-                if (pomodoro.Phase == PomodoroPhase.FocusReady) { overlay.Play(MascotPose.Celebrate); NotifyStudy(); }
+                if (pomodoro.Phase is PomodoroPhase.FocusReady or PomodoroPhase.SmallStepComplete) { overlay.Play(MascotPose.Celebrate); NotifyStudy(); }
                 lastStudyPhase = pomodoro.Phase;
                 UpdateTray();
             }
@@ -234,6 +253,7 @@ public partial class App : System.Windows.Application
         preferences = new(settings, text, ApplySettings, StartManual, TogglePause, Quit, StartStudy, PauseStudy, ResetStudy, ShowMotivation);
         preferences.Closed += (_, _) => preferences = null;
         preferences.Show();
+        Refresh();
         preferences.UpdateStatus(StatusText());
         preferences.UpdateSession(pomodoro, text, State is SessionState.Locked or SessionState.Suspended);
     }
@@ -252,7 +272,8 @@ public partial class App : System.Windows.Application
         if(settings.Mode == ActivityMode.Work) engine.Advance(TimeSpan.Zero, State, idleNow);
         UpdateTray(); Refresh(); return true;
     }
-    private void ShowMotivation()
+    private void ShowMotivation() => OpenMotivation(false);
+    private void OpenMotivation(bool offerStudy)
     {
         try
         {
@@ -262,17 +283,40 @@ public partial class App : System.Windows.Application
             }
             if(motivationWindow is not null)
             {
-                if(string.Equals(motivationWindow.VideoPath, Path.GetFullPath(settings.MotivationVideoPath), StringComparison.OrdinalIgnoreCase)) { motivationWindow.BringToFront(); return; }
+                if(string.Equals(motivationWindow.VideoPath, Path.GetFullPath(settings.MotivationVideoPath), StringComparison.OrdinalIgnoreCase)) { offerStudyAfterVideo |= offerStudy; motivationWindow.BringToFront(); return; }
                 motivationWindow.Close();
             }
             var player = new MotivationWindow(settings.MotivationVideoPath, text);
-            motivationWindow = player; player.Closed += (_,_) => { if(ReferenceEquals(motivationWindow, player)) motivationWindow = null; };
+            motivationWindow = player; offerStudyAfterVideo = offerStudy;
+            player.Closed += (_,_) =>
+            {
+                if(!ReferenceEquals(motivationWindow, player)) return;
+                motivationWindow = null;
+                if(!quitting && offerStudyAfterVideo && player.Completed) focusCoach.OfferSmallStep(elapsed.Elapsed);
+                offerStudyAfterVideo = false;
+                if(!quitting) Refresh();
+            };
             player.Show();
         }
         catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
         {
             System.Windows.MessageBox.Show(text.Pick("Non riesco ad aprire il video.\n", "Could not open the video.\n") + ex.Message, "Slowly");
         }
+    }
+    private void ReplyToCoach(CoachReply reply)
+    {
+        Tick();
+        var action = focusCoach.Respond(elapsed.Elapsed, reply);
+        if(reply == CoachReply.Studying && focusCoach.Message?.Kind == CoachMessageKind.Praise) overlay.Play(MascotPose.Celebrate);
+        if(action == CoachAction.PlayMotivation) OpenMotivation(true);
+        if(action is CoachAction.StartSmallStep or CoachAction.StartPomodoro)
+        {
+            if(State != SessionState.Available || pomodoro.Running || pomodoro.Waiting) { Refresh(); return; }
+            if(settings.Mode != ActivityMode.Study && !ApplySettings(settings with { Mode = ActivityMode.Study })) { Refresh(); return; }
+            if(action == CoachAction.StartSmallStep) pomodoro.StartSmallStep(); else pomodoro.StartOrResume();
+            UpdateTray();
+        }
+        Refresh();
     }
     private void StartStudy()
     {

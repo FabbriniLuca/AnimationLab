@@ -78,6 +78,8 @@ internal sealed class SettingsWindow : Window
         var breakUpdates = new CheckBox { Content = T("Mostra il tempo della pausa con comparse occasionali", "Show occasional break countdown updates"), IsChecked = current.OccasionalBreakUpdates, Margin = new Thickness(0,0,0,8), ToolTip = T("Se disattivato, il conto alla rovescia resta visibile durante la pausa.", "When disabled, the break countdown stays visible.") };
         AutomationProperties.SetAutomationId(breakUpdates, "OccasionalBreakUpdates"); general.Children.Add(breakUpdates);
         general.Children.Add(audio); general.Children.Add(startup); general.Children.Add(reduced);
+        var coachEnabled = new CheckBox { Content = T("Chiedimi ogni tanto cosa sto facendo", "Occasionally ask me how I'm doing"), IsChecked = current.FocusCoachEnabled, Margin = new Thickness(0,8,0,8) };
+        general.Children.Add(coachEnabled);
         var companion = new CheckBox { Content = T("Ti fa compagnia", "Keeps you company"), IsChecked = current.CompanionEnabled, Margin = new Thickness(0, 12, 0, 6) };
         AutomationProperties.SetAutomationId(companion, "CompanionEnabled");
         var style = new ComboBox { ItemsSource = new[] { T("Tranquillo", "Quiet"), T("Equilibrato", "Balanced"), T("Vivace", "Lively") }, SelectedIndex = (int)current.CompanionStyle };
@@ -90,6 +92,10 @@ internal sealed class SettingsWindow : Window
         Field(general, T("Dimensione del bradipo", "Sloth size"), size);
         var advanced = new StackPanel { Margin = new Thickness(8) };
         general.Children.Add(new Expander { Header = T("Preferenze avanzate", "Advanced preferences"), Content = advanced, Margin = new Thickness(0,12,0,0) }); advanced.Children.Add(animations);
+        var userName = new TextBox { Text = current.UserName };
+        var coachInterval = new TextBox { Text = current.CoachIntervalMinutes.ToString(CultureInfo.InvariantCulture) };
+        Field(advanced, T("Come ti chiami?", "Your name"), userName);
+        Field(advanced, T("Intervallo indicativo degli inviti (minuti, 10–60)", "Approximate check-in interval (minutes, 10–60)"), coachInterval);
         var videoPath = new TextBox { Text = current.MotivationVideoPath, TextWrapping = TextWrapping.Wrap };
         Field(advanced, T("Video per la motivazione", "Motivation video"), videoPath);
         var chooseVideo = new Button { Content = T("Scegli video…", "Choose video…"), HorizontalAlignment = HorizontalAlignment.Left };
@@ -153,7 +159,7 @@ internal sealed class SettingsWindow : Window
         pausePanel.Children.Add(new TextBlock { Text = T("Intervalli da 1 a 1440 minuti. Per gli occhi la durata è in secondi; per le altre pause è in minuti (anche decimali). Durate crescenti da occhi a pausa lunga, fra 5 secondi e 60 minuti. Le pause più lunghe comprendono quelle brevi. Cambiare i tempi conserva il lavoro già conteggiato.", "Intervals: 1 to 1440 minutes. Eye rest uses seconds; other breaks use minutes (decimals allowed). Durations increase from eyes to long break, between 5 seconds and 60 minutes. Longer breaks cover shorter ones. Changing times preserves accumulated work."), TextWrapping = TextWrapping.Wrap, Foreground = Brushes.DimGray });
         defaults.Click += (_, _) =>
         {
-            var d = new AppSettings(); breakUpdates.IsChecked = true; videoPath.Text = d.MotivationVideoPath; companion.IsChecked = reading.IsChecked = typing.IsChecked = walking.IsChecked = true; style.SelectedIndex = 1; animations.IsChecked = true; reduced.IsChecked = false; audio.IsChecked = false; presence.SelectedIndex = 0; size.Value = d.MascotSize; speed.SelectedItem = 1d; snooze.Text = "5"; idle.Text = "120";
+            var d = new AppSettings(); coachEnabled.IsChecked = true; userName.Text = d.UserName; coachInterval.Text = "15"; breakUpdates.IsChecked = true; videoPath.Text = d.MotivationVideoPath; companion.IsChecked = reading.IsChecked = typing.IsChecked = walking.IsChecked = true; style.SelectedIndex = 1; animations.IsChecked = true; reduced.IsChecked = false; audio.IsChecked = false; presence.SelectedIndex = 0; size.Value = d.MascotSize; speed.SelectedItem = 1d; snooze.Text = "5"; idle.Text = "120";
             focusMinutes.Text = "25"; shortMinutes.Text = "5"; longMinutes.Text = "15"; sessionsBeforeLong.Text = "4";
             foreach (var entry in inputs) { var r = d.Schedule.For(entry.Key); entry.Value.On.IsChecked = r.Enabled; entry.Value.Interval.Text = r.IntervalMinutes.ToString(CultureInfo.InvariantCulture); entry.Value.Duration.Text = DurationText(entry.Key, r.DurationSeconds); }
         };
@@ -170,13 +176,13 @@ internal sealed class SettingsWindow : Window
                     var seconds = checked((int)Math.Round(value * (k == BreakKind.Eyes ? 1 : 60), MidpointRounding.AwayFromZero));
                     return new() { Enabled = i.On.IsChecked == true, IntervalMinutes = Number(i.Interval), DurationSeconds = seconds };
                 }
-                var proposed = current with { Language = language.SelectedIndex == 0 ? "it" : "en", Presence = (PresenceMode)presence.SelectedIndex, Audio = audio.IsChecked == true, OccasionalBreakUpdates = breakUpdates.IsChecked == true, MotivationVideoPath = videoPath.Text.Trim(),
+                var proposed = current with { Language = language.SelectedIndex == 0 ? "it" : "en", Presence = (PresenceMode)presence.SelectedIndex, Audio = audio.IsChecked == true, FocusCoachEnabled = coachEnabled.IsChecked == true, UserName = userName.Text.Trim(), CoachIntervalMinutes = Number(coachInterval), OccasionalBreakUpdates = breakUpdates.IsChecked == true, MotivationVideoPath = videoPath.Text.Trim(),
                     CompanionEnabled = companion.IsChecked == true, CompanionStyle = (CompanionStyle)style.SelectedIndex, CompanionReading = reading.IsChecked == true, CompanionTyping = typing.IsChecked == true, CompanionWalking = walking.IsChecked == true, Animations = animations.IsChecked == true, ReducedMotion = reduced.IsChecked == true, StartWithWindows = startup.IsChecked == true, MascotSize = (int)size.Value, AnimationSpeed = (double)speed.SelectedItem,
                     Pomodoro = mode.SelectedIndex == (int)ActivityMode.Work ? current.Pomodoro : new() { FocusMinutes = Number(focusMinutes), ShortBreakMinutes = Number(shortMinutes), LongBreakMinutes = Number(longMinutes), SessionsBeforeLongBreak = Number(sessionsBeforeLong) }, SnoozeMinutes = Number(snooze), IdleSeconds = Number(idle), Schedule = mode.SelectedIndex == (int)ActivityMode.Study ? current.Schedule : new() { Eyes = Rule(BreakKind.Eyes), Posture = Rule(BreakKind.Posture), Movement = Rule(BreakKind.Movement), Long = Rule(BreakKind.Long) } };
                 if (!proposed.IsValid()) throw new FormatException();
                 if (save(proposed)) { var changedLanguage = proposed.Language != current.Language; current = proposed; if (changedLanguage) Close(); else { error.Foreground = Brushes.DarkGreen; error.Text = T("Impostazioni salvate.", "Settings saved."); } }
             }
-            catch (Exception ex) when (ex is FormatException or OverflowException) { error.Text = T("Controlla il percorso completo del video e i tempi indicati. In Lavoro le durate crescono da occhi a pausa lunga; in Studio la pausa lunga non può essere più breve di quella breve.", "Check the full video path, durations and ranges. Work breaks increase from eyes to long break; the study long break cannot be shorter than the short break."); }
+            catch (Exception ex) when (ex is FormatException or OverflowException) { error.Text = T("Controlla il nome (1–40 caratteri), il percorso completo del video e i tempi indicati. In Lavoro le durate crescono da occhi a pausa lunga; in Studio la pausa lunga non può essere più breve di quella breve.", "Check your name (1–40 characters), full video path, durations and ranges. Work breaks increase from eyes to long break; the study long break cannot be shorter than the short break."); }
         };
         close.Click += (_, _) => Close();
     }

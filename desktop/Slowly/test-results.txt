@@ -1,3 +1,19 @@
+PASS Coach waits for a quiet eligible moment before asking
+PASS Coach initial timing and wording vary with its random source
+PASS Studying earns praise and a long quiet interval without starting a timer
+PASS Motivation is requested only after an explicit valid reply
+PASS Not now defers questions by at least thirty minutes
+PASS Ignored questions expire and do not immediately return
+PASS Disabling coaching cancels an already visible question
+PASS Focus, breaks, video, idle and lock suppress coaching without catch-up
+PASS Video follow-up offers a small step without starting it automatically
+PASS Follow-up can start a full Pomodoro, while invalid replies do nothing
+PASS Spontaneous questions never exceed three in an hour
+PASS Coach rejects reversed time and invalid settings
+PASS Small step is a real five-minute session without Pomodoro credit
+PASS Small step supports pause and resume without resetting progress
+PASS Small step cannot overwrite a focus session or an owed break
+PASS Coach preferences migrate and persist with the personal name
 PASS Break updates wait before appearing and stay visible for seven seconds
 PASS Break updates use different bounded random initial delays
 PASS Break updates leave an irregular quiet interval between appearances
@@ -81,4 +97,4 @@ PASS Settings roundtrip and atomic backup
 PASS Malformed settings preserved
 PASS Future settings version preserved
 PASS Invalid preferences rejected
-83/83 passed
+99/99 passed

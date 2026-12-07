@@ -1,7 +1,7 @@
 namespace Slowly.Core;
 
 public enum ActivityMode { Work, Study }
-public enum PomodoroPhase { Ready, Focus, BreakReady, ShortBreak, LongBreak, FocusReady }
+public enum PomodoroPhase { Ready, Focus, BreakReady, ShortBreak, LongBreak, FocusReady, SmallStep, SmallStepComplete }
 
 public sealed record PomodoroSettings
 {
@@ -25,9 +25,9 @@ public sealed class PomodoroEngine
     public bool IsPaused { get; private set; }
     public int CompletedSessions { get; private set; }
     public TimeSpan Elapsed { get; private set; }
-    public bool Running => Phase is PomodoroPhase.Focus or PomodoroPhase.ShortBreak or PomodoroPhase.LongBreak;
+    public bool Running => Phase is PomodoroPhase.Focus or PomodoroPhase.ShortBreak or PomodoroPhase.LongBreak or PomodoroPhase.SmallStep;
     public bool IsBreak => Phase is PomodoroPhase.ShortBreak or PomodoroPhase.LongBreak;
-    public bool Waiting => Phase is PomodoroPhase.BreakReady or PomodoroPhase.FocusReady;
+    public bool Waiting => Phase is PomodoroPhase.BreakReady or PomodoroPhase.FocusReady or PomodoroPhase.SmallStepComplete;
     public bool NextBreakIsLong => CompletedSessions > 0 && CompletedSessions % settings.SessionsBeforeLongBreak == 0;
     public TimeSpan Remaining => Running ? required - Elapsed : TimeSpan.FromMinutes(Phase == PomodoroPhase.BreakReady
         ? (NextBreakIsLong ? settings.LongBreakMinutes : settings.ShortBreakMinutes) : settings.FocusMinutes);
@@ -45,6 +45,11 @@ public sealed class PomodoroEngine
         Elapsed = TimeSpan.Zero; IsPaused = false;
     }
     public void Pause() { if (Running) IsPaused = true; }
+    public bool StartSmallStep()
+    {
+        if(session != SessionState.Available || Running || Phase == PomodoroPhase.BreakReady) return false;
+        Phase = PomodoroPhase.SmallStep; required = TimeSpan.FromMinutes(5); Elapsed = TimeSpan.Zero; IsPaused = false; return true;
+    }
     public void Reset() { Phase = PomodoroPhase.Ready; Elapsed = required = TimeSpan.Zero; CompletedSessions = 0; IsPaused = false; }
     public void Advance(TimeSpan delta, SessionState state = SessionState.Available)
     {
@@ -54,7 +59,8 @@ public sealed class PomodoroEngine
         if (!Running || IsPaused) return;
         var remaining = required - Elapsed;
         if (delta < remaining) { Elapsed += delta; return; }
-        if (Phase == PomodoroPhase.Focus) { CompletedSessions++; Phase = PomodoroPhase.BreakReady; }
+        if (Phase == PomodoroPhase.SmallStep) Phase = PomodoroPhase.SmallStepComplete;
+        else if (Phase == PomodoroPhase.Focus) { CompletedSessions++; Phase = PomodoroPhase.BreakReady; }
         else Phase = PomodoroPhase.FocusReady;
         Elapsed = TimeSpan.Zero; required = TimeSpan.Zero;
         // Excess time is deliberately not carried across a phase awaiting explicit user action.
